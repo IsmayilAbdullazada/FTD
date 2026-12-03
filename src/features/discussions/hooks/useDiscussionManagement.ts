@@ -11,6 +11,9 @@ import {
 import type { Condition, CurrentUser, Post } from '@/types';
 import { useEffect, useState, type Dispatch, type SetStateAction } from 'react';
 
+export type DiscussionDateFilter = 'all' | 'day' | 'week' | 'month';
+export type DiscussionSortOrder = 'newest' | 'oldest';
+
 interface UseDiscussionManagementOptions {
   currentUser: CurrentUser;
   audienceFilter: 'all' | Condition;
@@ -30,6 +33,10 @@ export const useDiscussionManagement = ({
   const [searchPostsQuery, setSearchPostsQuery] = useState('');
   const [postsPolicyFilter, setPostsPolicyFilter] =
     useState<DiscussionPolicyFilter>('all');
+  const [dateFilter, setDateFilter] =
+    useState<DiscussionDateFilter>('all');
+  const [sortOrder, setSortOrder] =
+    useState<DiscussionSortOrder>('newest');
   const [postToClose, setPostToClose] = useState<Post | null>(null);
   const [isTogglingClose, setIsTogglingClose] = useState(false);
 
@@ -44,6 +51,8 @@ export const useDiscussionManagement = ({
         search: searchPostsQuery,
         policy: postsPolicyFilter,
         condition: audienceFilter === 'all' ? undefined : audienceFilter,
+        dateFilter,
+        sortOrder,
       });
       if (version !== requestVersion.current) return;
       setPublishedPosts(response.posts || []);
@@ -110,11 +119,11 @@ export const useDiscussionManagement = ({
 
   useEffect(() => {
     setPage(1);
-  }, [audienceFilter, searchPostsQuery, postsPolicyFilter]);
+  }, [audienceFilter, searchPostsQuery, postsPolicyFilter, dateFilter, sortOrder]);
   const loadPostsEffect = useEffectEvent(() => loadPublishedPosts());
   useEffect(() => {
     loadPostsEffect();
-  }, [page, audienceFilter, searchPostsQuery, postsPolicyFilter]);
+  }, [page, audienceFilter, searchPostsQuery, postsPolicyFilter, dateFilter, sortOrder]);
 
   const filteredDiscussions = filterDiscussions(
     publishedPosts,
@@ -139,6 +148,10 @@ export const useDiscussionManagement = ({
     setSearchPostsQuery,
     postsPolicyFilter,
     setPostsPolicyFilter,
+    dateFilter,
+    setDateFilter,
+    sortOrder,
+    setSortOrder,
     postToClose,
     setPostToClose,
     isTogglingClose,

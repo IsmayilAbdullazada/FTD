@@ -40,6 +40,12 @@ export const listPosts = async (req: Request, res: Response) => {
   const condition =
     typeof req.query.condition === 'string' ? req.query.condition : undefined;
   const { page, pageSize, limit, offset } = parsePagination(req.query);
+  const { dateFilter, sortOrder } = z
+    .object({
+      dateFilter: z.enum(['all', 'day', 'week', 'month']).default('all'),
+      sortOrder: z.enum(['newest', 'oldest']).default('newest'),
+    })
+    .parse(req.query);
   const values = [
     req.user!.id,
     staff,
@@ -50,8 +56,9 @@ export const listPosts = async (req: Request, res: Response) => {
     String(req.query.section ?? ''),
     String(req.query.closed ?? ''),
     String(req.query.policy ?? ''),
+    dateFilter,
   ];
-  const { rows, total } = await queryPostPage(values, limit, offset);
+  const { rows, total } = await queryPostPage(values, limit, offset, sortOrder);
   const posts = rows.map((r) =>
     mapPost(r as Parameters<typeof mapPost>[0], staff),
   );

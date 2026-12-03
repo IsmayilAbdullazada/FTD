@@ -3,6 +3,11 @@ import { Pagination } from '@/shared/components/Pagination';
 import { getProperGroupName, type Post } from '@/types';
 import { Lock, LockOpen, Search, Shield, Sparkles } from 'lucide-react';
 
+import type {
+  DiscussionDateFilter,
+  DiscussionSortOrder,
+} from '@/features/discussions/hooks/useDiscussionManagement';
+
 interface PaginationModel<T> {
   items: T[];
   page: number;
@@ -24,6 +29,10 @@ interface DiscussionsTabProps {
   discussionPage: PaginationModel<Post>;
   setSearchPostsQuery: (query: string) => void;
   setPostsPolicyFilter: (filter: PolicyFilter) => void;
+  dateFilter: DiscussionDateFilter;
+  setDateFilter: (filter: DiscussionDateFilter) => void;
+  sortOrder: DiscussionSortOrder;
+  setSortOrder: (order: DiscussionSortOrder) => void;
   setPostToClose: (post: Post) => void;
   handleTogglePostRepliesMode: (post: Post) => Promise<void>;
   handleTogglePostClose: (post: Post) => Promise<void>;
@@ -39,6 +48,10 @@ export function DiscussionsTab({
   discussionPage,
   setSearchPostsQuery,
   setPostsPolicyFilter,
+  dateFilter,
+  setDateFilter,
+  sortOrder,
+  setSortOrder,
   setPostToClose,
   handleTogglePostRepliesMode,
   handleTogglePostClose,
@@ -141,18 +154,47 @@ export function DiscussionsTab({
             </button>
           </div>
         </div>
-
-        {/* Search Bar */}
-        <div className="relative">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-          <input
-            type="text"
-            value={searchPostsQuery}
-            onChange={(e) => setSearchPostsQuery(e.target.value)}
-            placeholder="Search discussions by title, author handle, or keywords..."
-            className="w-full pl-10 pr-4 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-[#002D72] dark:focus:ring-blue-500"
-          />
+        
+        <div className="flex flex-col sm:flex-row gap-2.5">
+          {/* Search Bar */}
+          <div className="relative">
+            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <input
+              type="text"
+              value={searchPostsQuery}
+              onChange={(e) => setSearchPostsQuery(e.target.value)}
+              placeholder="Search discussions by title, author handle, or keywords..."
+              className="w-full pl-10 pr-4 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-[#002D72] dark:focus:ring-blue-500"
+            />
+          </div>
         </div>
+        {/* Date Filter */}
+        <select
+          aria-label="Filter discussions by date"
+          value={dateFilter}
+          onChange={(e) =>
+            setDateFilter(e.target.value as DiscussionDateFilter)
+          }
+          className="px-3 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 cursor-pointer"
+        >
+          <option value="all">All time</option>
+          <option value="day">Past 24 hours</option>
+          <option value="week">Past 7 days</option>
+          <option value="month">Past 30 days</option>
+        </select>
+
+        {/* Sort Order */}
+        <select
+          aria-label="Sort discussions"
+          value={sortOrder}
+          onChange={(e) =>
+            setSortOrder(e.target.value as DiscussionSortOrder)
+          }
+          className="px-3 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 cursor-pointer"
+        >
+          <option value="newest">Newest first</option>
+          <option value="oldest">Oldest first</option>
+        </select>
       </div>
 
       {/* List of discussions */}
@@ -170,7 +212,7 @@ export function DiscussionsTab({
                 <p className="font-semibold text-slate-700 dark:text-slate-300">
                   No discussions match filter.
                 </p>
-                <p>Try modifying your search or policy filter above.</p>
+                <p>Try modifying your search or selected filters above.</p>
               </div>
             );
           }
@@ -206,6 +248,14 @@ export function DiscussionsTab({
                           {post.commentCount}{' '}
                           {post.commentCount === 1 ? 'reply' : 'replies'}
                         </span>
+                        <span className="text-slate-300 dark:text-slate-700">·</span>
+                        <time dateTime={post.createdAt} className="text-slate-500 dark:text-slate-400 text-xs">
+                          {new Date(post.createdAt).toLocaleDateString('en-US', {
+                            month: 'short',
+                            day: 'numeric',
+                            year: 'numeric',
+                          })}
+                        </time>
                       </div>
 
                       <h3 className="font-semibold text-slate-900 dark:text-slate-100 group-hover:text-[#002D72] dark:group-hover:text-blue-400 text-base leading-snug transition-colors">

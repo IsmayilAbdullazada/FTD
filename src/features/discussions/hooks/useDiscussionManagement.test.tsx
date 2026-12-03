@@ -63,3 +63,47 @@ test('rolls back an optimistic reply-policy change when saving fails', async () 
   await act(async () => result.current.handleTogglePostRepliesMode(post));
   expect(result.current.publishedPosts[0].allowUnmoderatedReplies).toBe(false);
 });
+test('applies date filtering and chronological sorting', async () => {
+  vi.mocked(discussionApi.getPosts).mockResolvedValue({
+    total: 35,
+    posts: [post],
+  });
+
+  const { result } = renderHook(() =>
+    useDiscussionManagement({
+      currentUser: user,
+      audienceFilter: 'all',
+      onQueueUpdated: vi.fn(),
+      setActionSuccessNotice: vi.fn(),
+    }),
+  );
+
+  await waitFor(() =>
+    expect(result.current.discussionPage.total).toBe(35),
+  );
+
+  act(() => result.current.discussionPage.setPage(2));
+
+  act(() => result.current.setDateFilter('week'));
+
+  await waitFor(() =>
+    expect(discussionApi.getPosts).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        page: 1,
+        dateFilter: 'week',
+      }),
+    ),
+  );
+
+  act(() => result.current.setSortOrder('oldest'));
+
+  await waitFor(() =>
+    expect(discussionApi.getPosts).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        page: 1,
+        dateFilter: 'week',
+        sortOrder: 'oldest',
+      }),
+    ),
+  );
+});

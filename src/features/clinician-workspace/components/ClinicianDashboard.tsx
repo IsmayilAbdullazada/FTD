@@ -73,6 +73,10 @@ export const ClinicianDashboard: React.FC<ClinicianDashboardProps> = ({
     setSearchPostsQuery,
     postsPolicyFilter,
     setPostsPolicyFilter,
+    dateFilter,
+    setDateFilter,
+    sortOrder,
+    setSortOrder,
     postToClose,
     setPostToClose,
     isTogglingClose,
@@ -288,6 +292,10 @@ export const ClinicianDashboard: React.FC<ClinicianDashboardProps> = ({
           discussionPage={discussionPage}
           setSearchPostsQuery={setSearchPostsQuery}
           setPostsPolicyFilter={setPostsPolicyFilter}
+          dateFilter={dateFilter}
+          setDateFilter={setDateFilter}
+          sortOrder={sortOrder}
+          setSortOrder={setSortOrder}
           setPostToClose={setPostToClose}
           handleTogglePostRepliesMode={handleTogglePostRepliesMode}
           handleTogglePostClose={handleTogglePostClose}

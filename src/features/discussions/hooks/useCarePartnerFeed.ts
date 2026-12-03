@@ -4,6 +4,10 @@ import { discussionApi } from '@/features/discussions/api/discussionApi';
 import { moderationApi } from '@/features/moderation/api/moderationApi';
 import { CommunityGroup, CurrentUser, Post } from '@/types';
 import React, { useEffect, useRef, useState } from 'react';
+import type {
+  DiscussionDateFilter,
+  DiscussionSortOrder,
+} from '../lib/discussionFilterTypes';
 
 export interface CarePartnerFeedProps {
   currentUser: CurrentUser;
@@ -40,6 +44,8 @@ export function useCarePartnerFeed({
   const [selectedStatusFilter, setSelectedStatusFilter] = useState<
     'all' | 'open' | 'closed'
   >('all');
+  const [dateFilter, setDateFilter] = useState<DiscussionDateFilter>('all');
+  const [sortOrder, setSortOrder] = useState<DiscussionSortOrder>('newest');
   const [searchQuery, setSearchQuery] = useState('');
   const [currentPage, setCurrentPage] = useState<number>(1);
   const POSTS_PER_PAGE = 5;
@@ -245,6 +251,8 @@ export function useCarePartnerFeed({
         search: searchQuery,
         section: viewSection,
         closed: selectedStatusFilter,
+        dateFilter,
+        sortOrder,
         groupId: groupId === 'all' ? undefined : groupId,
         condition:
           isStaff && selectedCondition !== 'all'
@@ -293,6 +301,8 @@ export function useCarePartnerFeed({
     searchQuery,
     viewSection,
     selectedStatusFilter,
+    dateFilter,
+    sortOrder,
   ]);
 
   const handleToggleLike = async (e: React.MouseEvent, postId: string) => {
@@ -443,6 +453,10 @@ export function useCarePartnerFeed({
     setSelectedGroupTab,
     selectedStatusFilter,
     setSelectedStatusFilter,
+    dateFilter,
+    setDateFilter,
+    sortOrder,
+    setSortOrder,
     searchQuery,
     setSearchQuery,
     currentPage,

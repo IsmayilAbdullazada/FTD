@@ -42,6 +42,10 @@ export const CarePartnerFeed: React.FC<CarePartnerFeedProps> = ({
     setSelectedGroupTab,
     selectedStatusFilter,
     setSelectedStatusFilter,
+    dateFilter,
+    setDateFilter,
+    sortOrder,
+    setSortOrder,
     searchQuery,
     setSearchQuery,
     currentPage,
@@ -250,6 +254,10 @@ export const CarePartnerFeed: React.FC<CarePartnerFeedProps> = ({
         setSelectedGroupTab={setSelectedGroupTab}
         selectedStatusFilter={selectedStatusFilter}
         setSelectedStatusFilter={setSelectedStatusFilter}
+        dateFilter={dateFilter}
+        setDateFilter={setDateFilter}
+        sortOrder={sortOrder}
+        setSortOrder={setSortOrder}
         searchQuery={searchQuery}
         setSearchQuery={setSearchQuery}
         setCurrentPage={setCurrentPage}

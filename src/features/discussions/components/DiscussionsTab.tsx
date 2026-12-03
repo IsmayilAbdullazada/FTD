@@ -154,7 +154,7 @@ export function DiscussionsTab({
             </button>
           </div>
         </div>
-        
+
         <div className="flex flex-col sm:flex-row gap-2.5">
           {/* Search Bar */}
           <div className="relative">
@@ -187,9 +187,7 @@ export function DiscussionsTab({
         <select
           aria-label="Sort discussions"
           value={sortOrder}
-          onChange={(e) =>
-            setSortOrder(e.target.value as DiscussionSortOrder)
-          }
+          onChange={(e) => setSortOrder(e.target.value as DiscussionSortOrder)}
           className="px-3 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 cursor-pointer"
         >
           <option value="newest">Newest first</option>
@@ -248,13 +246,21 @@ export function DiscussionsTab({
                           {post.commentCount}{' '}
                           {post.commentCount === 1 ? 'reply' : 'replies'}
                         </span>
-                        <span className="text-slate-300 dark:text-slate-700">·</span>
-                        <time dateTime={post.createdAt} className="text-slate-500 dark:text-slate-400 text-xs">
-                          {new Date(post.createdAt).toLocaleDateString('en-US', {
-                            month: 'short',
-                            day: 'numeric',
-                            year: 'numeric',
-                          })}
+                        <span className="text-slate-300 dark:text-slate-700">
+                          ·
+                        </span>
+                        <time
+                          dateTime={post.createdAt}
+                          className="text-slate-500 dark:text-slate-400 text-xs"
+                        >
+                          {new Date(post.createdAt).toLocaleDateString(
+                            'en-US',
+                            {
+                              month: 'short',
+                              day: 'numeric',
+                              year: 'numeric',
+                            },
+                          )}
                         </time>
                       </div>
 

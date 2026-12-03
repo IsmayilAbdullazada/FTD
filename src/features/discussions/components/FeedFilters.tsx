@@ -341,8 +341,7 @@ export function FeedFilters({
         </div>
 
         {/* Active Filter Chips Bar */}
-        {(hasActiveFilters ||
-          searchQuery) && (
+        {(hasActiveFilters || searchQuery) && (
           <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
             <span className="text-sm font-medium text-slate-500 dark:text-slate-400 mr-1">
               Active filters:

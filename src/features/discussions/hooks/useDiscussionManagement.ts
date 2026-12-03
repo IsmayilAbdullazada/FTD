@@ -33,10 +33,8 @@ export const useDiscussionManagement = ({
   const [searchPostsQuery, setSearchPostsQuery] = useState('');
   const [postsPolicyFilter, setPostsPolicyFilter] =
     useState<DiscussionPolicyFilter>('all');
-  const [dateFilter, setDateFilter] =
-    useState<DiscussionDateFilter>('all');
-  const [sortOrder, setSortOrder] =
-    useState<DiscussionSortOrder>('newest');
+  const [dateFilter, setDateFilter] = useState<DiscussionDateFilter>('all');
+  const [sortOrder, setSortOrder] = useState<DiscussionSortOrder>('newest');
   const [postToClose, setPostToClose] = useState<Post | null>(null);
   const [isTogglingClose, setIsTogglingClose] = useState(false);
 
@@ -119,11 +117,24 @@ export const useDiscussionManagement = ({
 
   useEffect(() => {
     setPage(1);
-  }, [audienceFilter, searchPostsQuery, postsPolicyFilter, dateFilter, sortOrder]);
+  }, [
+    audienceFilter,
+    searchPostsQuery,
+    postsPolicyFilter,
+    dateFilter,
+    sortOrder,
+  ]);
   const loadPostsEffect = useEffectEvent(() => loadPublishedPosts());
   useEffect(() => {
     loadPostsEffect();
-  }, [page, audienceFilter, searchPostsQuery, postsPolicyFilter, dateFilter, sortOrder]);
+  }, [
+    page,
+    audienceFilter,
+    searchPostsQuery,
+    postsPolicyFilter,
+    dateFilter,
+    sortOrder,
+  ]);
 
   const filteredDiscussions = filterDiscussions(
     publishedPosts,

@@ -78,9 +78,7 @@ test('applies date filtering and chronological sorting', async () => {
     }),
   );
 
-  await waitFor(() =>
-    expect(result.current.discussionPage.total).toBe(35),
-  );
+  await waitFor(() => expect(result.current.discussionPage.total).toBe(35));
 
   act(() => result.current.discussionPage.setPage(2));
 

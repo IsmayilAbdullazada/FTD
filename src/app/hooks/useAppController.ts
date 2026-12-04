@@ -13,6 +13,8 @@ import {
 } from '@/app/lib/appLocation';
 import { useAppData } from './useAppData';
 import { useAppViewState } from './useAppViewState';
+import { useAutoRefresh } from '@/shared/hooks/useAutoRefresh';
+import { REFRESH_INTERVALS } from '@/shared/config/refreshIntervals';
 
 function defaultTabFor(user: CurrentUser): string {
   return user.role === 'CLINICIAN_MODERATOR' || user.role === 'SYSTEM_ADMIN'
@@ -24,6 +26,31 @@ export function useAppController() {
   const data = useAppData();
   const view = useAppViewState();
   const { currentUser, allPersonas } = data.values;
+
+  // refresh notifications throughout the authenticated application
+  useAutoRefresh({
+    onRefresh: () => data.actions.refreshNotifications(currentUser),
+    intervalMs: REFRESH_INTERVALS.NOTIFICATIONS,
+    enabled: Boolean(currentUser),
+  });
+
+  // refresh the moderation badge and pending submissions.
+  useAutoRefresh({
+    onRefresh: () =>
+      data.actions.refreshModerationQueue(currentUser),
+    intervalMs: REFRESH_INTERVALS.MODERATION,
+    enabled:
+      Boolean(currentUser) &&
+      currentUser?.role !== 'CARE_PARTNER',
+  });
+
+  // refresh available community groups.
+  useAutoRefresh({
+    onRefresh: () => data.actions.reloadCohorts(currentUser),
+    intervalMs: REFRESH_INTERVALS.COHORTS,
+    enabled: Boolean(currentUser),
+  });
+
   const {
     setActiveTab,
     setClinicianTab,
@@ -125,7 +152,7 @@ export function useAppController() {
   function signOut(notice?: string): void {
     void authApi.logout();
     clearComposer();
-    data.actions.setCurrentUser(null);
+    data.actions.clearUserData();
     setSessionNotice(notice || null);
     setAuthMode('login');
     setIsAuthOpen(true);
@@ -279,7 +306,10 @@ export function useAppController() {
       closeAuth: () => setIsAuthOpen(false),
       openNotifications: () => {
         setIsNotificationsOpen(true);
-        void data.actions.refreshQueueAndNotifications(currentUser);
+        void data.actions.refreshNotifications(currentUser);
+        if (currentUser && currentUser.role !== 'CARE_PARTNER') {
+          void data.actions.refreshModerationQueue(currentUser);
+        }
       },
       closeNotifications: () => {
         setIsNotificationsOpen(false);
@@ -307,7 +337,7 @@ export function useAppController() {
       toggleAssistant: () => setIsAssistantOpen((open) => !open),
       closeAssistant: () => setIsAssistantOpen(false),
       refreshNotifications: () => {
-        if (currentUser) void data.actions.loadUserAndData(currentUser.id);
+        data.actions.refreshNotifications(currentUser);
       },
       setClinicianTab,
       navigateToConsole: (tab?: ClinicianDashboardTab) => {

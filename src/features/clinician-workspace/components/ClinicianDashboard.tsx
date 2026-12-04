@@ -90,6 +90,7 @@ export const ClinicianDashboard: React.FC<ClinicianDashboardProps> = ({
     audienceFilter,
     onQueueUpdated,
     setActionSuccessNotice,
+    autoRefreshEnabled: activeTab === 'discussions',
   });
 
   const {
@@ -155,6 +156,7 @@ export const ClinicianDashboard: React.FC<ClinicianDashboardProps> = ({
     onQueueUpdated,
     onPublishedPostsChanged: loadPublishedPosts,
     setActionSuccessNotice,
+    autoRefreshEnabled: activeTab === 'queue',
   });
 
   const {
@@ -175,6 +177,7 @@ export const ClinicianDashboard: React.FC<ClinicianDashboardProps> = ({
     audienceFilter,
     setActionSuccessNotice,
     onReassigned: onCohortCreated,
+    autoRefreshEnabled: activeTab === 'members' || activeTab === 'cohorts',
   });
 
   const {

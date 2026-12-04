@@ -1,5 +1,5 @@
 import { useDialogFocus } from '@/shared/hooks/useDialogFocus';
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useEffectEvent, useRef } from 'react';
 import { Clock, LogOut, CheckCircle2 } from 'lucide-react';
 
 interface SessionTimeoutModalProps {
@@ -21,6 +21,11 @@ export const SessionTimeoutModal: React.FC<SessionTimeoutModalProps> = ({
   const [remainingSeconds, setRemainingSeconds] = useState(warningSeconds);
   const showWarningRef = useRef(false);
   showWarningRef.current = showWarning;
+  // use the latest timeout callback without restarting
+  // the inactivity timer when application data refreshes.
+  const handleTimeout = useEffectEvent(() => {
+    onTimeout();
+  });
 
   const lastActivityRef = useRef<number>(Date.now());
   const timerCheckIntervalRef = useRef<ReturnType<
@@ -85,7 +90,7 @@ export const SessionTimeoutModal: React.FC<SessionTimeoutModalProps> = ({
         if (timerCheckIntervalRef.current !== null)
           clearInterval(timerCheckIntervalRef.current);
         setShowWarning(false);
-        onTimeout();
+        handleTimeout();
       } else if (inactiveMs >= warningThresholdMs && !showWarningRef.current) {
         // Trigger countdown warning
         const secondsLeft = Math.max(
@@ -106,37 +111,30 @@ export const SessionTimeoutModal: React.FC<SessionTimeoutModalProps> = ({
       if (warningCountdownIntervalRef.current !== null)
         clearInterval(warningCountdownIntervalRef.current);
     };
-  }, [isAuthenticated, timeoutMs, warningSeconds, onTimeout]);
+  }, [isAuthenticated, timeoutMs, warningSeconds]);
 
-  // Handle countdown interval when warning modal is open
+  // Handle countdown interval when warning modal is open.
   useEffect(() => {
-    if (showWarning) {
-      warningCountdownIntervalRef.current = setInterval(() => {
-        setRemainingSeconds((prev) => {
-          if (prev <= 1) {
-            if (warningCountdownIntervalRef.current !== null)
-              clearInterval(warningCountdownIntervalRef.current);
-            setShowWarning(false);
-            onTimeout();
-            return 0;
-          }
-          return prev - 1;
-        });
-      }, 1000);
-    } else {
-      if (warningCountdownIntervalRef.current) {
-        if (warningCountdownIntervalRef.current !== null)
-          clearInterval(warningCountdownIntervalRef.current);
-      }
-    }
+    if (!showWarning || !isAuthenticated) return;
+
+    warningCountdownIntervalRef.current = window.setInterval(() => {
+      const inactiveMs = Date.now() - lastActivityRef.current;
+
+      const secondsLeft = Math.max(
+        0,
+        Math.ceil((timeoutMs - inactiveMs) / 1000),
+      );
+
+      setRemainingSeconds(secondsLeft);
+    }, 1000);
 
     return () => {
-      if (warningCountdownIntervalRef.current) {
-        if (warningCountdownIntervalRef.current !== null)
-          clearInterval(warningCountdownIntervalRef.current);
+      if (warningCountdownIntervalRef.current !== null) {
+        window.clearInterval(warningCountdownIntervalRef.current);
+        warningCountdownIntervalRef.current = null;
       }
     };
-  }, [showWarning, onTimeout]);
+  }, [showWarning, isAuthenticated, timeoutMs]);
 
   const dialogRef = useDialogFocus(showWarning && isAuthenticated);
   if (!showWarning || !isAuthenticated) return null;

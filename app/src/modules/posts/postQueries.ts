@@ -117,7 +117,7 @@ export async function queryPostPage(
   offset: number,
   sortOrder: 'newest' | 'oldest' = 'newest',
 ) {
-  const direction = sortOrder === 'newest' ? 'ASC' : 'DESC';
+  const direction = sortOrder === 'newest' ? 'DESC' : 'ASC';
 
   const [result, countResult] = await Promise.all([
     query(

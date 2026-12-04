@@ -1,6 +1,6 @@
 import { reportError } from '@/shared/lib/logger';
 import { ApiError } from '@/shared/api/httpClient';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { communityApi } from '@/features/community/api/communityApi';
 import { moderationApi } from '@/features/moderation/api/moderationApi';
 import { notificationApi } from '@/features/notifications/api/notificationApi';
@@ -21,13 +21,28 @@ export function useAppData() {
   const [pendingQueue, setPendingQueue] = useState<QueueItem[]>([]);
   const [notifications, setNotifications] = useState<DirectMessage[]>([]);
 
+  // prevent outdated requests from updating application data
+  // after logout or account switching.
+  const sessionVersion = useRef(0);
+  const notificationRequestVersion = useRef(0);
+  const queueRequestVersion = useRef(0);
+  const cohortRequestVersion = useRef(0);
+  const bootstrapInProgress = useRef(false);
+
   async function loadUserAndData(
     asUserId?: string,
     onUserLoaded?: (user: CurrentUser) => void,
   ): Promise<void> {
+    const version = ++sessionVersion.current;
+    bootstrapInProgress.current = true;
     setBootstrapError(null);
     try {
       const userResult = await communityApi.getCurrentUser(asUserId);
+
+      if (version !== sessionVersion.current) {
+        return;
+      }
+
       setCurrentUser(userResult.user);
       setAllPersonas(userResult.allPersonas);
       onUserLoaded?.(userResult.user);
@@ -41,12 +56,19 @@ export function useAppData() {
           notificationApi.getNotifications(),
         ],
       );
+
+      if (version !== sessionVersion.current) {
+        return;
+      }
+
       setCohorts(cohortResult);
       setPendingTriageCount(queueResult.totalPending);
       setPendingQueue(queueResult.items);
       setNotifications(notificationResult.messages || []);
-      setCurrentUser(userResult.user);
     } catch (error) {
+      if (version !== sessionVersion.current) {
+        return;
+      }
       if (!(error instanceof ApiError && error.status === 401)) {
         setBootstrapError(
           error instanceof Error
@@ -55,34 +77,106 @@ export function useAppData() {
         );
         reportError('Failed to bootstrap app data:', error);
       }
+    } finally {
+      if (version === sessionVersion.current) {
+        bootstrapInProgress.current = false;
+      }
+    }
+  }
+
+  async function refreshNotifications(user: CurrentUser | null): Promise<void> {
+    if (!user || bootstrapInProgress.current) return;
+
+    const session = sessionVersion.current;
+    const version = ++notificationRequestVersion.current;
+
+    try {
+      const result = await notificationApi.getNotifications();
+
+      if (
+        session !== sessionVersion.current ||
+        version !== notificationRequestVersion.current
+      ) {
+        return;
+      }
+
+      setNotifications(result.messages || []);
+    } catch (error) {
+      reportError('Failed to refresh notifications:', error);
+    }
+  }
+
+  async function refreshModerationQueue(
+    user: CurrentUser | null,
+  ): Promise<void> {
+    if (!user || bootstrapInProgress.current) return;
+
+    if (user.role === 'CARE_PARTNER') {
+      setPendingTriageCount(0);
+      setPendingQueue([]);
+      return;
+    }
+
+    const session = sessionVersion.current;
+    const version = ++queueRequestVersion.current;
+
+    try {
+      const result = await moderationApi.getModerationQueue();
+
+      if (
+        session !== sessionVersion.current ||
+        version !== queueRequestVersion.current
+      ) {
+        return;
+      }
+
+      setPendingTriageCount(result.totalPending || 0);
+      setPendingQueue(result.items || []);
+    } catch (error) {
+      reportError('Failed to refresh moderation queue:', error);
     }
   }
 
   async function refreshQueueAndNotifications(
     user: CurrentUser | null,
   ): Promise<void> {
-    try {
-      if (user?.role !== 'CARE_PARTNER') {
-        const queueResult = await moderationApi.getModerationQueue();
-        setPendingTriageCount(queueResult.totalPending || 0);
-        setPendingQueue(queueResult.items || []);
-      } else {
-        setPendingTriageCount(0);
-        setPendingQueue([]);
-      }
-      if (user) {
-        const result = await notificationApi.getNotifications();
-        setNotifications(result.messages || []);
-      }
-    } catch (error) {
-      reportError('Request failed', error);
-    }
+    if (!user) return;
+
+    await Promise.all([
+      refreshModerationQueue(user),
+      refreshNotifications(user),
+    ]);
   }
 
   async function reloadCohorts(user: CurrentUser | null): Promise<void> {
-    if (!user) return;
+    if (!user || bootstrapInProgress.current) return;
+
+    const session = sessionVersion.current;
+    const version = ++cohortRequestVersion.current;
+
     const result = await communityApi.getCohorts();
+
+    if (
+      session !== sessionVersion.current ||
+      version !== cohortRequestVersion.current
+    ) {
+      return;
+    }
+
     setCohorts(result);
+  }
+
+  function clearUserData(): void {
+    sessionVersion.current++;
+    bootstrapInProgress.current = false;
+
+    setCurrentUser(null);
+    setAllPersonas([]);
+    setCohorts([]);
+    setPendingTriageCount(0);
+    setPendingQueue([]);
+    setNotifications([]);
+    setBootstrapError(null);
   }
 
   return {
@@ -98,7 +192,10 @@ export function useAppData() {
     actions: {
       loadUserAndData,
       refreshQueueAndNotifications,
+      refreshNotifications,
+      refreshModerationQueue,
       reloadCohorts,
+      clearUserData,
       setCurrentUser,
     },
   };

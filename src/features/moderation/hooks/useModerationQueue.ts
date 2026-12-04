@@ -12,6 +12,8 @@ import type {
   QueueItem,
   RejectionReason,
 } from '@/types';
+import { useAutoRefresh } from '@/shared/hooks/useAutoRefresh';
+import { REFRESH_INTERVALS } from '@/shared/config/refreshIntervals';
 
 interface UseModerationQueueOptions {
   currentUser: CurrentUser;
@@ -21,6 +23,7 @@ interface UseModerationQueueOptions {
   onQueueUpdated: () => void;
   onPublishedPostsChanged: () => Promise<void>;
   setActionSuccessNotice: Dispatch<SetStateAction<string | null>>;
+  autoRefreshEnabled?: boolean;
 }
 
 export function useModerationQueue({
@@ -31,6 +34,7 @@ export function useModerationQueue({
   onQueueUpdated,
   onPublishedPostsChanged,
   setActionSuccessNotice,
+  autoRefreshEnabled = false,
 }: UseModerationQueueOptions) {
   const [queueItems, setQueueItems] = useState<QueueItem[]>([]);
   const [loadingQueue, setLoadingQueue] = useState(true);
@@ -86,18 +90,13 @@ export function useModerationQueue({
     loadQueueEffect();
   }, [page, audienceFilter]);
 
-  const acceptSnapshot = useEffectEvent(() => {
-    if (initialQueue && page === 1 && audienceFilter === 'all') {
-      setQueueItems(initialQueue.items);
-      setTotal(initialQueue.totalPending);
-      setLoadingQueue(false);
-      if (initialQueue.items[0]) initItemState(initialQueue.items[0]);
-    }
-  });
-  useEffect(() => {
-    acceptSnapshot();
-  }, [initialQueue]);
+  const draftEdited = useRef(false);
+  const queueRequestInProgress = useRef(false);
+  const queueMutationInProgress = useRef(false);
+  const queueInteractionVersion = useRef(0);
   const initItemState = (item: QueueItem) => {
+    draftEdited.current = false;
+    queueInteractionVersion.current++;
     setApproveAudience(item.condition ?? 'FTD');
     setSanitizedDraft(item.sanitizedContent || item.rawContent);
     setSelectedGroupIds(
@@ -109,10 +108,36 @@ export function useModerationQueue({
     setModeratorNotes('');
   };
 
+  // prevent automatic refreshes from replacing unsaved edits.
+  const markDraftEdited = () => {
+    draftEdited.current = true;
+    queueInteractionVersion.current++;
+  };
+
   const requestVersion = useRef(0);
-  const loadQueue = async (preferredItemId?: string) => {
+  const loadQueue = async (
+    preferredItemId?: string,
+    background = false,
+  ) => {
+    if (
+      background &&
+      (
+        queueRequestInProgress.current ||
+        queueMutationInProgress.current ||
+        draftEdited.current ||
+        showRejectModal ||
+        showPrivateReplyModal
+      )
+    ) {
+      return;
+    }
     const version = ++requestVersion.current;
-    setLoadingQueue(true);
+    const interactionVersion = queueInteractionVersion.current;
+
+    queueRequestInProgress.current = true;
+    if (!background) {
+      setLoadingQueue(true);
+    }
     try {
       const queueResponse = await moderationApi.getModerationQueue(
         page,
@@ -121,24 +146,73 @@ export function useModerationQueue({
       );
 
       if (version !== requestVersion.current) return;
+      // ignore background response if clinician has interacted with
+      // the draft since the request began
+      if (
+        background &&
+        (
+          interactionVersion !== queueInteractionVersion.current ||
+          draftEdited.current ||
+          queueMutationInProgress.current
+        )
+      ) {
+        return;
+      }
       const filteredItems = queueResponse.items;
+      const preservedIndex = background && activeItem
+      ? filteredItems.findIndex(
+          (item) =>
+            item.id === activeItem.id &&
+            item.type === activeItem.type,
+        )
+      : -1;
+      const nextIndex = background
+        ? Math.max(0, preservedIndex)
+        : preferredItemId
+          ? Math.max(
+              0,
+              filteredItems.findIndex((item) => item.id === preferredItemId),
+            )
+          : 0;
       setQueueItems(filteredItems);
       setTotal(queueResponse.totalPending);
-      const nextIndex = preferredItemId
-        ? Math.max(
-            0,
-            filteredItems.findIndex((item) => item.id === preferredItemId),
-          )
-        : 0;
       setSelectedIndex(nextIndex);
-      if (filteredItems.length > 0) initItemState(filteredItems[nextIndex]);
-      else if (page > 1) setPage(page - 1);
+      if (filteredItems.length > 0) {
+        initItemState(filteredItems[nextIndex]);
+      } else {
+        draftEdited.current = false;
+        queueInteractionVersion.current++;
+      
+        if (page > 1) {
+          setPage(page - 1);
+        }
+      }
     } catch (error) {
       reportError('Request failed', error);
     } finally {
-      if (version === requestVersion.current) setLoadingQueue(false);
+      if (version === requestVersion.current) {
+        queueRequestInProgress.current = false;
+        setLoadingQueue(false);
+      }
     }
   };
+
+  // prevent polling from interfering with moderation actions
+  async function runQueueMutation(
+    action: () => Promise<void>,
+  ): Promise<void> {
+    if (queueMutationInProgress.current) return;
+
+    queueMutationInProgress.current = true;
+    queueInteractionVersion.current++;
+
+    try {
+      await action();
+    } finally {
+      queueMutationInProgress.current = false;
+      queueInteractionVersion.current++;
+    }
+  }
 
   const handleSelectItem = (index: number) => {
     setSelectedIndex(index);
@@ -262,6 +336,7 @@ export function useModerationQueue({
 
   const handleCleanPersonalInfo = () => {
     if (!activeItem) return;
+    markDraftEdited();
     const source =
       sanitizedDraft.trim().length > 0 ? sanitizedDraft : activeItem.rawContent;
     const cleaned = sanitizePersonalInfo(source, activeItem.phiAlerts);
@@ -275,6 +350,17 @@ export function useModerationQueue({
     setSelectedIndex(0);
   };
 
+  // refresh the moderation queue only when it is safe
+  // to replace the current server data
+  useAutoRefresh({
+    onRefresh: () => loadQueue(undefined, true),
+    intervalMs: REFRESH_INTERVALS.MODERATION,
+    enabled:
+      autoRefreshEnabled &&
+      !showRejectModal &&
+      !showPrivateReplyModal &&
+      !isSendingPrivateReply,
+  });
   return {
     queueItems,
     loadingQueue,
@@ -282,23 +368,49 @@ export function useModerationQueue({
     activeItem,
     queuePage,
     approveAudience,
-    setApproveAudience,
+    setApproveAudience: (value: SetStateAction<Audience>) => {
+      markDraftEdited();
+      setApproveAudience(value);
+    },
     sanitizedDraft,
-    setSanitizedDraft,
+    setSanitizedDraft: (value: SetStateAction<string>) => {
+      markDraftEdited();
+      setSanitizedDraft(value);
+    },
     selectedGroupIds,
-    setSelectedGroupIds,
+    setSelectedGroupIds: (value: SetStateAction<string[]>) => {
+      markDraftEdited();
+      setSelectedGroupIds(value);
+    },
     allowUnmoderatedReplies,
-    setAllowUnmoderatedReplies,
+    setAllowUnmoderatedReplies: (
+      value: SetStateAction<boolean>,
+    ) => {
+      markDraftEdited();
+      setAllowUnmoderatedReplies(value);
+    },
     moderatorNotes,
-    setModeratorNotes,
+    setModeratorNotes: (value: SetStateAction<string>) => {
+      markDraftEdited();
+      setModeratorNotes(value);
+    },
     showRejectModal,
-    setShowRejectModal,
+    setShowRejectModal: (value: SetStateAction<boolean>) => {
+      queueInteractionVersion.current++;
+      setShowRejectModal(value);
+    },
+    
     rejectionCode,
     setRejectionCode,
     customRejectionText,
     setCustomRejectionText,
     showPrivateReplyModal,
-    setShowPrivateReplyModal,
+    setShowPrivateReplyModal: (
+      value: SetStateAction<boolean>,
+    ) => {
+      queueInteractionVersion.current++;
+      setShowPrivateReplyModal(value);
+    },
     privateReplyMessage,
     setPrivateReplyMessage,
     privateReplyAction,
@@ -306,9 +418,14 @@ export function useModerationQueue({
     isSendingPrivateReply,
     loadQueue,
     handleSelectItem,
-    handlePublish,
-    handleConfirmReject,
-    handleSendPrivateReply,
+    handlePublish: () =>
+      runQueueMutation(handlePublish),
+    
+    handleConfirmReject: () =>
+      runQueueMutation(handleConfirmReject),
+    
+    handleSendPrivateReply: () =>
+      runQueueMutation(handleSendPrivateReply),
     handleCleanPersonalInfo,
     changeQueuePage,
   };

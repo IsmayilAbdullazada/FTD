@@ -8,6 +8,8 @@ import type {
   DiscussionDateFilter,
   DiscussionSortOrder,
 } from '../lib/discussionFilterTypes';
+import { useAutoRefresh } from '@/shared/hooks/useAutoRefresh';
+import { REFRESH_INTERVALS } from '@/shared/config/refreshIntervals';
 
 export interface CarePartnerFeedProps {
   currentUser: CurrentUser;
@@ -240,10 +242,43 @@ export function useCarePartnerFeed({
   };
 
   const requestVersion = useRef(0);
-  const loadFeed = async (groupId?: string) => {
+  const feedRequestInProgress = useRef(false);
+  const feedMutationInProgress = useRef(false);
+  const feedMutationVersion = useRef(0);
+
+  // protect feed mutations from stale background responses
+  async function runFeedMutation(action: () => Promise<void>): Promise<void> {
+    if (feedMutationInProgress.current) return;
+
+    feedMutationInProgress.current = true;
+    feedMutationVersion.current++;
+
+    try {
+      await action();
+    } finally {
+      feedMutationInProgress.current = false;
+      feedMutationVersion.current++;
+    }
+  }
+
+  const loadFeed = async (groupId?: string, background = false) => {
+    if (
+      background &&
+      (feedRequestInProgress.current || feedMutationInProgress.current)
+    ) {
+      return;
+    }
+
     const version = ++requestVersion.current;
-    setLoading(true);
-    setFeedError(null);
+    const mutationVersion = feedMutationVersion.current;
+
+    feedRequestInProgress.current = true;
+
+    if (!background) {
+      setLoading(true);
+      setFeedError(null);
+    }
+
     try {
       const res = await discussionApi.getPosts({
         page: currentPage,
@@ -259,7 +294,14 @@ export function useCarePartnerFeed({
             ? selectedCondition
             : undefined,
       });
-      if (version !== requestVersion.current) return;
+      if (
+        version !== requestVersion.current ||
+        mutationVersion !== feedMutationVersion.current ||
+        (background && feedMutationInProgress.current)
+      ) {
+        return;
+      }
+      setFeedError(null);
       let feedPosts = res.posts || [];
       // Clinician moderators and admins only view published discussions in the discussions tab
       if (
@@ -278,14 +320,21 @@ export function useCarePartnerFeed({
           initialLikes[p.id] = p.isUpvoted;
         }
       });
-      setLikedPosts((prev) => ({ ...initialLikes, ...prev }));
+      setLikedPosts((prev) => ({ ...prev, ...initialLikes }));
     } catch (err) {
+      if (version !== requestVersion.current) return;
+
       reportError('Failed to load feed:', err);
-      setFeedError(
-        'We could not load discussions. Check your connection and try again.',
-      );
+      if (!background) {
+        setFeedError(
+          'We could not load discussions. Check your connection and try again.',
+        );
+      }
     } finally {
-      if (version === requestVersion.current) setLoading(false);
+      if (version === requestVersion.current) {
+        feedRequestInProgress.current = false;
+        setLoading(false);
+      }
     }
   };
 
@@ -305,9 +354,31 @@ export function useCarePartnerFeed({
     sortOrder,
   ]);
 
+  // Automatically refresh the discussion feed without
+  // interrupting the user's current view.
+  useAutoRefresh({
+    onRefresh: () => loadFeed(selectedGroupTab, true),
+    intervalMs: REFRESH_INTERVALS.DISCUSSIONS,
+    enabled:
+      !selectedPost &&
+      !editingPost &&
+      !confirmDeletePost &&
+      !isSavingEdit &&
+      !isDeletingPost &&
+      !Object.values(isSendingCareReply).some(Boolean),
+  });
+
   const handleToggleLike = async (e: React.MouseEvent, postId: string) => {
     e.stopPropagation();
+
+    if (feedMutationInProgress.current) return;
+
     const currentPost = posts.find((p) => p.id === postId);
+    if (!currentPost) return;
+
+    feedMutationInProgress.current = true;
+    feedMutationVersion.current++;
+
     const wasLiked =
       likedPosts[postId] !== undefined
         ? likedPosts[postId]
@@ -316,31 +387,60 @@ export function useCarePartnerFeed({
 
     setLikedPosts((prev) => ({ ...prev, [postId]: newLiked }));
     setPosts((prev) =>
-      prev.map((p) => {
-        if (p.id === postId) {
-          const delta = newLiked ? 1 : -1;
-          return {
-            ...p,
-            upvotes: Math.max(0, p.upvotes + delta),
-            isUpvoted: newLiked,
-          };
-        }
-        return p;
-      }),
+      prev.map((p) =>
+        p.id === postId
+          ? {
+              ...p,
+              upvotes: Math.max(0, p.upvotes + (newLiked ? 1 : -1)),
+              isUpvoted: newLiked,
+            }
+          : p,
+      ),
     );
 
     try {
       const res = await discussionApi.togglePostUpvote(postId);
+
+      // synchronize with the server response
       setPosts((prev) =>
         prev.map((p) =>
           p.id === postId
-            ? { ...p, upvotes: res.upvotes, isUpvoted: res.isUpvoted }
+            ? {
+                ...p,
+                upvotes: res.upvotes,
+                isUpvoted: res.isUpvoted,
+              }
             : p,
         ),
       );
-      setLikedPosts((prev) => ({ ...prev, [postId]: res.isUpvoted }));
+
+      setLikedPosts((prev) => ({
+        ...prev,
+        [postId]: res.isUpvoted,
+      }));
     } catch (err) {
       reportError('Failed to upvote post:', err);
+
+      // restore the previous upvote state if the request fails
+      setLikedPosts((prev) => ({
+        ...prev,
+        [postId]: wasLiked,
+      }));
+
+      setPosts((prev) =>
+        prev.map((p) =>
+          p.id === postId
+            ? {
+                ...p,
+                upvotes: currentPost.upvotes,
+                isUpvoted: wasLiked,
+              }
+            : p,
+        ),
+      );
+    } finally {
+      feedMutationInProgress.current = false;
+      feedMutationVersion.current++;
     }
   };
 
@@ -395,6 +495,7 @@ export function useCarePartnerFeed({
     } catch (err) {
       reportError('Failed to withdraw post:', err);
       setActionNotice('Unable to withdraw question. Please try again.');
+      await loadFeed(selectedGroupTab);
     } finally {
       setIsDeletingPost(false);
     }
@@ -501,8 +602,12 @@ export function useCarePartnerFeed({
     loadFeed,
     handleToggleLike,
     handleStartEdit,
-    handleSaveEdit,
-    handleConfirmWithdraw,
-    handleSendPrivateCareReply,
+    handleSaveEdit: (e: React.FormEvent) =>
+      runFeedMutation(() => handleSaveEdit(e)),
+
+    handleConfirmWithdraw: () => runFeedMutation(handleConfirmWithdraw),
+
+    handleSendPrivateCareReply: (postId: string) =>
+      runFeedMutation(() => handleSendPrivateCareReply(postId)),
   };
 }

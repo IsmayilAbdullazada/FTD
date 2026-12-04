@@ -24,6 +24,8 @@ import { ReassignMemberDialog } from '@/features/community/components/ReassignMe
 import { DashboardHeader } from '@/features/clinician-workspace/components/DashboardHeader';
 import { DashboardNavigation } from '@/features/clinician-workspace/components/DashboardNavigation';
 import type { ClinicianDashboardTab } from '@/features/clinician-workspace/types';
+import { useDeleteCohort } from '@/features/community/hooks/useDeleteCohort';
+import { DeleteCohortDialog } from '@/features/community/components/DeleteCohortDialog';
 
 interface ClinicianDashboardProps {
   currentUser: CurrentUser;
@@ -192,6 +194,18 @@ export const ClinicianDashboard: React.FC<ClinicianDashboardProps> = ({
     setActionSuccessNotice,
   });
 
+  const {
+    groupToDelete,
+    isDeletingGroup,
+    deleteGroupError,
+    openDeleteGroup,
+    cancelDeleteGroup,
+    handleDeleteGroup,
+  } = useDeleteCohort({
+    onCohortDeleted: onCohortCreated,
+    setActionSuccessNotice,
+  });
+
   const [libraryGuides, setLibraryGuides] = useState<ClinicalResource[]>([]);
   async function loadLibraryGuides() {
     try {
@@ -314,6 +328,7 @@ export const ClinicianDashboard: React.FC<ClinicianDashboardProps> = ({
             setSelectedCohortFilter(cohortId);
             setActiveTab('members');
           }}
+          onDeleteGroup={openDeleteGroup}
         />
       )}
 
@@ -354,6 +369,13 @@ export const ClinicianDashboard: React.FC<ClinicianDashboardProps> = ({
         onDescriptionChange={setNewGroupDescription}
         submitting={isSubmittingGroup}
         onSubmit={handleCreateGroup}
+      />
+      <DeleteCohortDialog
+        group={groupToDelete}
+        deleting={isDeletingGroup}
+        error={deleteGroupError}
+        onCancel={cancelDeleteGroup}
+        onConfirm={handleDeleteGroup}
       />
       <ReassignMemberDialog
         member={reassigningUser}

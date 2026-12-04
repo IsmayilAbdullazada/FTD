@@ -64,6 +64,106 @@ router.post(
   }),
 );
 
+router.delete(
+  '/:id',
+  requireStaff,
+  asyncHandler(async (req, res) => {
+    const groupId = z.string().min(1).parse(req.params.id);
+
+    await transaction(async (client) => {
+      // Find and lock the group before checking associated records.
+      const group = (
+        await client.query(
+          `SELECT id, name, slug, is_general_board
+           FROM cohorts
+           WHERE id=$1
+           FOR UPDATE`,
+          [groupId],
+        )
+      ).rows[0];
+
+      if (!group) {
+        throw new HttpError(404, 'Group not found');
+      }
+
+      // The general discussion board cannot be deleted.
+      if (group.is_general_board) {
+        throw new HttpError(
+          403,
+          'The general discussion board cannot be deleted',
+        );
+      }
+
+      // Check whether the group has associated members,
+      // discussions, or invitations.
+      const dependencies = (
+        await client.query(
+          `SELECT
+            EXISTS(
+              SELECT 1 FROM cohort_members WHERE cohort_id=$1
+            ) AS has_members,
+            EXISTS(
+              SELECT 1 FROM post_groups WHERE cohort_id=$1
+            ) AS has_posts,
+            EXISTS(
+              SELECT 1 FROM invitations WHERE primary_cohort_slug=$2
+            ) AS has_invitations`,
+          [groupId, group.slug],
+        )
+      ).rows[0];
+
+      if (dependencies.has_members) {
+        throw new HttpError(
+          409,
+          'This group cannot be deleted because it has associated members.',
+        );
+      }
+
+      if (dependencies.has_posts) {
+        throw new HttpError(
+          409,
+          'This group cannot be deleted because it contains discussions.',
+        );
+      }
+
+      if (dependencies.has_invitations) {
+        throw new HttpError(
+          409,
+          'This group cannot be deleted because it has associated invitations.',
+        );
+      }
+
+      // Permanently delete the group.
+      await client.query(
+        'DELETE FROM cohorts WHERE id=$1',
+        [groupId],
+      );
+
+      // Record the deletion in the moderation audit log.
+      await client.query(
+        `INSERT INTO moderation_audit(
+          moderator_id,
+          entity_type,
+          entity_id,
+          action_taken,
+          notes
+        )
+        VALUES($1,'COHORT',$2,'DELETED_COHORT',$3)`,
+        [
+          req.user!.id,
+          groupId,
+          `Deleted group: ${group.name}`,
+        ],
+      );
+    });
+
+    res.json({
+      success: true,
+      groupId,
+    });
+  }),
+);
+
 router.get(
   '/members',
   requireStaff,

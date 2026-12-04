@@ -1,4 +1,4 @@
-import { ArrowRight, MapPin, Plus } from 'lucide-react';
+import { ArrowRight, MapPin, Plus, Trash2 } from 'lucide-react';
 import { Pagination } from '@/shared/components/Pagination';
 import {
   getFullGroupName,
@@ -23,6 +23,7 @@ interface CohortsTabProps {
   pagination: PaginationModel<CommunityGroup>;
   onCreateGroup: () => void;
   onSelectCohort: (cohortId: string) => void;
+  onDeleteGroup: (cohort: CommunityGroup) => void;
 }
 
 export function CohortsTab({
@@ -31,6 +32,7 @@ export function CohortsTab({
   pagination,
   onCreateGroup,
   onSelectCohort,
+  onDeleteGroup,
 }: CohortsTabProps) {
   return (
     <div className="space-y-5">
@@ -40,8 +42,8 @@ export function CohortsTab({
             Community Groups
           </h2>
           <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
-            Regional and clinic-wide support cohorts. Click any group card to
-            view its enrolled members.
+            Regional and clinic-wide support cohorts. View enrolled members
+            and manage community groups.
           </p>
         </div>
 
@@ -60,7 +62,7 @@ export function CohortsTab({
             All Groups ({cohorts.length})
           </span>
           <span className="text-xs sm:text-sm text-slate-400 dark:text-slate-500">
-            Click a card to filter members
+            Manage groups and memberships
           </span>
         </div>
 
@@ -72,16 +74,7 @@ export function CohortsTab({
             return (
               <div
                 key={cohort.id}
-                onClick={() => onSelectCohort(cohort.id)}
-                onKeyDown={(event) => {
-                  if (event.key === 'Enter' || event.key === ' ') {
-                    event.preventDefault();
-                    onSelectCohort(cohort.id);
-                  }
-                }}
                 className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 space-y-3.5 flex flex-col justify-between cursor-pointer group hover:border-[#002D72] dark:hover:border-blue-500 hover:shadow-xs transition-all text-left"
-                role="button"
-                tabIndex={0}
               >
                 <div className="space-y-2.5">
                   <div className="flex items-start justify-between gap-2">
@@ -106,11 +99,26 @@ export function CohortsTab({
                   </p>
                 </div>
 
-                <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-end text-sm text-slate-500 dark:text-slate-400 group-hover:text-[#002D72] dark:group-hover:text-blue-400 transition">
-                  <span className="font-semibold flex items-center gap-1">
+                <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between flex-wrap gap-2 text-sm">
+                  {!cohort.isGeneralBoard && (
+                    <button
+                      type="button"
+                      onClick={() => onDeleteGroup(cohort)}
+                      aria-label={`Delete ${getProperGroupName(cohort)}`}
+                      className="inline-flex items-center gap-1.5 px-2 py-1.5 rounded-lg font-semibold text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                      <span>Delete</span>
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => onSelectCohort(cohort.id)}
+                    className="ml-auto inline-flex items-center gap-1 px-2 py-1.5 rounded-lg font-semibold text-slate-500 dark:text-slate-400 hover:text-[#002D72] dark:hover:text-blue-400 transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#002D72]"
+                  >
                     <span>View members</span>
-                    <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-                  </span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
                 </div>
               </div>
             );

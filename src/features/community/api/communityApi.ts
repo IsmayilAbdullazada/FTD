@@ -35,6 +35,17 @@ export const communityApi = {
     });
   },
 
+  deleteCohort: async (
+    groupId: string,
+  ): Promise<{ success: boolean; groupId: string }> => {
+    return safeFetchJson(
+      `/api/v1/cohorts/${encodeURIComponent(groupId)}`,
+      {
+        method: 'DELETE',
+      },
+    );
+  },
+
   // Group Members Management for Moderator
   getGroupMembers: async (groupId?: string): Promise<GroupMember[]> => {
     const normalized = groupId && groupId !== 'all' ? groupId : undefined;

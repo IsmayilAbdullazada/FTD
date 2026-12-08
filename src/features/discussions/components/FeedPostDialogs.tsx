@@ -6,6 +6,12 @@ import type {
   useCarePartnerFeed,
 } from '../hooks/useCarePartnerFeed';
 
+import {
+  DISCUSSION_TOPICS,
+  isDiscussionTopic,
+  isValidEditedTitle,
+} from '../lib/discussionTopics';
+
 type Props = Pick<
   ReturnType<typeof useCarePartnerFeed>,
   | 'editingPost'
@@ -85,14 +91,25 @@ export function FeedPostDialogs({
                 <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300">
                   Topic / Question Title
                 </label>
-                <input
+                <select
                   aria-label="Topic / Question Title"
-                  type="text"
                   value={editTitle}
                   onChange={(e) => setEditTitle(e.target.value)}
                   className="w-full px-3.5 py-2.5 min-h-11 text-base rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-[#002D72] dark:focus:ring-blue-500"
                   required
-                />
+                >
+                  {!isDiscussionTopic(editingPost.title) && (
+                    <option value={editingPost.title}>
+                      {editingPost.title} (Original title)
+                    </option>
+                  )}
+
+                  {DISCUSSION_TOPICS.map((topic) => (
+                    <option key={topic} value={topic}>
+                      {topic}
+                    </option>
+                  ))}
+                </select>
               </div>
 
               <div className="space-y-1.5">
@@ -101,6 +118,9 @@ export function FeedPostDialogs({
                 </label>
                 <textarea
                   aria-label="Details"
+                  spellCheck={true}
+                  minLength={5}
+                  maxLength={20000}
                   rows={4}
                   value={editContent}
                   onChange={(e) => setEditContent(e.target.value)}
@@ -138,7 +158,10 @@ export function FeedPostDialogs({
                 <button
                   type="submit"
                   disabled={
-                    isSavingEdit || !editTitle.trim() || !editContent.trim()
+                    isSavingEdit ||
+                    !isValidEditedTitle(editTitle, editingPost.title) ||
+                    editContent.trim().length < 5 ||
+                    !editCohortId
                   }
                   className="min-h-11 px-6 py-2.5 bg-[#002D72] hover:bg-blue-900 dark:bg-blue-600 dark:hover:bg-blue-500 disabled:bg-slate-300 dark:disabled:bg-slate-800 text-white rounded-xl text-sm font-semibold transition cursor-pointer shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#002D72]"
                 >

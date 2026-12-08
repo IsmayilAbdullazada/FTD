@@ -729,7 +729,7 @@ test('remaining maintenance and moderation actions use the same guarded, audited
     const created = await request(
       '/posts',
       {
-        title: 'Pending console moderation ' + decision + ' ' + suffix,
+        title: 'Other' + decision + ' ' + suffix,
         content:
           'A care partner test question about consistent daily routines.',
         targetCohortId: 'group-general',

@@ -7,6 +7,10 @@ import {
 import { X } from 'lucide-react';
 import type { Dispatch, FormEventHandler, SetStateAction } from 'react';
 import { GuidelinesReminder } from '@/features/policies';
+import {
+  DISCUSSION_TOPICS,
+  isDiscussionTopic,
+} from '../lib/discussionTopics';
 
 interface CreatePostDialogProps {
   open: boolean;
@@ -86,15 +90,25 @@ export function CreatePostDialog({
             >
               <div>
                 <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
-                  Title
+                  Topic / Question
                 </label>
-                <input
-                  aria-label="Title"
+                <select
+                  aria-label="Topic / Question"
                   value={npTitle}
                   onChange={(e) => setNpTitle(e.target.value)}
-                  className="w-full px-3 py-2.5 text-base sm:text-sm border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white rounded-lg focus:outline-none focus:ring-1 focus:ring-[#002D72] dark:focus:ring-blue-400"
+                  className="w-full px-3.5 py-2.5 min-h-11 text-base rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-[#002D72] dark:focus:ring-blue-500"
                   required
-                />
+                >
+                  <option value="" disabled>
+                    Select a topic
+                  </option>
+
+                  {DISCUSSION_TOPICS.map((topic) => (
+                    <option key={topic} value={topic}>
+                      {topic}
+                    </option>
+                  ))}
+                </select>
               </div>
 
               <div>
@@ -103,6 +117,9 @@ export function CreatePostDialog({
                 </label>
                 <textarea
                   aria-label="Post"
+                  spellCheck={true}
+                  minLength={5}
+                  maxLength={20000}
                   rows={5}
                   value={npContent}
                   onChange={(e) => setNpContent(e.target.value)}
@@ -175,8 +192,8 @@ export function CreatePostDialog({
                   type="submit"
                   disabled={
                     isSubmittingPost ||
-                    !npTitle.trim() ||
-                    !npContent.trim() ||
+                    !isDiscussionTopic(npTitle) ||
+                    npContent.trim().length < 5 ||
                     !npGroupId ||
                     !npAudience
                   }

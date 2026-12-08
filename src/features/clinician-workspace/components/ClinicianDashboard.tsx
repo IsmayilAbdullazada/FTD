@@ -1,6 +1,6 @@
 import { KnowledgeBaseExplorer } from '@/features/knowledge/components/KnowledgeBaseExplorer';
 import { useEffectEvent } from 'react';
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { CurrentUser, Condition, CommunityGroup } from '@/types';
 import { usePagination } from '@/shared/hooks/usePagination';
 import { contentApi } from '@/features/content/api/contentApi';
@@ -26,6 +26,8 @@ import { DashboardNavigation } from '@/features/clinician-workspace/components/D
 import type { ClinicianDashboardTab } from '@/features/clinician-workspace/types';
 import { useDeleteCohort } from '@/features/community/hooks/useDeleteCohort';
 import { DeleteCohortDialog } from '@/features/community/components/DeleteCohortDialog';
+import { useAutoRefresh } from '@/shared/hooks/useAutoRefresh';
+import { REFRESH_INTERVALS } from '@/shared/config/refreshIntervals';
 
 interface ClinicianDashboardProps {
   currentUser: CurrentUser;
@@ -210,22 +212,76 @@ export const ClinicianDashboard: React.FC<ClinicianDashboardProps> = ({
   });
 
   const [libraryGuides, setLibraryGuides] = useState<ClinicalResource[]>([]);
+
+  const libraryRequestVersion = useRef(0);
+  const libraryRequestInProgress = useRef(false);
+
   async function loadLibraryGuides() {
+    if (libraryRequestInProgress.current) return;
+
+    const requestVersion = ++libraryRequestVersion.current;
+    libraryRequestInProgress.current = true;
+
     try {
-      setLibraryGuides(await contentApi.getResources());
+      const data = await contentApi.getResources();
+
+      if (requestVersion !== libraryRequestVersion.current) {
+        return;
+      }
+
+      setLibraryGuides(data);
     } catch (error) {
       reportError('Could not load dashboard guide counts:', error);
+    } finally {
+      if (requestVersion === libraryRequestVersion.current) {
+        libraryRequestInProgress.current = false;
+      }
     }
   }
 
+  const handleLibraryResourcesChanged = useCallback(
+    (resources: ClinicalResource[]) => {
+      libraryRequestVersion.current++;
+      libraryRequestInProgress.current = false;
+      setLibraryGuides(resources);
+    },
+    [],
+  );
+  
+  useEffect(() => {
+    return () => {
+      libraryRequestVersion.current++;
+      libraryRequestInProgress.current = false;
+    };
+  }, [currentUser.id, activeTab]);
+  
+  useAutoRefresh({
+    onRefresh: () => loadLibraryGuides(),
+    intervalMs: REFRESH_INTERVALS.GUIDES,
+    enabled: activeTab !== 'chatbot-knowledge',
+  });
+
   const refreshAudience = useEffectEvent(() => {
     loadMembers();
-    void loadLibraryGuides();
+
+    if (activeTab !== 'chatbot-knowledge') {
+      void loadLibraryGuides();
+    }
   });
   const refreshQueue = useEffectEvent(() => loadQueue());
   useEffect(() => {
     refreshAudience();
   }, [audienceFilter]);
+
+  const refreshLibrary = useEffectEvent(() => {
+    if (activeTab !== 'chatbot-knowledge') {
+      void loadLibraryGuides();
+    }
+  });
+  
+  useEffect(() => {
+    refreshLibrary();
+  }, [activeTab, currentUser.id]);
 
   const previousTab = useRef(activeTab);
   useEffect(() => {
@@ -255,7 +311,11 @@ export const ClinicianDashboard: React.FC<ClinicianDashboardProps> = ({
       />
       <DashboardNavigation
         activeTab={activeTab}
-        pendingCount={queuePage.total}
+        pendingCount={
+          audienceFilter === 'all'
+            ? (initialQueue?.totalPending ?? queuePage.total)
+            : queuePage.total
+        }
         discussionCount={discussionPage.total}
         activeGuideCount={
           libraryGuides.filter(
@@ -357,7 +417,7 @@ export const ClinicianDashboard: React.FC<ClinicianDashboardProps> = ({
       {activeTab === 'chatbot-knowledge' && (
         <KnowledgeBaseExplorer
           currentUser={currentUser}
-          onResourcesChanged={setLibraryGuides}
+          onResourcesChanged={handleLibraryResourcesChanged}
         />
       )}
 

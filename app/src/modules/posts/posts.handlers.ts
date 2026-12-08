@@ -29,6 +29,11 @@ import {
   queryPostPage,
 } from './postQueries.js';
 
+import {
+  DISCUSSION_TOPICS,
+  isValidEditedTitle,
+} from '../../contracts/discussionTopics.js';
+
 export const listPosts = async (req: Request, res: Response) => {
   const staff = isStaffRole(req.user!.role);
   const status =
@@ -87,7 +92,7 @@ export const getDiscussion = async (req: Request, res: Response) => {
 export const createDiscussion = async (req: Request, res: Response) => {
   const input = z
     .object({
-      title: z.string().trim().min(3).max(255),
+      title: z.enum(DISCUSSION_TOPICS),
       content: z.string().trim().min(5).max(20000),
       targetCohortId: z.string().default('group-general'),
       condition: z.enum(['FTD', 'AD', 'BOTH']).optional(),
@@ -339,6 +344,13 @@ export const editDiscussion = async (req: Request, res: Response) => {
   if (!owner.rows[0]) throw new HttpError(404, 'Discussion not found');
   if (owner.rows[0].author_id !== req.user!.id && !isStaffRole(req.user!.role))
     throw new HttpError(403, 'Not allowed to edit this discussion');
+  // Allow existing discussions to retain their original titles.
+  if (
+    input.title !== undefined &&
+    !isValidEditedTitle(input.title, owner.rows[0].title)
+  ) {
+    throw new HttpError(400, 'Please select a valid discussion topic');
+  }
   if (input.targetCohortId) {
     const allowed = await query(
       `SELECT c.id FROM cohorts c WHERE c.id=$1 AND c.is_active AND

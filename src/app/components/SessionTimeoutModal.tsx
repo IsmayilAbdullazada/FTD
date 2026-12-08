@@ -28,12 +28,8 @@ export const SessionTimeoutModal: React.FC<SessionTimeoutModalProps> = ({
   });
 
   const lastActivityRef = useRef<number>(Date.now());
-  const timerCheckIntervalRef = useRef<ReturnType<
-    typeof window.setInterval
-  > | null>(null);
-  const warningCountdownIntervalRef = useRef<ReturnType<
-    typeof window.setInterval
-  > | null>(null);
+  const timerCheckIntervalRef = useRef<number | null>(null);
+  const warningCountdownIntervalRef = useRef<number | null>(null);
 
   // Keep session alive when user explicitly clicks "Stay Signed In"
   const handleStaySignedIn = () => {
@@ -53,10 +49,10 @@ export const SessionTimeoutModal: React.FC<SessionTimeoutModalProps> = ({
       setShowWarning(false);
       if (timerCheckIntervalRef.current)
         if (timerCheckIntervalRef.current !== null)
-          clearInterval(timerCheckIntervalRef.current);
+          window.clearInterval(timerCheckIntervalRef.current);
       if (warningCountdownIntervalRef.current)
         if (warningCountdownIntervalRef.current !== null)
-          clearInterval(warningCountdownIntervalRef.current);
+          window.clearInterval(warningCountdownIntervalRef.current);
       return;
     }
 
@@ -81,14 +77,14 @@ export const SessionTimeoutModal: React.FC<SessionTimeoutModalProps> = ({
     );
 
     // Check inactivity periodically (every 3 seconds)
-    timerCheckIntervalRef.current = setInterval(() => {
+    timerCheckIntervalRef.current = window.setInterval(() => {
       const inactiveMs = Date.now() - lastActivityRef.current;
       const warningThresholdMs = timeoutMs - warningSeconds * 1000;
 
       if (inactiveMs >= timeoutMs) {
         // Complete timeout
         if (timerCheckIntervalRef.current !== null)
-          clearInterval(timerCheckIntervalRef.current);
+          window.clearInterval(timerCheckIntervalRef.current);
         setShowWarning(false);
         handleTimeout();
       } else if (inactiveMs >= warningThresholdMs && !showWarningRef.current) {
@@ -107,9 +103,9 @@ export const SessionTimeoutModal: React.FC<SessionTimeoutModalProps> = ({
         window.removeEventListener(ev, handleUserInteraction),
       );
       if (timerCheckIntervalRef.current !== null)
-        clearInterval(timerCheckIntervalRef.current);
+        window.clearInterval(timerCheckIntervalRef.current);
       if (warningCountdownIntervalRef.current !== null)
-        clearInterval(warningCountdownIntervalRef.current);
+        window.clearInterval(warningCountdownIntervalRef.current);
     };
   }, [isAuthenticated, timeoutMs, warningSeconds]);
 

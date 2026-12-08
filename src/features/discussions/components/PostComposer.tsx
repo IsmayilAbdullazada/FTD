@@ -16,7 +16,6 @@ import {
   CheckCircle,
   CheckCircle2,
   Clock,
-  MessageCircleHeart,
   Phone,
   Send,
   ShieldCheck,
@@ -29,6 +28,7 @@ import {
 } from '../lib/discussionSearch';
 import { SimilarDiscussionsBox } from './SimilarDiscussionsBox';
 import { GuidelinesReminder } from '@/features/policies';
+import { DISCUSSION_TOPICS, isDiscussionTopic } from '../lib/discussionTopics';
 
 interface PostComposerProps {
   currentUser: CurrentUser;
@@ -51,9 +51,11 @@ export const PostComposer: React.FC<PostComposerProps> = ({
   onCancel,
   onOpenResource: _onOpenResource,
   onOpenDiscussion,
-  onOpenAssistant,
+  // onOpenAssistant,
 }) => {
-  const [title, setTitle] = useState(initialTitle || '');
+  const [title, setTitle] = useState(
+    initialTitle && isDiscussionTopic(initialTitle) ? initialTitle : '',
+  );
   const [content, setContent] = useState(initialContent || '');
   const [selectedCohortId, setSelectedCohortId] = useState(
     cohorts.find((c) => !c.isGeneralBoard)?.id || cohorts[0]?.id || '',
@@ -66,8 +68,17 @@ export const PostComposer: React.FC<PostComposerProps> = ({
   } | null>(null);
 
   useEffect(() => {
-    setTitle(initialTitle || '');
-    setContent(initialContent || '');
+    setTitle(
+      initialTitle && isDiscussionTopic(initialTitle) ? initialTitle : '',
+    );
+    setContent(
+      [
+        initialTitle && isDiscussionTopic(initialTitle) ? initialTitle : '',
+        initialContent,
+      ]
+        .filter(Boolean)
+        .join('\n\n'),
+    );
   }, [initialTitle, initialContent]);
 
   // Pool of all old discussions (seeded immediately from in-memory clinical store for 0ms startup)
@@ -93,12 +104,7 @@ export const PostComposer: React.FC<PostComposerProps> = ({
   const [debouncedQuery, setDebouncedQuery] = useState('');
 
   useEffect(() => {
-    const text =
-      title.trim().length >= 4
-        ? title.trim()
-        : content.trim().length >= 4
-          ? content.trim()
-          : '';
+    const text = content.trim().length >= 4 ? content.trim() : title.trim();
     const timer = setTimeout(() => {
       setDebouncedQuery(text);
     }, 300);
@@ -136,7 +142,14 @@ export const PostComposer: React.FC<PostComposerProps> = ({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!title.trim() || !content.trim()) return;
+    if (
+      !isDiscussionTopic(title) ||
+      content.trim().length < 5 ||
+      !selectedCohortId ||
+      isSubmitting
+    ) {
+      return;
+    }
 
     setIsSubmitting(true);
     setSubmitError(null);
@@ -347,7 +360,7 @@ export const PostComposer: React.FC<PostComposerProps> = ({
             </div>
           </div>
 
-          {/* Question or Topic Input with Debounced Real-Time Matching */}
+          {/* Question or Topic Dropdown with Debounced Real-Time Matching */}
           <div className="space-y-1.5">
             <div className="flex items-center justify-between">
               <label className="block text-sm font-semibold text-slate-800 dark:text-slate-200">
@@ -364,17 +377,31 @@ export const PostComposer: React.FC<PostComposerProps> = ({
                 </span>
               )}
             </div>
-            <input
-              type="text"
+            <select
+              aria-label="Question or Topic"
               value={title}
               onChange={(e) => {
                 setTitle(e.target.value);
                 setSuggestionsDismissed(false);
               }}
-              placeholder="e.g. Managing resistance when bathing"
-              className="w-full px-4 py-2.5 text-base rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-1 focus:ring-[#002D72] dark:focus:ring-blue-500 transition shadow-2xs"
+              className="w-full px-4 py-2.5 text-base min-h-11 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-[#002D72] dark:focus:ring-blue-500 transition cursor-pointer"
               required
-            />
+            >
+              <option value="" disabled>
+                Select a topic
+              </option>
+
+              {DISCUSSION_TOPICS.map((topic) => (
+                <option key={topic} value={topic}>
+                  {topic}
+                </option>
+              ))}
+            </select>
+
+            <p className="text-xs text-slate-500 dark:text-slate-400">
+              Choose the topic that best fits your question. If none apply,
+              select Other.
+            </p>
 
             {/* Single Unified in-flow matching discussions box under Title */}
             {similarMatches.length > 0 && !suggestionsDismissed && (
@@ -394,6 +421,9 @@ export const PostComposer: React.FC<PostComposerProps> = ({
             </label>
             <textarea
               aria-label="Details"
+              spellCheck={true}
+              minLength={5}
+              maxLength={20000}
               rows={5}
               value={content}
               onChange={(e) => {
@@ -405,41 +435,6 @@ export const PostComposer: React.FC<PostComposerProps> = ({
               required
             />
           </div>
-
-          <aside
-            aria-label="Try Care Companion before posting"
-            className="flex flex-col sm:flex-row sm:items-center gap-4 rounded-xl border border-blue-200 dark:border-blue-900 bg-blue-50/60 dark:bg-blue-950/30 p-4"
-          >
-            <div className="flex items-start gap-3 flex-1 min-w-0">
-              <MessageCircleHeart
-                aria-hidden="true"
-                className="w-6 h-6 shrink-0 text-[#002D72] dark:text-sky-400 mt-0.5"
-              />
-              <div className="space-y-1">
-                <h2 className="text-base font-semibold text-[#002D72] dark:text-sky-300">
-                  Before you post, try Care Companion
-                </h2>
-                <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                  Find guide pages and discussions that may help. Your post
-                  draft will stay here while you look.
-                </p>
-              </div>
-            </div>
-            <button
-              type="button"
-              onClick={() =>
-                onOpenAssistant(
-                  [title.trim(), content.trim()]
-                    .filter(Boolean)
-                    .join(' — ')
-                    .replace(/\s+/g, ' '),
-                )
-              }
-              className="min-h-11 shrink-0 rounded-lg bg-[#002D72] dark:bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-900 dark:hover:bg-blue-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
-            >
-              Try Care Companion
-            </button>
-          </aside>
 
           {/* Audience selection */}
           <div className="space-y-1.5">
@@ -499,11 +494,18 @@ export const PostComposer: React.FC<PostComposerProps> = ({
           <div className="pt-1">
             <button
               type="submit"
-              disabled={!title.trim() || !content.trim() || isSubmitting}
+              disabled={
+                !isDiscussionTopic(title) ||
+                content.trim().length < 5 ||
+                !selectedCohortId ||
+                isSubmitting
+              }
               className="w-full min-h-12 py-3 bg-[#002D72] hover:bg-blue-900 dark:bg-blue-600 dark:hover:bg-blue-500 disabled:bg-slate-300 dark:disabled:bg-slate-800 text-white rounded-xl text-base font-semibold transition flex items-center justify-center gap-2 shadow-xs cursor-pointer disabled:cursor-not-allowed"
             >
               <Send className="w-4 h-4" />
-              <span>{isSubmitting ? 'Submitting...' : 'Submit Question'}</span>
+              <span>
+                {isSubmitting ? 'Submitting...' : 'Submit your question'}
+              </span>
             </button>
           </div>
         </form>

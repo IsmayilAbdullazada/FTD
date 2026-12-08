@@ -10,6 +10,7 @@ import type {
 } from '../lib/discussionFilterTypes';
 import { useAutoRefresh } from '@/shared/hooks/useAutoRefresh';
 import { REFRESH_INTERVALS } from '@/shared/config/refreshIntervals';
+import { isValidEditedTitle } from '../lib/discussionTopics';
 
 export interface CarePartnerFeedProps {
   currentUser: CurrentUser;
@@ -453,7 +454,15 @@ export function useCarePartnerFeed({
 
   const handleSaveEdit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!editingPost || !editTitle.trim() || !editContent.trim()) return;
+    if (
+      !editingPost ||
+      !isValidEditedTitle(editTitle, editingPost.title) ||
+      editContent.trim().length < 5 ||
+      !editCohortId ||
+      isSavingEdit
+    ) {
+      return;
+    }
 
     setIsSavingEdit(true);
     try {

@@ -7,6 +7,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useAutoRefresh } from '@/shared/hooks/useAutoRefresh';
 import { REFRESH_INTERVALS } from '@/shared/config/refreshIntervals';
 import { ApiError } from '@/shared/api/httpClient';
+import { isValidEditedTitle } from '../lib/discussionTopics';
 
 export interface DiscussionDetailProps {
   post: Post;
@@ -183,7 +184,13 @@ export function useDiscussionDetail({
   });
   const handleSaveMainPost = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!mainPostTitle.trim() || !mainPostContent.trim()) return;
+    if (
+      !isValidEditedTitle(mainPostTitle, post.title) ||
+      mainPostContent.trim().length < 5 ||
+      isSavingMainPost
+    ) {
+      return;
+    }
 
     setIsSavingMainPost(true);
     try {

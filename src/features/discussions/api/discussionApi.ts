@@ -1,6 +1,7 @@
 import { safeFetchJson } from '@/shared/api/httpClient';
 
 import { Audience, Comment, Post } from '@/types';
+import type { DiscussionTopic } from '../lib/discussionTopics';
 
 export const discussionApi = {
   // Posts Feed
@@ -47,6 +48,7 @@ export const discussionApi = {
 
   createPost: async (payload: {
     title: string;
+    topic: DiscussionTopic;
     content: string;
     targetCohortId?: string;
     condition?: Audience;
@@ -116,7 +118,12 @@ export const discussionApi = {
 
   updatePost: async (
     postId: string,
-    payload: { title?: string; content?: string; targetCohortId?: string },
+    payload: {
+      title?: string;
+      topic?: DiscussionTopic;
+      content?: string;
+      targetCohortId?: string;
+    },
   ): Promise<{ post: Post; message: string }> => {
     return safeFetchJson(`/api/v1/posts/${encodeURIComponent(postId)}`, {
       method: 'PUT',

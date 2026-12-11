@@ -233,6 +233,16 @@ Primary account and community actions create in-app notifications and durable em
 | Completed invitation registration                                                            | The new member receives a welcome message, the inviter receives an acceptance update, and CS Admins receive a system account-activity alert.                                                                                                     |
 | Password reset completed                                                                     | The account owner receives a password-change security alert after existing sessions are revoked.                                                                                                                                                 |
 
+Open **Notification Preferences** from the notification bell's inbox or from the account menu. These settings control email delivery; the in-app inbox remains available. Saved settings take effect for queued email when the delivery worker next checks the recipient's preferences.
+
+| Role                 | Optional email enabled by default                                                                                            |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| Care partner         | Approval of their discussions, declined submissions, public replies, private replies and messages, and primary group changes |
+| Clinician moderator  | Discussions, replies, and guides awaiting review, plus public replies and private messages addressed to them                 |
+| System administrator | Destructive actions performed by another administrator                                                                       |
+
+Invitation and account-recovery emails, password-change confirmations, relevant clinical follow-up, staff security alerts, and email delivery failure alerts continue independently of optional preferences. New moderator discussion emails are opt-in and follow the post's condition and group visibility. Application alerts cover registered notification events. API, infrastructure, and database availability alerts depend on deployment monitoring.
+
 CS Admin system alerts cover permanent email failures, staff account security events, destructive actions by another admin, guide publication changes and new care partner registration. Moderation alerts and their email jobs are addressed only to moderators; the admin notification inbox has a separate system section. Migration `011` marks historical unread admin moderation alerts as read without deleting them.
 
 Alerts go to the people involved, rather than every account. Self-alerts and duplicate reply recipients are suppressed; submission receipts and password-change alerts intentionally go to the account owner. Routine browsing and upvotes do not generate emails. Existing historical notifications are not bulk-emailed when the feature is enabled.
@@ -267,9 +277,11 @@ Migrations live in [app/src/db/migrations](app/src/db/migrations). The runner ap
 
 Run migrations as a deployment step before starting the new API version. Migration `007_link_only_password_recovery` removes the old code hashes and invalidates outstanding link-and-code resets; affected users must request a fresh link. Deploy its matching frontend and backend together. Back up the database first. There is no automated down-migration command; plan rollback using a compatible application version or a tested database restore.
 
-Guide metadata and PDF URLs live in PostgreSQL; uploaded PDF bytes live on disk. Persist and back up `GUIDE_UPLOAD_DIRECTORY` along with the database. A URL in PostgreSQL does not preserve its target file. Bundled seed PDFs live in `public/resources`; external PDF URLs require their own durable storage and access policy.
+Migration `017_email_preferences_and_update_resources` adds email preferences and classifies existing clinical trials under **Resources for Research Participation**. Other updates appear under **Resources**. Staff can publish a PDF handout, brochure, or research update from **Add Update** and choose its condition audience.
 
-Uploaded PDFs must be served through `/uploads/guides/` on the authenticated API. Staff can access drafts; care partners can access active, approved guides for their condition and condition-appropriate resource attachments. Do not expose the upload directory through a public filesystem alias. At API startup and hourly, generated uploads older than 24 hours are removed if no guide or resource references them.
+Guide and update metadata and PDF references live in PostgreSQL; uploaded PDF bytes live on disk. Persist and back up `GUIDE_UPLOAD_DIRECTORY` along with the database. A URL in PostgreSQL does not preserve its target file. Bundled seed PDFs live in `public/resources`; external PDF URLs require their own durable storage and access policy.
+
+Uploaded PDFs must be served through `/uploads/guides/` on the authenticated API. Staff can access drafts; care partners can access active, approved guides for their condition and condition-appropriate resource and update attachments. Do not expose the upload directory through a public filesystem alias. At API startup and hourly, generated uploads older than 24 hours are removed if no guide or resource references them.
 
 ## Production deployment
 

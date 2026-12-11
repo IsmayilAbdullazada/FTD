@@ -1,5 +1,5 @@
 import { CLINIC_NAME } from '@/shared/lib/siteContent';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   Shield,
   MessageSquare,
@@ -16,6 +16,7 @@ import {
   X,
   LogOut,
   KeyRound,
+  Settings,
 } from 'lucide-react';
 import { useTheme } from '@/app/providers/ThemeProvider';
 import { ChangePasswordModal } from '@/features/auth/components/ChangePasswordModal';
@@ -36,6 +37,7 @@ interface HeaderProps {
   pendingTriageCount: number;
   notifications: DirectMessage[];
   onOpenNotifications: () => void;
+  onOpenNotificationPreferences?: () => void;
   onOpenMyPosts?: () => void;
 }
 
@@ -49,6 +51,7 @@ export const Header: React.FC<HeaderProps> = ({
   pendingTriageCount,
   notifications,
   onOpenNotifications,
+  onOpenNotificationPreferences,
   onOpenMyPosts,
   fontSize,
   onFontSizeChange,
@@ -59,6 +62,7 @@ export const Header: React.FC<HeaderProps> = ({
 
   const [showPersonaMenu, setShowPersonaMenu] = useState(false);
   const [showCallMenu, setShowCallMenu] = useState(false);
+  const accountMenuRef = useRef<HTMLButtonElement>(null);
   const [showChangePasswordModal, setShowChangePasswordModal] = useState(false);
   const callDialogRef = useDialogFocus(showCallMenu, () =>
     setShowCallMenu(false),
@@ -168,7 +172,7 @@ export const Header: React.FC<HeaderProps> = ({
                 }`}
               >
                 <Stethoscope className="w-4 h-4 shrink-0" />
-                <span>Updates</span>
+                <span>Resources and Research</span>
               </button>
 
               <button
@@ -193,12 +197,12 @@ export const Header: React.FC<HeaderProps> = ({
                 type="button"
                 onClick={() => setShowCallMenu(!showCallMenu)}
                 className="min-h-11 px-2.5 sm:px-3 flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#002D72] dark:text-sky-300 bg-blue-50/80 hover:bg-blue-100/90 dark:bg-blue-950/60 dark:hover:bg-blue-900/60 border border-blue-200 dark:border-blue-800 rounded-lg transition cursor-pointer"
-                aria-label="Call Clinic: contact and support lines"
+                aria-label="Call support"
                 aria-expanded={showCallMenu}
-                title="Direct Clinic & Support Phone Numbers"
+                title="Care Partner Support Line"
               >
                 <Phone className="w-4 h-4 text-[#002D72] dark:text-sky-400 shrink-0" />
-                <span className="hidden sm:inline">Call Clinic</span>
+                <span className="hidden sm:inline">Call support</span>
               </button>
             </div>
 
@@ -259,6 +263,7 @@ export const Header: React.FC<HeaderProps> = ({
               <button
                 type="button"
                 onClick={() => setShowPersonaMenu(!showPersonaMenu)}
+                ref={accountMenuRef}
                 aria-label="Account menu"
                 aria-expanded={showPersonaMenu}
                 aria-haspopup="menu"
@@ -309,6 +314,20 @@ export const Header: React.FC<HeaderProps> = ({
                       </div>
                     </div>
 
+                    {onOpenNotificationPreferences && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setShowPersonaMenu(false);
+                          accountMenuRef.current?.focus();
+                          onOpenNotificationPreferences();
+                        }}
+                        className="flex w-full items-center gap-2 px-3 py-2 text-left text-sm hover:bg-slate-100 dark:hover:bg-slate-800"
+                      >
+                        <Settings className="size-4 shrink-0" />
+                        Notification Preferences
+                      </button>
+                    )}
                     {/* Account Actions: My Posts & Change Password */}
                     <div className="p-1.5 border-t border-slate-100 dark:border-slate-800 space-y-0.5">
                       <button
@@ -476,7 +495,7 @@ export const Header: React.FC<HeaderProps> = ({
 
       {/* MOBILE & TABLET BOTTOM NAVIGATION BAR (Covers Mobile, Portrait Tablet & Landscape Tablet < 1280px) */}
       <nav className="xl:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/98 dark:bg-slate-900/98 backdrop-blur-md border-t border-slate-200/90 dark:border-slate-800 shadow-[0_-8px_24px_rgba(0,0,0,0.1)] dark:shadow-[0_-8px_24px_rgba(0,0,0,0.5)] safe-bottom transition-colors">
-        <div className="max-w-md sm:max-w-xl md:max-w-2xl lg:max-w-3xl mx-auto flex items-center justify-between h-16 px-1 sm:px-3 lg:px-6 relative">
+        <div className="relative mx-auto flex h-16 w-full max-w-md items-center justify-between px-1 sm:px-3 md:max-w-none md:px-6">
           {/* Left Navigation Group (Discussions & Guides, plus Dashboard if Clinician) */}
           <div
             className={`${isClinician || isAdmin ? 'flex-[3]' : 'flex-1'} flex items-center justify-around min-w-0`}
@@ -567,8 +586,8 @@ export const Header: React.FC<HeaderProps> = ({
               }`}
             >
               <Stethoscope className="w-5 h-5" />
-              <span className="text-[11px] font-medium mt-0.5 whitespace-nowrap">
-                Updates
+              <span className="mt-0.5 text-center text-[11px] font-medium leading-tight">
+                Resources and Research
               </span>
             </button>
 
@@ -596,7 +615,7 @@ export const Header: React.FC<HeaderProps> = ({
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 dark:bg-black/80 backdrop-blur-xs animate-in fade-in duration-150"
           role="dialog"
           aria-modal="true"
-          aria-label="Direct Clinic Phone Lines"
+          aria-label="Care Partner Support"
           onClick={() => setShowCallMenu(false)}
         >
           {/* Compact Modal Container */}
@@ -611,7 +630,7 @@ export const Header: React.FC<HeaderProps> = ({
               <div className="space-y-0.5">
                 <div className="flex items-center gap-1.5 flex-wrap">
                   <h3 className="font-serif font-bold text-slate-900 dark:text-white text-lg">
-                    Direct Clinic Lines
+                    Care Partner Support
                   </h3>
                   <span className="px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-300 text-xs font-semibold border border-emerald-200/60 dark:border-emerald-900/60">
                     Mon–Fri 8:30–5 ET
@@ -633,29 +652,6 @@ export const Header: React.FC<HeaderProps> = ({
 
             {/* Direct Line Cards */}
             <div className="space-y-2.5">
-              {/* Option 2: Main Clinic Line */}
-              <a
-                href="tel:4109555147"
-                className="p-3 rounded-xl border border-slate-200 dark:border-slate-700/80 hover:border-[#002D72] dark:hover:border-sky-400 bg-slate-50 dark:bg-slate-800/60 hover:bg-blue-50/50 dark:hover:bg-blue-950/40 transition flex items-center justify-between group"
-              >
-                <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-9 h-9 rounded-lg bg-blue-100 dark:bg-blue-900/50 text-[#002D72] dark:text-sky-400 flex items-center justify-center shrink-0">
-                    <Phone className="w-4 h-4" />
-                  </div>
-                  <div className="min-w-0">
-                    <div className="text-xs font-medium text-slate-500 dark:text-slate-400 truncate">
-                      Main Clinic Line (Option 2)
-                    </div>
-                    <div className="text-base font-bold text-slate-900 dark:text-white group-hover:text-[#002D72] dark:group-hover:text-sky-400 transition">
-                      (410) 955-5147
-                    </div>
-                  </div>
-                </div>
-                <span className="shrink-0 px-3 py-1.5 bg-[#002D72] hover:bg-blue-900 dark:bg-sky-600 text-white text-sm font-semibold rounded-lg shadow-2xs">
-                  Call
-                </span>
-              </a>
-
               {/* Care Partner Support Line */}
               <a
                 href="tel:4105024163"

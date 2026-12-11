@@ -503,10 +503,6 @@ export const FloatingChatbotAssistant: React.FC<
                   className="font-bold underline text-rose-700 dark:text-rose-400 hover:text-rose-800"
                 >
                   911
-                </a>{' '}
-                · Clinic:{' '}
-                <a href="tel:4109555147" className="font-semibold underline">
-                  (410) 955-5147
                 </a>
               </span>
             </div>

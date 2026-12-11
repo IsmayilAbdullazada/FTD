@@ -24,7 +24,7 @@ export function CommunityGuidelines({
     >
       <div
         className={
-          variant === 'page' ? 'mx-auto max-w-4xl space-y-6' : 'space-y-4'
+          variant === 'page' ? 'mx-auto w-full space-y-6' : 'space-y-4'
         }
       >
         {/* Page Header */}

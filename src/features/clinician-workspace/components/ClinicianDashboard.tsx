@@ -98,6 +98,8 @@ export const ClinicianDashboard: React.FC<ClinicianDashboardProps> = ({
     setShowNewPostModal,
     npTitle,
     setNpTitle,
+    npTopic,
+    setNpTopic,
     npContent,
     setNpContent,
     npGroupId,
@@ -286,7 +288,7 @@ export const ClinicianDashboard: React.FC<ClinicianDashboardProps> = ({
   );
 
   return (
-    <div className="max-w-6xl mx-auto px-3.5 sm:px-4 py-3.5 sm:py-6 space-y-4 sm:space-y-5 transition-colors">
+    <div className="page-shell py-3.5 sm:py-6 space-y-4 sm:space-y-5 transition-colors">
       <DashboardHeader
         audienceFilter={audienceFilter}
         actionSuccessNotice={actionSuccessNotice}
@@ -461,6 +463,8 @@ export const ClinicianDashboard: React.FC<ClinicianDashboardProps> = ({
         onOpenChange={setShowNewPostModal}
         title={npTitle}
         onTitleChange={setNpTitle}
+        topic={npTopic}
+        onTopicChange={setNpTopic}
         content={npContent}
         onContentChange={setNpContent}
         groupId={npGroupId}

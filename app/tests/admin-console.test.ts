@@ -499,6 +499,7 @@ test('domain actions preserve invariants and create masked audit records', async
   );
   await action('create-post', {
     title: 'Safety',
+    topic: 'Safety',
     content:
       'This is protected user text used only for the isolated console regression.',
     targetCohortId: cohort,
@@ -515,6 +516,7 @@ test('domain actions preserve invariants and create masked audit records', async
   await action('edit-post', {
     id: post,
     title: 'Behavior management',
+    topic: 'Behavior management',
     content:
       'Updated protected text must be redacted in admin audit snapshots.',
   });
@@ -734,6 +736,7 @@ test('remaining maintenance and moderation actions use the same guarded, audited
       '/posts',
       {
         title: 'Other',
+        topic: 'Other',
         content:
           'A care partner test question about consistent daily routines.',
         targetCohortId: 'group-general',

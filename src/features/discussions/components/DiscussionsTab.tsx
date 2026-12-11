@@ -1,3 +1,4 @@
+import { DiscussionTopicBadge } from './DiscussionTopicBadge';
 import { AudienceBadge } from '@/shared/components/AudienceBadge';
 import { Pagination } from '@/shared/components/Pagination';
 import { getProperGroupName, type Post } from '@/types';
@@ -487,6 +488,9 @@ export function DiscussionsTab({
                         </time>
                       </div>
 
+                      {post.topic && (
+                        <DiscussionTopicBadge topic={post.topic} />
+                      )}
                       <h3 className="font-semibold text-slate-900 dark:text-slate-100 group-hover:text-[#002D72] dark:group-hover:text-blue-400 text-base leading-snug transition-colors">
                         {post.title}
                       </h3>
@@ -521,37 +525,18 @@ export function DiscussionsTab({
                       onClick={(e) => e.stopPropagation()}
                       className="shrink-0 pt-2.5 sm:pt-0 border-t sm:border-t-0 border-slate-100 dark:border-slate-800 flex flex-col items-stretch sm:items-end gap-2 w-full sm:w-auto"
                     >
-                      <div
-                        className={`inline-flex items-center justify-between sm:justify-start gap-2.5 px-3.5 py-2 rounded-xl bg-slate-50/90 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 shadow-2xs hover:border-slate-300 dark:hover:border-slate-600 transition-all ${
-                          post.isClosed ? 'opacity-60' : ''
-                        }`}
-                      >
-                        <label
-                          onClick={(e) => e.stopPropagation()}
-                          className={`inline-flex items-center justify-between sm:justify-start gap-2.5 w-full sm:w-auto ${
-                            post.isClosed
-                              ? 'cursor-not-allowed'
-                              : 'cursor-pointer'
-                          } select-none`}
-                        >
-                          <span className="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 whitespace-nowrap">
-                            Allow open replies
-                          </span>
-                          <div className="relative inline-flex items-center">
-                            <input
-                              type="checkbox"
-                              checked={isUnmoderated}
-                              disabled={post.isClosed}
-                              onChange={(e) => {
-                                e.stopPropagation();
-                                handleTogglePostRepliesMode(post);
-                              }}
-                              className="sr-only peer"
-                            />
-                            <div className="w-9 h-5 bg-slate-200 peer-focus:outline-none rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-slate-600 peer-checked:bg-emerald-600"></div>
-                          </div>
-                        </label>
-                      </div>
+                      <label className="inline-flex min-h-11 items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 has-disabled:opacity-60">
+                        Allow open replies
+                        <input
+                          type="checkbox"
+                          checked={isUnmoderated}
+                          disabled={post.isClosed}
+                          onChange={() =>
+                            void handleTogglePostRepliesMode(post)
+                          }
+                          className="size-5 accent-[#002D72] dark:accent-blue-500"
+                        />
+                      </label>
 
                       {/* Button below Allow open replies: Close Discussion / Reopen Discussion */}
                       {post.isClosed ? (

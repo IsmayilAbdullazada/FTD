@@ -42,7 +42,7 @@ test('SMTP delivers invitations and recovery with only HOST, PORT and FROM over 
     );
     await transaction((client) =>
       notify(client, {
-        kind: 'WELCOME',
+        kind: 'PASSWORD_CHANGED',
         recipients: [userId],
         eventKey: `smtp-fixture:${userId}`,
       }),

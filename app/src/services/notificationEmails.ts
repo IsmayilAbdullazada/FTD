@@ -9,6 +9,7 @@ import {
 } from './activityDefinitions.js';
 import { composeEmail } from './emailTemplates.js';
 import { sendEmail } from './email.js';
+import { emailPreferenceAllows } from './emailPreferences.js';
 import { notifyAdmins } from './notifications.js';
 
 export function activityPath(
@@ -29,6 +30,7 @@ export function activityPath(
     if (
       context.postId &&
       [
+        'MODERATOR_DISCUSSION',
         'POST_SUBMITTED',
         'REPLY_SUBMITTED',
         'POST_APPROVED',
@@ -55,10 +57,18 @@ interface Delivery {
   user_id: string;
   role: string;
   is_active: boolean;
+  email_preferences: Parameters<typeof emailPreferenceAllows>[2];
 }
 
 async function isDeliverable(job: Delivery): Promise<boolean> {
   if (!job.is_active || !Object.hasOwn(activities, job.kind)) return false;
+  if (!emailPreferenceAllows(job.kind, job.role, job.email_preferences))
+    return false;
+  if (job.kind === 'MODERATOR_DISCUSSION')
+    return Boolean(
+      job.context.postId &&
+      (await canViewPost(job.context.postId, job.user_id, job.role)),
+    );
   if (job.kind.startsWith('ADMIN_')) return job.role === 'SYSTEM_ADMIN';
   if (
     (job.kind.endsWith('REVIEW_REQUIRED') ||
@@ -166,7 +176,7 @@ export async function processNotificationEmails(
       try {
         const job = (
           await query<Delivery & import('pg').QueryResultRow>(
-            `SELECT j.notification_id,n.kind,n.context,u.email,u.id user_id,u.role,u.is_active
+            `SELECT j.notification_id,n.kind,n.context,u.email,u.id user_id,u.role,u.is_active,u.email_preferences
            FROM notification_email_jobs j JOIN notifications n ON n.id=j.notification_id JOIN users u ON u.id=n.recipient_user_id
            WHERE j.notification_id=$1`,
             [notificationId],

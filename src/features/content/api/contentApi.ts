@@ -5,6 +5,7 @@ import {
   CalendarEvent,
   ClinicalResource,
   ClinicUpdate,
+  UpdateAttachment,
 } from '@/types';
 
 interface CreateResourcePayload {
@@ -51,6 +52,15 @@ export const contentApi = {
 
   getUpdates(): Promise<ClinicUpdate[]> {
     return safeFetchJson('/api/v1/updates', undefined);
+  },
+
+  uploadUpdateAttachment(file: File): Promise<UpdateAttachment> {
+    const body = new FormData();
+    body.append('file', file);
+    return safeFetchJson('/api/v1/updates/attachments', {
+      method: 'POST',
+      body,
+    });
   },
 
   createUpdate(

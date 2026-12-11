@@ -10,7 +10,7 @@ import type {
 } from '../lib/discussionFilterTypes';
 import { useAutoRefresh } from '@/shared/hooks/useAutoRefresh';
 import { REFRESH_INTERVALS } from '@/shared/config/refreshIntervals';
-import { isValidEditedTitle } from '../lib/discussionTopics';
+import { isDiscussionTopic } from '../lib/discussionTopics';
 
 export interface CarePartnerFeedProps {
   currentUser: CurrentUser;
@@ -180,6 +180,7 @@ export function useCarePartnerFeed({
   // Editing pending post
   const [editingPost, setEditingPost] = useState<Post | null>(null);
   const [editTitle, setEditTitle] = useState('');
+  const [editTopic, setEditTopic] = useState('');
   const [editContent, setEditContent] = useState('');
   const [editCohortId, setEditCohortId] = useState('');
   const [isSavingEdit, setIsSavingEdit] = useState(false);
@@ -448,6 +449,7 @@ export function useCarePartnerFeed({
   const handleStartEdit = (post: Post) => {
     setEditingPost(post);
     setEditTitle(post.title);
+    setEditTopic(post.topic ?? 'Other');
     setEditContent(post.content);
     setEditCohortId(post.assignedGroups[0]?.id || cohorts[0]?.id || '');
   };
@@ -456,7 +458,8 @@ export function useCarePartnerFeed({
     e.preventDefault();
     if (
       !editingPost ||
-      !isValidEditedTitle(editTitle, editingPost.title) ||
+      !editTitle.trim() ||
+      !isDiscussionTopic(editTopic) ||
       editContent.trim().length < 5 ||
       !editCohortId ||
       isSavingEdit
@@ -468,6 +471,7 @@ export function useCarePartnerFeed({
     try {
       await discussionApi.updatePost(editingPost.id, {
         title: editTitle.trim(),
+        topic: editTopic,
         content: editContent.trim(),
         targetCohortId: editCohortId,
       });
@@ -588,6 +592,8 @@ export function useCarePartnerFeed({
     setEditingPost,
     editTitle,
     setEditTitle,
+    editTopic,
+    setEditTopic,
     editContent,
     setEditContent,
     editCohortId,

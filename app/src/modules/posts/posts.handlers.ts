@@ -6,7 +6,7 @@ import {
 } from '../../services/notifications.js';
 import { publishPendingPost } from './posts.service.js';
 import type { Request, Response } from 'express';
-import { canViewPost } from './postAccess.js';
+import { canViewPost, postAudience } from './postAccess.js';
 import type { NoteRow } from '../../db/rows.js';
 
 import { z } from 'zod';
@@ -29,10 +29,7 @@ import {
   queryPostPage,
 } from './postQueries.js';
 
-import {
-  DISCUSSION_TOPICS,
-  isValidEditedTitle,
-} from '../../contracts/discussionTopics.js';
+import { DISCUSSION_TOPICS } from '../../contracts/discussionTopics.js';
 
 export const listPosts = async (req: Request, res: Response) => {
   const staff = isStaffRole(req.user!.role);
@@ -92,7 +89,8 @@ export const getDiscussion = async (req: Request, res: Response) => {
 export const createDiscussion = async (req: Request, res: Response) => {
   const input = z
     .object({
-      title: z.enum(DISCUSSION_TOPICS),
+      title: z.string().trim().min(1).max(255),
+      topic: z.enum(DISCUSSION_TOPICS),
       content: z.string().trim().min(5).max(20000),
       targetCohortId: z.string().default('group-general'),
       condition: z.enum(['FTD', 'AD', 'BOTH']).optional(),
@@ -116,8 +114,8 @@ export const createDiscussion = async (req: Request, res: Response) => {
     : null;
   const created = await transaction(async (client) => {
     const r = await client.query(
-      `INSERT INTO posts(author_id,title,raw_content,sanitized_content,status,condition,is_urgent_clinical,phi_alerts)
-      VALUES($1,$2,$3,$3,$4,COALESCE($5,(SELECT condition FROM users WHERE id=$1),'FTD'),$6,$7) RETURNING id,status,updated_at::text revision`,
+      `INSERT INTO posts(author_id,title,raw_content,sanitized_content,status,condition,is_urgent_clinical,phi_alerts,topic)
+      VALUES($1,$2,$3,$3,$4,COALESCE($5,(SELECT condition FROM users WHERE id=$1),'FTD'),$6,$7,$8) RETURNING id,status,updated_at::text revision`,
       [
         req.user!.id,
         cleanTitle,
@@ -126,6 +124,7 @@ export const createDiscussion = async (req: Request, res: Response) => {
         requestedCondition,
         urgent,
         JSON.stringify(phiAlerts),
+        input.topic,
       ],
     );
     await client.query(
@@ -138,6 +137,22 @@ export const createDiscussion = async (req: Request, res: Response) => {
         authorId: req.user!.id,
         revision: r.rows[0].revision,
       });
+    else {
+      const postId = r.rows[0].id;
+      const audience = await client.query<{ id: string }>(
+        `SELECT u.id FROM users u JOIN posts p ON p.id=$1
+         WHERE u.is_active AND u.role='CARE_PARTNER' AND (${postAudience('u.id')})`,
+        [postId],
+      );
+      if (audience.rows.length)
+        await notify(client, {
+          kind: 'MODERATOR_DISCUSSION',
+          recipients: audience.rows.map(({ id }) => id),
+          actorId: req.user!.id,
+          eventKey: `moderator-discussion:${postId}`,
+          context: { postId },
+        });
+    }
     return r.rows[0];
   });
   res.status(201).json({
@@ -279,11 +294,16 @@ export const setReplyPolicy = async (req: Request, res: Response) => {
   await transaction(async (client) => {
     const previous = (
       await client.query(
-        'SELECT author_id,allow_unmoderated_replies FROM posts WHERE id=$1 FOR UPDATE',
+        'SELECT author_id,allow_unmoderated_replies,is_closed FROM posts WHERE id=$1 FOR UPDATE',
         [req.params.id],
       )
     ).rows[0];
     if (!previous) throw new HttpError(404, 'Discussion not found');
+    if (previous.is_closed)
+      throw new HttpError(
+        409,
+        'Reopen the discussion to change reply settings',
+      );
     const updated = await client.query(
       'UPDATE posts SET allow_unmoderated_replies=$1,updated_at=NOW() WHERE id=$2 RETURNING updated_at::text revision',
       [allowUnmoderatedReplies, req.params.id],
@@ -326,7 +346,8 @@ export const setReplyPolicy = async (req: Request, res: Response) => {
 export const editDiscussion = async (req: Request, res: Response) => {
   const input = z
     .object({
-      title: z.string().trim().min(3).max(255).optional(),
+      title: z.string().trim().min(1).max(255).optional(),
+      topic: z.enum(DISCUSSION_TOPICS).optional(),
       content: z.string().trim().min(5).max(20000).optional(),
       targetCohortId: z.string().optional(),
     })
@@ -337,48 +358,45 @@ export const editDiscussion = async (req: Request, res: Response) => {
       },
     )
     .parse(req.body);
-  const owner = await query(
-    `SELECT author_id,title,raw_content FROM posts WHERE id=$1`,
-    [req.params.id],
-  );
-  if (!owner.rows[0]) throw new HttpError(404, 'Discussion not found');
-  if (owner.rows[0].author_id !== req.user!.id && !isStaffRole(req.user!.role))
-    throw new HttpError(403, 'Not allowed to edit this discussion');
-  // Allow existing discussions to retain their original titles.
-  if (
-    input.title !== undefined &&
-    !isValidEditedTitle(input.title, owner.rows[0].title)
-  ) {
-    throw new HttpError(400, 'Please select a valid discussion topic');
-  }
-  if (input.targetCohortId) {
-    const allowed = await query(
-      `SELECT c.id FROM cohorts c WHERE c.id=$1 AND c.is_active AND
-         ($2::boolean OR c.is_general_board OR EXISTS(
-           SELECT 1 FROM cohort_members cm WHERE cm.cohort_id=c.id AND cm.user_id=$3))`,
-      [input.targetCohortId, isStaffRole(req.user!.role), req.user!.id],
-    );
-    if (!allowed.rows[0])
-      throw new HttpError(
-        403,
-        'You cannot move this discussion to that cohort',
-      );
-  }
-  const cleanTitle = sanitizeUserContent(input.title ?? owner.rows[0].title);
-  const cleanContent = sanitizeUserContent(
-    input.content ?? owner.rows[0].raw_content,
-  );
-  if (!cleanTitle || !cleanContent)
-    throw new HttpError(400, 'Title and content are required');
-  const phiAlerts = scanForPhi(`${cleanTitle} ${cleanContent}`);
-  const urgent = isUrgentClinicalContent(`${cleanTitle} ${cleanContent}`);
   await transaction(async (client) => {
+    const owner = await client.query(
+      `SELECT author_id,title,raw_content FROM posts WHERE id=$1 FOR UPDATE`,
+      [req.params.id],
+    );
+    if (!owner.rows[0]) throw new HttpError(404, 'Discussion not found');
+    if (
+      owner.rows[0].author_id !== req.user!.id &&
+      !isStaffRole(req.user!.role)
+    )
+      throw new HttpError(403, 'Not allowed to edit this discussion');
+    if (input.targetCohortId) {
+      const allowed = await client.query(
+        `SELECT c.id FROM cohorts c WHERE c.id=$1 AND c.is_active AND
+           ($2::boolean OR c.is_general_board OR EXISTS(
+             SELECT 1 FROM cohort_members cm WHERE cm.cohort_id=c.id AND cm.user_id=$3))`,
+        [input.targetCohortId, isStaffRole(req.user!.role), req.user!.id],
+      );
+      if (!allowed.rows[0])
+        throw new HttpError(
+          403,
+          'You cannot move this discussion to that cohort',
+        );
+    }
+    const cleanTitle = sanitizeUserContent(input.title ?? owner.rows[0].title);
+    const cleanContent = sanitizeUserContent(
+      input.content ?? owner.rows[0].raw_content,
+    );
+    if (!cleanTitle || !cleanContent)
+      throw new HttpError(400, 'Title and content are required');
+    const phiAlerts = scanForPhi(`${cleanTitle} ${cleanContent}`);
+    const urgent = isUrgentClinicalContent(`${cleanTitle} ${cleanContent}`);
     const updated = await client.query(
-      `UPDATE posts SET title=$1,raw_content=$2,sanitized_content=$2,
+      `UPDATE posts SET title=$1,raw_content=CASE WHEN $8::boolean THEN $2 ELSE raw_content END,
+      sanitized_content=CASE WHEN $8::boolean THEN $2 ELSE sanitized_content END,
       status=CASE WHEN $4::boolean THEN status ELSE 'PENDING_MODERATION' END,
       moderated_by=CASE WHEN $4::boolean THEN moderated_by ELSE NULL END,
       moderated_at=CASE WHEN $4::boolean THEN moderated_at ELSE NULL END,
-      is_urgent_clinical=$5,phi_alerts=$6,updated_at=NOW() WHERE id=$3 RETURNING author_id,status,updated_at::text revision`,
+      is_urgent_clinical=$5,phi_alerts=$6,topic=COALESCE($7,topic),updated_at=NOW() WHERE id=$3 RETURNING author_id,status,updated_at::text revision`,
       [
         cleanTitle,
         cleanContent,
@@ -386,6 +404,8 @@ export const editDiscussion = async (req: Request, res: Response) => {
         isStaffRole(req.user!.role),
         urgent,
         JSON.stringify(phiAlerts),
+        input.topic ?? null,
+        input.content !== undefined,
       ],
     );
     if (input.targetCohortId) {

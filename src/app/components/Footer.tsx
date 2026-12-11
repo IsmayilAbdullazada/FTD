@@ -1,4 +1,4 @@
-import { CLINIC_AFFILIATION } from '@/shared/lib/siteContent';
+import { CLINIC_AFFILIATION, CLINIC_NAME } from '@/shared/lib/siteContent';
 import { useState } from 'react';
 import { CommunityGuidelinesModal } from '@/features/policies/components/CommunityGuidelinesModal';
 
@@ -16,8 +16,8 @@ export function Footer(_props: FooterProps) {
         data-site-footer
         className="relative z-10 bg-[#001D4A] dark:bg-[#030611] border-t-2 border-[#002D72] dark:border-slate-800 text-slate-200 font-sans mb-[calc(4rem+1px+env(safe-area-inset-bottom,0px))] xl:mb-0"
       >
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
-          <div className="grid gap-5 lg:grid-cols-2 lg:gap-10">
+        <div className="page-shell py-6 sm:py-8">
+          <div className="grid gap-5 md:grid-cols-2 lg:gap-10">
             <div className="flex items-start gap-4 sm:gap-5 min-w-0">
               <img
                 src="/website_logo.png"
@@ -31,13 +31,16 @@ export function Footer(_props: FooterProps) {
                   Hopkins Care Partner Connect
                 </p>
                 <p className="text-sm leading-relaxed text-blue-100">
+                  {CLINIC_NAME}
+                </p>
+                <p className="text-sm leading-relaxed text-blue-100">
                   {CLINIC_AFFILIATION} · Baltimore, MD
                 </p>
               </div>
             </div>
             <nav
               aria-label="Community information"
-              className="flex items-start lg:justify-end"
+              className="flex items-start md:justify-end"
             >
               <button
                 type="button"

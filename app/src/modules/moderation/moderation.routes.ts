@@ -26,7 +26,7 @@ router.get(
       .default('all')
       .parse(req.query.condition);
     const queueQuery = `
-    SELECT p.id,'POST' type,p.id post_id,p.title,p.raw_content,p.sanitized_content,p.condition,p.is_urgent_clinical,p.phi_alerts,
+    SELECT p.id,'POST' type,p.id post_id,p.title,p.topic,p.raw_content,p.sanitized_content,p.condition,p.is_urgent_clinical,p.phi_alerts,
       p.allow_unmoderated_replies,p.created_at,u.id user_id,u.first_name,u.last_name,u.email,u.phone_number,u.clinic_patient_id,
       u.condition user_condition,u.anonymous_handle,u.avatar_color,NULL::text post_content,NULL::text parent_comment_id,NULL::text parent_content,
       COALESCE((SELECT jsonb_agg(pg.cohort_id) FROM post_groups pg WHERE pg.post_id=p.id),'[]') assigned_group_ids,
@@ -35,7 +35,7 @@ router.get(
         FROM moderator_private_notes n JOIN users nu ON nu.id=n.sender_id WHERE n.post_id=p.id),'[]'::jsonb) private_notes
     FROM posts p JOIN users u ON u.id=p.author_id WHERE p.status='PENDING_MODERATION' AND ($3::text='all' OR p.condition IN ($3,'BOTH'))
     UNION ALL
-    SELECT c.id,'COMMENT',c.post_id,p.title,c.raw_content,c.sanitized_content,p.condition,false,c.phi_alerts,p.allow_unmoderated_replies,
+    SELECT c.id,'COMMENT',c.post_id,p.title,p.topic,c.raw_content,c.sanitized_content,p.condition,false,c.phi_alerts,p.allow_unmoderated_replies,
       c.created_at,u.id,u.first_name,u.last_name,u.email,u.phone_number,u.clinic_patient_id,u.condition,u.anonymous_handle,u.avatar_color,
       p.sanitized_content,c.parent_comment_id,parent.sanitized_content,
       COALESCE((SELECT jsonb_agg(pg.cohort_id) FROM post_groups pg WHERE pg.post_id=p.id),'[]'),
@@ -79,6 +79,7 @@ router.get(
         avatarColor: r.avatar_color,
       },
       title: r.title,
+      topic: r.topic,
       rawContent: r.raw_content,
       sanitizedContent: r.sanitized_content,
       suggestedCohort:

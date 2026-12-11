@@ -34,6 +34,7 @@ export function mapPost(
   return {
     id: row.id,
     title: row.title,
+    topic: row.topic,
     content: row.sanitized_content,
     rawContent: privileged ? row.raw_content : undefined,
     status: row.status,
@@ -96,7 +97,7 @@ const postListWhere = `WHERE
     OR (p.author_id=$1 AND p.status='PENDING_MODERATION'))))
  AND ($4::text IS NULL OR EXISTS(SELECT 1 FROM post_groups filter_pg WHERE filter_pg.post_id=p.id AND filter_pg.cohort_id=$4))
  AND ($5::text IS NULL OR p.condition IN ($5,'BOTH'))
- AND ($6::text = '' OR p.title ILIKE '%'||$6||'%' OR p.sanitized_content ILIKE '%'||$6||'%' OR EXISTS(SELECT 1 FROM users su WHERE su.id=p.author_id AND su.anonymous_handle ILIKE '%'||$6||'%') OR EXISTS(SELECT 1 FROM post_groups sg JOIN cohorts sc ON sc.id=sg.cohort_id WHERE sg.post_id=p.id AND (sc.name ILIKE '%'||$6||'%' OR sc.geographic_region ILIKE '%'||$6||'%')))
+ AND ($6::text = '' OR p.title ILIKE '%'||$6||'%' OR p.topic ILIKE '%'||$6||'%' OR p.sanitized_content ILIKE '%'||$6||'%' OR EXISTS(SELECT 1 FROM users su WHERE su.id=p.author_id AND su.anonymous_handle ILIKE '%'||$6||'%') OR EXISTS(SELECT 1 FROM post_groups sg JOIN cohorts sc ON sc.id=sg.cohort_id WHERE sg.post_id=p.id AND (sc.name ILIKE '%'||$6||'%' OR sc.geographic_region ILIKE '%'||$6||'%')))
  AND ($7::text <> 'my-posts' OR p.author_id=$1)
  AND ($7::text <> 'all' OR p.status='APPROVED')
  AND ($8::text <> 'closed' OR p.is_closed)

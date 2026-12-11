@@ -41,6 +41,11 @@ export const activities = {
     'A discussion needs follow-up from the moderation team. Please sign in to review it.',
     'Open moderation dashboard',
   ),
+  MODERATOR_DISCUSSION: activity(
+    'ACTIVITY',
+    'A moderator started a discussion',
+    'A new discussion is available in your community. Sign in to read it.',
+  ),
   POST_SUBMITTED: activity(
     'ACTIVITY',
     'We received your discussion',

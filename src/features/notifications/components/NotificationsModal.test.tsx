@@ -40,6 +40,7 @@ const pendingReply: QueueItem = {
   type: 'COMMENT',
   postId: 'post-456',
   title: 'Evening routine tips',
+  topic: 'Activities',
   rawContent: 'A gentle playlist helped us wind down.',
   sanitizedContent: 'A gentle playlist helped us wind down.',
   createdAt: '2026-11-19T12:00:00.000Z',

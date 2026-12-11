@@ -6,11 +6,8 @@ import type {
   useCarePartnerFeed,
 } from '../hooks/useCarePartnerFeed';
 
-import {
-  DISCUSSION_TOPICS,
-  isDiscussionTopic,
-  isValidEditedTitle,
-} from '../lib/discussionTopics';
+import { isDiscussionTopic } from '../lib/discussionTopics';
+import { QuestionAndTopicFields } from './QuestionAndTopicFields';
 
 type Props = Pick<
   ReturnType<typeof useCarePartnerFeed>,
@@ -18,6 +15,8 @@ type Props = Pick<
   | 'setEditingPost'
   | 'editTitle'
   | 'setEditTitle'
+  | 'editTopic'
+  | 'setEditTopic'
   | 'editContent'
   | 'setEditContent'
   | 'editCohortId'
@@ -36,6 +35,8 @@ export function FeedPostDialogs({
   setEditingPost,
   editTitle,
   setEditTitle,
+  editTopic,
+  setEditTopic,
   editContent,
   setEditContent,
   editCohortId,
@@ -70,7 +71,7 @@ export function FeedPostDialogs({
             aria-label="Edit Question"
             tabIndex={-1}
             onClick={(e) => e.stopPropagation()}
-            className="bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-800 max-w-lg w-full p-5 sm:p-6 space-y-4 animate-in fade-in zoom-in-95 cursor-default text-slate-800 dark:text-slate-100 outline-none"
+            className="bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-800 max-w-lg w-full max-h-[90dvh] overflow-y-auto p-5 sm:p-6 space-y-4 animate-in fade-in zoom-in-95 cursor-default text-slate-800 dark:text-slate-100 outline-none"
           >
             <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
               <h3 className="font-serif font-semibold text-lg text-slate-900 dark:text-white">
@@ -87,31 +88,12 @@ export function FeedPostDialogs({
             </div>
 
             <form onSubmit={handleSaveEdit} className="space-y-4 font-sans">
-              <div className="space-y-1.5">
-                <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300">
-                  Topic / Question Title
-                </label>
-                <select
-                  aria-label="Topic / Question Title"
-                  value={editTitle}
-                  onChange={(e) => setEditTitle(e.target.value)}
-                  className="w-full px-3.5 py-2.5 min-h-11 text-base rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-[#002D72] dark:focus:ring-blue-500"
-                  required
-                >
-                  {!isDiscussionTopic(editingPost.title) && (
-                    <option value={editingPost.title}>
-                      {editingPost.title} (Original title)
-                    </option>
-                  )}
-
-                  {DISCUSSION_TOPICS.map((topic) => (
-                    <option key={topic} value={topic}>
-                      {topic}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
+              <QuestionAndTopicFields
+                question={editTitle}
+                topic={editTopic}
+                onQuestionChange={setEditTitle}
+                onTopicChange={setEditTopic}
+              />
               <div className="space-y-1.5">
                 <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300">
                   Details
@@ -159,7 +141,8 @@ export function FeedPostDialogs({
                   type="submit"
                   disabled={
                     isSavingEdit ||
-                    !isValidEditedTitle(editTitle, editingPost.title) ||
+                    !editTitle.trim() ||
+                    !isDiscussionTopic(editTopic) ||
                     editContent.trim().length < 5 ||
                     !editCohortId
                   }

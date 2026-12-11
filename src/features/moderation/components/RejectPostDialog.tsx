@@ -106,6 +106,7 @@ export function RejectPostDialog({
                   Note to Author (optional)
                 </label>
                 <textarea
+                  spellCheck={true}
                   aria-label="Note to Author (optional)"
                   rows={3}
                   value={customRejectionText}

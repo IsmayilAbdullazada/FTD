@@ -52,35 +52,16 @@ export const parsePdfUpload: RequestHandler = (req, res, next) => {
 export const extractPdf = asyncHandler(async (req, res) => {
   if (!req.file)
     throw new HttpError(400, 'Select one PDF file in the file field');
-  const { buffer } = req.file;
-  const safe = path
-    .basename(req.file.originalname)
-    .replace(/[^a-zA-Z0-9._-]/g, '_');
-  if (buffer.subarray(0, 5).toString('ascii') !== '%PDF-')
-    throw new HttpError(400, 'Uploaded file is not a valid PDF');
+  const { buffer, originalname } = req.file;
+  validatePdfHeader(buffer);
   const pages = await extractPdfPages(buffer);
   if (!pages.some((page) => page.text.trim()))
     throw new HttpError(
       400,
       'We couldn’t find readable text in this PDF. Try a text-based PDF.',
     );
-  await fs.mkdir(uploadsDirectory, { recursive: true });
-  const stored = `guide_${randomUUID()}.pdf`;
-  const destination = path.join(uploadsDirectory, stored);
-  await fs.writeFile(destination, buffer, { flag: 'wx', mode: 0o600 });
-  try {
-    await query(
-      'INSERT INTO guide_uploads(storage_name,uploaded_by) VALUES($1,$2)',
-      [stored, req.user!.id],
-    );
-  } catch (error) {
-    await fs
-      .unlink(destination)
-      .catch((cleanupError) =>
-        logger.error('Failed to remove unregistered PDF upload', cleanupError),
-      );
-    throw error;
-  }
+
+  const upload = await storePdf(buffer, originalname, req.user!.id);
   res.json({
     hasReadableText: true,
     ...(req.user!.role === 'SYSTEM_ADMIN'
@@ -95,11 +76,47 @@ export const extractPdf = asyncHandler(async (req, res) => {
           pageCount: pages.length,
         }
       : {}),
-    fileName: safe,
-    pdfUrl: `/uploads/guides/${stored}`,
+    ...upload,
     title: '',
   });
 });
+
+export const uploadAttachmentPdf = asyncHandler(async (req, res) => {
+  if (!req.file)
+    throw new HttpError(400, 'Select one PDF file in the file field');
+  const { buffer, originalname } = req.file;
+  validatePdfHeader(buffer);
+  // An attachment may be a scanned handout with no searchable text.
+  await extractPdfPages(buffer);
+  res.status(201).json(await storePdf(buffer, originalname, req.user!.id));
+});
+
+function validatePdfHeader(buffer: Buffer) {
+  if (buffer.subarray(0, 5).toString('ascii') !== '%PDF-')
+    throw new HttpError(400, 'Uploaded file is not a valid PDF');
+}
+
+async function storePdf(buffer: Buffer, originalName: string, userId: string) {
+  const fileName = path.basename(originalName).replace(/[^a-zA-Z0-9._-]/g, '_');
+  await fs.mkdir(uploadsDirectory, { recursive: true });
+  const stored = `guide_${randomUUID()}.pdf`;
+  const destination = path.join(uploadsDirectory, stored);
+  await fs.writeFile(destination, buffer, { flag: 'wx', mode: 0o600 });
+  try {
+    await query(
+      'INSERT INTO guide_uploads(storage_name,uploaded_by) VALUES($1,$2)',
+      [stored, userId],
+    );
+  } catch (error) {
+    await fs
+      .unlink(destination)
+      .catch((cleanupError) =>
+        logger.error('Failed to remove unregistered PDF upload', cleanupError),
+      );
+    throw error;
+  }
+  return { fileName, pdfUrl: `/uploads/guides/${stored}` };
+}
 
 export async function extractPdfPages(buffer: Buffer) {
   const parser = new PDFParse({ data: new Uint8Array(buffer) });

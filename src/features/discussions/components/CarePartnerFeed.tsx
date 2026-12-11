@@ -66,6 +66,8 @@ export const CarePartnerFeed: React.FC<CarePartnerFeedProps> = ({
     setEditingPost,
     editTitle,
     setEditTitle,
+    editTopic,
+    setEditTopic,
     editContent,
     setEditContent,
     editCohortId,
@@ -120,7 +122,7 @@ export const CarePartnerFeed: React.FC<CarePartnerFeedProps> = ({
 
   if (discussionError || feedError)
     return (
-      <section className="max-w-3xl mx-auto p-6 space-y-4" role="alert">
+      <section className="page-shell py-6 space-y-4" role="alert">
         <h1 className="text-lg font-semibold">
           {discussionError
             ? 'Discussion unavailable'
@@ -146,7 +148,7 @@ export const CarePartnerFeed: React.FC<CarePartnerFeedProps> = ({
   ).length;
 
   return (
-    <div className="max-w-3xl mx-auto px-4 sm:px-6 py-5 sm:py-7 space-y-5">
+    <div className="page-shell py-5 sm:py-7 space-y-5">
       {/* FLOATING TOP CONFIRMATION BANNER (Always on top of viewport, regardless of scroll) */}
       {(actionNotice || recentNotice) && (
         <div
@@ -301,6 +303,8 @@ export const CarePartnerFeed: React.FC<CarePartnerFeedProps> = ({
         setEditingPost={setEditingPost}
         editTitle={editTitle}
         setEditTitle={setEditTitle}
+        editTopic={editTopic}
+        setEditTopic={setEditTopic}
         editContent={editContent}
         setEditContent={setEditContent}
         editCohortId={editCohortId}

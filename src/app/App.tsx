@@ -7,6 +7,8 @@ import { SessionTimeoutModal } from '@/app/components/SessionTimeoutModal';
 import { InvitationModal } from '@/features/invitations';
 import { AuditLedgerModal } from '@/features/moderation';
 import { NotificationsModal } from '@/features/notifications';
+import { NotificationPreferencesDialog } from '@/features/notifications/components/NotificationPreferencesDialog';
+import { getPreviewSession } from '@/shared/api/httpClient';
 import { useAppController } from '@/app/hooks/useAppController';
 import { GuidelinesGate } from '@/features/policies';
 import { policiesApi } from '@/features/policies/api/policiesApi';
@@ -58,6 +60,9 @@ const CalendarPage = lazy(() =>
 
 function AppContent() {
   const { state, actions } = useAppController();
+  const [preferencesAccountId, setPreferencesAccountId] = useState<
+    string | null
+  >(null);
   const [showGuidelines, setShowGuidelines] = useState(false);
   const { fontSize, setFontSize } = useFontSize();
   const {
@@ -166,6 +171,10 @@ function AppContent() {
     );
   }
 
+  const openNotificationPreferences = getPreviewSession()
+    ? undefined
+    : () => setPreferencesAccountId(currentUser.id);
+
   return (
     <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#0B0F19] flex flex-col text-slate-800 dark:text-slate-100 font-sans selection:bg-[#002D72]/15 selection:text-[#002D72] dark:selection:bg-blue-600/30 dark:selection:text-blue-200 transition-colors">
       {showGuidelines && currentUser.role === 'CARE_PARTNER' && (
@@ -189,6 +198,7 @@ function AppContent() {
         pendingTriageCount={pendingTriageCount}
         notifications={notifications}
         onOpenNotifications={actions.openNotifications}
+        onOpenNotificationPreferences={openNotificationPreferences}
         onOpenMyPosts={actions.openMyPosts}
         fontSize={fontSize}
         onFontSizeChange={setFontSize}
@@ -225,7 +235,6 @@ function AppContent() {
               cohorts={cohorts}
               initialTitle={composerInitialTitle}
               initialContent={composerInitialContent}
-              onOpenAssistant={actions.openAssistant}
               onPostSubmitted={actions.postSubmitted}
               onCancel={actions.cancelComposer}
               onOpenResource={handleOpenResourceFromDeflection}
@@ -273,7 +282,7 @@ function AppContent() {
           )}
 
           {activeTab === 'audit' && staff && (
-            <div className="max-w-2xl mx-auto px-4 py-6">
+            <div className="page-shell py-6">
               <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-5 space-y-3 shadow-xs">
                 <h2 className="text-base font-semibold text-slate-900 dark:text-white">
                   Audit Ledger
@@ -324,12 +333,21 @@ function AppContent() {
         notifications={notifications}
         pendingQueue={pendingQueue}
         onRefreshNotifications={actions.refreshNotifications}
+        onOpenPreferences={openNotificationPreferences}
         onQueueUpdated={handleQueueUpdated}
         onNavigateToConsole={actions.navigateToConsole}
         onNavigateToFeed={actions.navigateToFeed}
         onOpenDiscussion={handleOpenDiscussion}
         onOpenMyPosts={actions.openMyPosts}
       />
+
+      {openNotificationPreferences &&
+        preferencesAccountId === currentUser.id && (
+          <NotificationPreferencesDialog
+            key={currentUser.id}
+            onClose={() => setPreferencesAccountId(null)}
+          />
+        )}
 
       {/* Inactivity detection & Session Timeout with 60s countdown warning */}
       <SessionTimeoutModal

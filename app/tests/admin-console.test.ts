@@ -498,19 +498,23 @@ test('domain actions preserve invariants and create masked audit records', async
     1,
   );
   await action('create-post', {
-    title: 'Console domain discussion ' + suffix,
+    title: 'Safety',
     content:
       'This is protected user text used only for the isolated console regression.',
     targetCohortId: cohort,
   });
   const post = (
-    await pool.query('SELECT id FROM posts WHERE title=$1', [
-      'Console domain discussion ' + suffix,
-    ])
+    await pool.query(
+      `SELECT p.id
+       FROM posts p
+       JOIN post_groups pg ON pg.post_id = p.id
+       WHERE p.title = $1 AND pg.cohort_id = $2`,
+      ['Safety', cohort],
+    )
   ).rows[0].id;
   await action('edit-post', {
     id: post,
-    title: 'Updated domain discussion ' + suffix,
+    title: 'Behavior management',
     content:
       'Updated protected text must be redacted in admin audit snapshots.',
   });
@@ -729,7 +733,7 @@ test('remaining maintenance and moderation actions use the same guarded, audited
     const created = await request(
       '/posts',
       {
-        title: 'Other' + decision + ' ' + suffix,
+        title: 'Other',
         content:
           'A care partner test question about consistent daily routines.',
         targetCohortId: 'group-general',

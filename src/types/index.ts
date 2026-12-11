@@ -1,3 +1,5 @@
+import type { DiscussionTopic } from '@/features/discussions/lib/discussionTopics';
+
 export type UserRole = 'CARE_PARTNER' | 'CLINICIAN_MODERATOR' | 'SYSTEM_ADMIN';
 
 export type PostStatus =
@@ -105,6 +107,7 @@ export interface ModeratorPrivateNote {
 export interface Post {
   id: string;
   title: string;
+  topic: DiscussionTopic;
   content: string;
   rawContent?: string;
   status: PostStatus;
@@ -152,6 +155,7 @@ export interface QueueItem {
     avatarColor: string;
   };
   title: string;
+  topic: DiscussionTopic;
   rawContent: string;
   sanitizedContent: string;
   suggestedCohort: CommunityGroup;
@@ -291,12 +295,21 @@ export interface PersonaOption {
   condition?: Condition;
 }
 
+export type UpdateSection = 'RESOURCES' | 'RESEARCH_PARTICIPATION';
+
+export interface UpdateAttachment {
+  fileName: string;
+  pdfUrl: string;
+}
+
 export interface ClinicUpdate {
   id: string;
   title: string;
   summary: string;
   body: string;
   category: UpdateCategory;
+  section: UpdateSection;
+  attachment?: UpdateAttachment;
   condition: Audience;
   trialStatus?: TrialStatus;
   externalUrl?: string;

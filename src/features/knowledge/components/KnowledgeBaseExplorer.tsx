@@ -195,7 +195,7 @@ export const KnowledgeBaseExplorer: React.FC<KnowledgeBaseExplorerProps> = ({
   );
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-5 sm:py-7 space-y-6">
+    <div className="page-shell py-5 sm:py-7 space-y-6">
       {guideError && (
         <p
           role="alert"
@@ -421,7 +421,7 @@ export const KnowledgeBaseExplorer: React.FC<KnowledgeBaseExplorerProps> = ({
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
           {guidePage.items.map((res) => (
             <GuideCard
               key={`${res.source || 'resource'}:${res.id}`}

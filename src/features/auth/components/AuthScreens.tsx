@@ -26,7 +26,7 @@ export const AuthScreens: React.FC<AuthScreensProps> = ({
 
   return (
     <AuthStateContext.Provider value={{ ...model, sessionNotice }}>
-      <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex flex-col pt-4 pb-6 sm:pt-5 sm:pb-8 px-4 sm:px-6 transition-colors selection:bg-[#002D72]/20">
+      <div className="min-h-screen bg-slate-50 dark:bg-slate-950 page-shell flex flex-col pt-4 pb-6 sm:pt-5 sm:pb-8 transition-colors selection:bg-[#002D72]/20">
         <div className="w-full flex justify-end mb-2 sm:mb-3">
           <button
             type="button"
@@ -48,8 +48,8 @@ export const AuthScreens: React.FC<AuthScreensProps> = ({
           </button>
         </div>
 
-        <div className="flex-1 flex flex-col justify-center">
-          <div className="sm:mx-auto sm:w-full sm:max-w-md">
+        <div className="flex flex-1 flex-col justify-center md:grid md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:items-center md:gap-8 xl:gap-16">
+          <div className="min-w-0 rounded-2xl md:flex md:self-stretch md:items-center md:justify-center md:bg-slate-100 md:px-6 md:py-10 dark:md:bg-slate-900">
             {/* Johns Hopkins Medicine Official Branding */}
             <div className="flex flex-col items-center text-center">
               <div className="w-16 h-16 sm:w-18 sm:h-18 bg-white dark:bg-slate-900 rounded-2xl p-2.5 shadow-md border border-slate-200 dark:border-slate-800 flex items-center justify-center mb-3 group transition-transform hover:scale-105">
@@ -71,7 +71,7 @@ export const AuthScreens: React.FC<AuthScreensProps> = ({
             </div>
           </div>
 
-          <div className="mt-6 sm:mx-auto sm:w-full sm:max-w-md">
+          <div className="mt-6 min-w-0 sm:mx-auto sm:w-full sm:max-w-2xl md:mt-0 md:max-w-none">
             <div className="bg-white dark:bg-slate-900 py-6 px-5 shadow-xl border border-slate-200 dark:border-slate-800 rounded-2xl sm:px-8 transition-colors">
               {/* ========================================================= */}
               {/* SCREEN 1: LOGIN */}
@@ -103,8 +103,8 @@ export const AuthScreens: React.FC<AuthScreensProps> = ({
             <div className="mt-5 text-center text-xs sm:text-sm text-slate-500 dark:text-slate-400 space-y-1">
               <p>Johns Hopkins Medicine • {CLINIC_NAME}</p>
               <p>
-                Clinical Inquiries: (410) 955-5147 • In a life-threatening
-                crisis, dial <strong>911</strong> immediately.
+                In a life-threatening crisis, dial <strong>911</strong>{' '}
+                immediately.
               </p>
             </div>
           </div>

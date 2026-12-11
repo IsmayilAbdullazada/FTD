@@ -192,6 +192,12 @@ html {
   --text-xs: 0.8125rem;
 }
 
+@utility page-shell {
+  width: 100%;
+  min-width: 0;
+  padding-inline: clamp(1rem, 2vw, 2rem);
+}
+
 @layer base {
   html {
     font-family: var(--font-sans);

@@ -147,6 +147,7 @@ export function DiscussionReplies({
         </div>
       )}
       <textarea
+        spellCheck={true}
         aria-label={
           replyTarget
             ? `Reply to ${replyTarget.author.anonymousHandle}`
@@ -258,6 +259,7 @@ export function DiscussionReplies({
           {isEditingThis ? (
             <div className="space-y-2 pt-1">
               <textarea
+                spellCheck={true}
                 rows={3}
                 value={editCommentText}
                 onChange={(e) => setEditCommentText(e.target.value)}

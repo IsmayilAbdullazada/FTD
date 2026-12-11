@@ -293,7 +293,7 @@ export const CalendarPage: React.FC<{ currentUser: CurrentUser }> = ({
   const todayKey = toKey(today);
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-5 sm:py-7 space-y-6">
+    <div className="page-shell py-5 sm:py-7 space-y-6">
       {/* Header */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
         <div>

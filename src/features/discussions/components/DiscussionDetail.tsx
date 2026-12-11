@@ -1,3 +1,4 @@
+import { DiscussionTopicBadge } from './DiscussionTopicBadge';
 import { AudienceBadge } from '@/shared/components/AudienceBadge';
 import {
   ArrowLeft,
@@ -24,11 +25,8 @@ import {
   type DiscussionDetailProps,
 } from '../hooks/useDiscussionDetail';
 
-import {
-  DISCUSSION_TOPICS,
-  isDiscussionTopic,
-  isValidEditedTitle,
-} from '../lib/discussionTopics';
+import { isDiscussionTopic } from '../lib/discussionTopics';
+import { QuestionAndTopicFields } from './QuestionAndTopicFields';
 
 export const DiscussionDetail: React.FC<DiscussionDetailProps> = ({
   post: initialPost,
@@ -58,6 +56,8 @@ export const DiscussionDetail: React.FC<DiscussionDetailProps> = ({
     setIsEditingMainPost,
     mainPostTitle,
     setMainPostTitle,
+    mainPostTopic,
+    setMainPostTopic,
     mainPostContent,
     setMainPostContent,
     isSavingMainPost,
@@ -103,7 +103,7 @@ export const DiscussionDetail: React.FC<DiscussionDetailProps> = ({
   });
 
   return (
-    <div className="max-w-3xl mx-auto px-4 sm:px-6 py-5 sm:py-7 space-y-6">
+    <div className="page-shell py-5 sm:py-7 space-y-6">
       {/* FLOATING TOP CONFIRMATION BANNER (Always on top of viewport, regardless of scroll) */}
       {replySuccessMessage && (
         <div
@@ -174,22 +174,15 @@ export const DiscussionDetail: React.FC<DiscussionDetailProps> = ({
           <div className="flex flex-wrap items-center gap-2.5 shrink-0">
             {/* Allow open replies toggle (when discussion is open) */}
             {!post.isClosed && (
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 shadow-2xs hover:border-slate-300 dark:hover:border-slate-600 transition-all">
-                <label className="inline-flex items-center gap-2 cursor-pointer select-none">
-                  <span className="text-xs font-semibold text-slate-700 dark:text-slate-200 whitespace-nowrap">
-                    Allow open replies
-                  </span>
-                  <div className="relative inline-flex items-center">
-                    <input
-                      type="checkbox"
-                      checked={post.allowUnmoderatedReplies}
-                      onChange={handleToggleRepliesModeration}
-                      className="sr-only peer"
-                    />
-                    <div className="w-8 h-4.5 bg-slate-200 peer-focus:outline-none rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-3.5 after:w-3.5 after:transition-all dark:border-slate-600 peer-checked:bg-emerald-600"></div>
-                  </div>
-                </label>
-              </div>
+              <label className="inline-flex min-h-11 items-center gap-3 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">
+                Allow open replies
+                <input
+                  type="checkbox"
+                  checked={post.allowUnmoderatedReplies}
+                  onChange={handleToggleRepliesModeration}
+                  className="size-5 accent-[#002D72] dark:accent-blue-500"
+                />
+              </label>
             )}
 
             {/* Moderator Close / Reopen Discussion Button */}
@@ -283,30 +276,12 @@ export const DiscussionDetail: React.FC<DiscussionDetailProps> = ({
         {/* Post Title & Content or Edit Form */}
         {isEditingMainPost ? (
           <form onSubmit={handleSaveMainPost} className="space-y-3 pt-2">
-            <div>
-              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                Edit Topic / Question Title
-              </label>
-              <select
-                aria-label="Edit Topic / Question Title"
-                value={mainPostTitle}
-                onChange={(e) => setMainPostTitle(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-[#002D72] dark:focus:ring-blue-500 text-base font-semibold"
-                required
-              >
-                {!isDiscussionTopic(post.title) && (
-                  <option value={post.title}>
-                    {post.title} (Original title)
-                  </option>
-                )}
-
-                {DISCUSSION_TOPICS.map((topic) => (
-                  <option key={topic} value={topic}>
-                    {topic}
-                  </option>
-                ))}
-              </select>
-            </div>
+            <QuestionAndTopicFields
+              question={mainPostTitle}
+              topic={mainPostTopic}
+              onQuestionChange={setMainPostTitle}
+              onTopicChange={setMainPostTopic}
+            />
             <div>
               <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                 Edit Details
@@ -335,7 +310,8 @@ export const DiscussionDetail: React.FC<DiscussionDetailProps> = ({
                 type="submit"
                 disabled={
                   isSavingMainPost ||
-                  !isValidEditedTitle(mainPostTitle, post.title) ||
+                  !mainPostTitle.trim() ||
+                  !isDiscussionTopic(mainPostTopic) ||
                   mainPostContent.trim().length < 5
                 }
                 className="min-h-11 px-5 py-2 bg-[#002D72] hover:bg-blue-900 dark:bg-blue-600 dark:hover:bg-blue-500 text-white rounded-xl text-sm font-semibold transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
@@ -346,6 +322,7 @@ export const DiscussionDetail: React.FC<DiscussionDetailProps> = ({
           </form>
         ) : (
           <>
+            {post.topic && <DiscussionTopicBadge topic={post.topic} />}
             <h1 className="font-serif text-xl sm:text-2xl font-semibold text-slate-900 dark:text-slate-100 leading-snug tracking-tight">
               {post.title}
             </h1>
@@ -442,6 +419,7 @@ export const DiscussionDetail: React.FC<DiscussionDetailProps> = ({
                     className="space-y-2.5 pt-1"
                   >
                     <textarea
+                      spellCheck={true}
                       rows={3}
                       value={carePrivateReplyText}
                       onChange={(e) => setCarePrivateReplyText(e.target.value)}
@@ -494,7 +472,12 @@ export const DiscussionDetail: React.FC<DiscussionDetailProps> = ({
               <div className="flex items-center gap-2">
                 <button
                   type="button"
-                  onClick={() => setIsEditingMainPost(true)}
+                  onClick={() => {
+                    setMainPostTitle(post.title);
+                    setMainPostTopic(post.topic ?? 'Other');
+                    setMainPostContent(post.content);
+                    setIsEditingMainPost(true);
+                  }}
                   className="min-h-11 px-3.5 py-2 bg-white dark:bg-slate-800 hover:bg-amber-100/50 dark:hover:bg-slate-750 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 rounded-lg text-sm font-semibold flex items-center gap-1.5 transition shadow-2xs cursor-pointer"
                 >
                   <Pencil className="w-4 h-4 text-slate-600 dark:text-slate-400" />

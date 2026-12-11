@@ -8,6 +8,14 @@ import nodemailer from 'nodemailer';
 import { app } from '../src/app.js';
 import { pool, transaction } from '../src/config/db.js';
 import { env } from '../src/config/env.js';
+import {
+  activities,
+  type ActivityKind,
+} from '../src/services/activityDefinitions.js';
+import {
+  emailPreferenceAllows,
+  getEmailPreferences,
+} from '../src/services/emailPreferences.js';
 import { notify } from '../src/services/notifications.js';
 import { processNotificationEmails } from '../src/services/notificationEmails.js';
 
@@ -75,6 +83,7 @@ async function notifications(post: string, kind?: string) {
 async function createPost() {
   const created = await request(ids.owner, '/posts', {
     title: 'Therapist',
+    topic: 'Therapist',
     content: 'Sensitive private health text must stay out of email.',
     targetCohortId: 'group-general',
   });
@@ -479,12 +488,12 @@ test('emails contain no clinical text, are claimed once across workers, and retr
   const eventKey = `fixture:${fixture}:delivery`;
   await transaction(async (client) => {
     await notify(client, {
-      kind: 'COHORT_CHANGED',
+      kind: 'PASSWORD_CHANGED',
       recipients: [ids.owner, ids.owner],
       eventKey,
     });
     await notify(client, {
-      kind: 'COHORT_CHANGED',
+      kind: 'PASSWORD_CHANGED',
       recipients: [ids.owner],
       eventKey,
     });
@@ -523,7 +532,7 @@ test('emails contain no clinical text, are claimed once across workers, and retr
   const retryKey = `fixture:${fixture}:retry`;
   await transaction((client) =>
     notify(client, {
-      kind: 'COHORT_CHANGED',
+      kind: 'PASSWORD_CHANGED',
       recipients: [ids.owner],
       eventKey: retryKey,
     }),
@@ -568,7 +577,7 @@ test('emails contain no clinical text, are claimed once across workers, and retr
   await assert.rejects(
     transaction(async (client) => {
       await notify(client, {
-        kind: 'COHORT_CHANGED',
+        kind: 'PASSWORD_CHANGED',
         recipients: [ids.owner],
         eventKey: rollbackKey,
       });
@@ -802,5 +811,308 @@ test('new account registration notifies the member and inviter without sensitive
   } finally {
     await pool.query('DELETE FROM invitations WHERE id=$1', [invite.id]);
     if (userId) await pool.query('DELETE FROM users WHERE id=$1', [userId]);
+  }
+});
+
+test('email preferences apply to queued messages and new moderator discussions respect group audience', async () => {
+  const preferencesPath = '/notifications/email-preferences';
+  const saved = await request(
+    ids.owner,
+    preferencesPath,
+    { enabled: ['moderatorDiscussions'] },
+    'PUT',
+  );
+  assert.equal(saved.status, 200);
+  assert.deepEqual((await request(ids.owner, preferencesPath)).body.enabled, [
+    'moderatorDiscussions',
+  ]);
+  assert.deepEqual((await request(ids.staff, preferencesPath)).body.enabled, [
+    'postReview',
+    'replyReview',
+    'guideReview',
+    'publicReplies',
+    'privateMessages',
+  ]);
+  const adminPreferences = (await request(ids.admin, preferencesPath)).body;
+  assert.deepEqual(adminPreferences.enabled, ['adminAudit']);
+  assert.ok(
+    adminPreferences.options.some(
+      (option: { id: string; required: boolean }) =>
+        option.id === 'staffSecurity' && option.required,
+    ),
+  );
+  assert.ok(
+    adminPreferences.options.some(
+      (option: { id: string; required: boolean }) =>
+        option.id === 'deliveryFailures' && option.required,
+    ),
+  );
+  assert.equal(
+    (
+      await request(
+        ids.admin,
+        preferencesPath,
+        { enabled: ['postReview'] },
+        'PUT',
+      )
+    ).status,
+    400,
+  );
+  assert.equal(
+    (
+      await request(
+        ids.admin,
+        preferencesPath,
+        { enabled: ['staffSecurity'] },
+        'PUT',
+      )
+    ).status,
+    400,
+  );
+  assert.equal(
+    (
+      await request(
+        ids.owner,
+        preferencesPath,
+        { enabled: ['staffActivity'] },
+        'PUT',
+      )
+    ).status,
+    400,
+  );
+
+  const created = await request(ids.staff, '/posts', {
+    title: 'Safety',
+    topic: 'Safety',
+    content: 'A moderator discussion for the FTD community.',
+    targetCohortId: 'group-general',
+    condition: 'FTD',
+  });
+  assert.equal(created.status, 201);
+  posts.push(created.body.postId);
+  const activity = await notifications(
+    created.body.postId,
+    'MODERATOR_DISCUSSION',
+  );
+  const optedIn = activity.find((item) => item.recipient_user_id === ids.owner);
+  const optedOut = activity.find(
+    (item) => item.recipient_user_id === ids.reply,
+  );
+  assert.ok(optedIn && optedOut);
+  assert.ok(!activity.some((item) => item.recipient_user_id === ids.other));
+  const result = await processNotificationEmails({
+    notificationIds: [optedIn.id, optedOut.id],
+  });
+  assert.equal(result.sent, 1);
+  assert.equal(result.skipped, 1);
+  assert.equal(sent.at(-1)!.to, ids.owner + '@example.test');
+
+  const eventKey = `fixture:${fixture}:turn-off-email`;
+  await transaction((client) =>
+    notify(client, {
+      kind: 'PRIVATE_MESSAGE',
+      recipients: [ids.owner],
+      eventKey,
+    }),
+  );
+  const pending = (
+    await pool.query('SELECT id FROM notifications WHERE event_key=$1', [
+      eventKey,
+    ])
+  ).rows[0];
+  assert.equal(
+    (await request(ids.owner, preferencesPath, { enabled: [] }, 'PUT')).status,
+    200,
+  );
+  assert.equal(
+    (await processNotificationEmails({ notificationIds: [pending.id] }))
+      .skipped,
+    1,
+  );
+  assert.equal(
+    (await pool.query('SELECT 1 FROM notifications WHERE id=$1', [pending.id]))
+      .rowCount,
+    1,
+  );
+});
+
+test('reassignment preserves access to the original group and the General Forum', async () => {
+  const regionalGroups = (
+    await pool.query<{ id: string }>(
+      'SELECT id FROM cohorts WHERE is_active AND NOT is_general_board ORDER BY id LIMIT 2',
+    )
+  ).rows;
+  assert.equal(regionalGroups.length, 2);
+  const [original, next] = regionalGroups;
+
+  async function reassign(newGroupId: string) {
+    const result = await request(ids.staff, '/cohorts/members/reassign', {
+      userId: ids.owner,
+      newGroupId,
+    });
+    assert.equal(result.status, 200);
+  }
+  await reassign(original.id);
+  for (const targetCohortId of [original.id, 'group-general']) {
+    const result = await request(ids.staff, '/posts', {
+      title: 'Other',
+      topic: 'Other',
+      content: 'A discussion confirming access after reassignment.',
+      targetCohortId,
+      condition: 'FTD',
+    });
+    assert.equal(result.status, 201);
+    posts.push(result.body.postId);
+  }
+  await reassign(next.id);
+  const visibleCohorts = (await request(ids.owner, '/cohorts')).body as Array<{
+    id: string;
+  }>;
+  for (const id of [original.id, next.id, 'group-general'])
+    assert.ok(visibleCohorts.some((cohort) => cohort.id === id));
+  for (const id of posts.slice(-2))
+    assert.equal((await request(ids.owner, '/posts/' + id)).status, 200);
+});
+
+test('all optional notification events follow the latest saved opt-out and opt-in for each role', async () => {
+  const approved = 'preferences-approved-' + fixture;
+  const pending = 'preferences-pending-' + fixture;
+  const approvedComment = 'preferences-approved-comment-' + fixture;
+  const pendingComment = 'preferences-pending-comment-' + fixture;
+  const draftGuide = 'preferences-draft-' + fixture;
+  posts.push(approved, pending);
+  guides.push(draftGuide);
+  await pool.query(
+    `INSERT INTO posts(id,author_id,title,raw_content,sanitized_content,status,condition)
+     VALUES($1,$3,'Approved sample','Example text','Example text','APPROVED','BOTH'),
+     ($2,$3,'Pending sample','Example text','Example text','PENDING_MODERATION','BOTH')`,
+    [approved, pending, ids.owner],
+  );
+  await pool.query(
+    "INSERT INTO post_groups VALUES($1,'group-general'),($2,'group-general')",
+    [approved, pending],
+  );
+  await pool.query(
+    `INSERT INTO comments(id,post_id,author_id,raw_content,sanitized_content,status)
+     VALUES($1,$3,$4,'Example reply','Example reply','APPROVED'),
+     ($2,$3,$4,'Pending reply','Pending reply','PENDING_MODERATION')`,
+    [approvedComment, pendingComment, approved, ids.reply],
+  );
+  await pool.query(
+    "INSERT INTO chatbot_guides(id,title,condition,file_name,content,uploaded_by) VALUES($1,'Example draft','GENERAL','example.pdf','Example guide',$2)",
+    [draftGuide, ids.staff],
+  );
+
+  const settings = '/notifications/email-preferences';
+  type Case = { id: string; kind: ActivityKind };
+  const kinds = Object.keys(activities) as ActivityKind[];
+  const roleRecipients = [
+    ['CARE_PARTNER', ids.owner],
+    ['CLINICIAN_MODERATOR', ids.staff],
+    ['SYSTEM_ADMIN', ids.admin],
+  ] as const;
+  async function queue(
+    userId: string,
+    events: ActivityKind[],
+  ): Promise<Case[]> {
+    return transaction(async (client) => {
+      const jobs: Case[] = [];
+      for (const kind of events) {
+        const eventKey = 'preference-toggle:' + randomUUID();
+        const context =
+          kind === 'POST_REVIEW_REQUIRED'
+            ? { postId: pending }
+            : kind === 'REPLY_REVIEW_REQUIRED'
+              ? { postId: approved, commentId: pendingComment }
+              : kind === 'GUIDE_REVIEW_REQUIRED'
+                ? { guideId: draftGuide }
+                : { postId: approved, commentId: approvedComment };
+        await notify(client, { kind, recipients: [userId], eventKey, context });
+        const { rows } = await client.query<{ id: string }>(
+          'SELECT id FROM notifications WHERE event_key=$1 AND recipient_user_id=$2',
+          [eventKey, userId],
+        );
+        assert.equal(rows.length, 1, kind);
+        jobs.push({ id: rows[0].id, kind });
+      }
+      return jobs;
+    });
+  }
+
+  for (const [role, recipient] of roleRecipients) {
+    const options = getEmailPreferences(role, null).filter(
+      (option) => !option.required,
+    );
+    const optionalEvents = kinds.filter(
+      (kind) =>
+        !emailPreferenceAllows(kind, role, []) &&
+        options.some((option) =>
+          emailPreferenceAllows(kind, role, [option.id]),
+        ),
+    );
+    const requiredEvents = kinds.filter((kind) =>
+      emailPreferenceAllows(kind, role, []),
+    );
+    const original = (await request(recipient, settings)).body.enabled;
+    async function save(enabled: string[]) {
+      const result = await request(recipient, settings, { enabled }, 'PUT');
+      assert.equal(result.status, 200);
+      assert.deepEqual(result.body.enabled, enabled);
+    }
+    try {
+      await save(options.map(({ id }) => id));
+      const off = await queue(recipient, optionalEvents);
+      const required = await queue(recipient, requiredEvents);
+      await save([]);
+      for (const { id, kind } of off) {
+        const result = await processNotificationEmails({
+          notificationIds: [id],
+        });
+        assert.equal(result.skipped, 1, `${role} ${kind} opted out`);
+      }
+      for (const { id, kind } of required) {
+        const result = await processNotificationEmails({
+          notificationIds: [id],
+        });
+        assert.equal(result.sent, 1, `${role} ${kind} still required`);
+      }
+      const inbox = (await request(recipient, '/notifications')).body;
+      const visible = new Set(
+        inbox.messages.map((item: { id: string }) => item.id),
+      );
+      assert.ok(
+        off.every(({ id }) => visible.has(id)),
+        role,
+      );
+
+      for (const option of options) {
+        const optionEvents = optionalEvents.filter((kind) =>
+          emailPreferenceAllows(kind, role, [option.id]),
+        );
+        assert.ok(
+          optionEvents.length,
+          `${role} ${option.id} has a delivery workflow`,
+        );
+        const jobs = await queue(recipient, optionEvents);
+        await save([option.id]);
+        assert.deepEqual((await request(recipient, settings)).body.enabled, [
+          option.id,
+        ]);
+        for (const { id, kind } of jobs) {
+          const result = await processNotificationEmails({
+            notificationIds: [id],
+          });
+          assert.equal(result.sent, 1, `${role} ${kind} opted in`);
+          assert.equal(sent.at(-1)?.to, recipient + '@example.test');
+        }
+        await save([]);
+      }
+      const processedAgain = await processNotificationEmails({
+        notificationIds: off.map(({ id }) => id),
+      });
+      assert.deepEqual(processedAgain, { sent: 0, skipped: 0, failed: 0 });
+    } finally {
+      await save(original);
+    }
   }
 });

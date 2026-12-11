@@ -11,6 +11,9 @@ export const uploadsDirectory =
     '../../../public/uploads/guides',
   );
 const validName = (name: string) => /^guide_[a-zA-Z0-9_.-]+\.pdf$/i.test(name);
+const referencedUploadQuery = `SELECT 1 FROM chatbot_guides WHERE pdf_url=$1
+  UNION ALL SELECT 1 FROM resources WHERE file_attachment_url=$1
+  UNION ALL SELECT 1 FROM clinic_updates WHERE attachment_storage_name=$2 LIMIT 1`;
 export async function agedOrphanUploads(
   directory = uploadsDirectory,
   limit = 200,
@@ -27,10 +30,10 @@ export async function agedOrphanUploads(
     if (!validName(name)) continue;
     const stat = await fs.lstat(path.join(directory, name)).catch(() => null);
     if (!stat?.isFile() || Date.now() - stat.mtimeMs < 86400000) continue;
-    const referenced = await query(
-      'SELECT 1 FROM chatbot_guides WHERE pdf_url=$1 UNION ALL SELECT 1 FROM resources WHERE file_attachment_url=$1 LIMIT 1',
-      ['/uploads/guides/' + name],
-    );
+    const referenced = await query(referencedUploadQuery, [
+      '/uploads/guides/' + name,
+      name,
+    ]);
     if (referenced.rowCount) continue;
     const registered = (
       await query(
@@ -64,10 +67,10 @@ export async function cleanupUploads(
       const stat = await fs.lstat(file).catch(() => null);
       if (stat && (!stat.isFile() || Date.now() - stat.mtimeMs < 86400000))
         continue;
-      const referenced = await query(
-        'SELECT 1 FROM chatbot_guides WHERE pdf_url=$1 UNION ALL SELECT 1 FROM resources WHERE file_attachment_url=$1 LIMIT 1',
-        ['/uploads/guides/' + name],
-      );
+      const referenced = await query(referencedUploadQuery, [
+        '/uploads/guides/' + name,
+        name,
+      ]);
       if (referenced.rowCount) continue;
       if (stat) await fs.unlink(file);
       await query('DELETE FROM guide_uploads WHERE storage_name=$1', [name]);

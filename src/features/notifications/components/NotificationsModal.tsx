@@ -12,6 +12,7 @@ import {
   Check,
   CheckCircle,
   Clock,
+  Settings,
   X,
 } from 'lucide-react';
 import { moderationApi } from '@/features/moderation/api/moderationApi';
@@ -25,6 +26,7 @@ interface NotificationsModalProps {
   notifications: DirectMessage[];
   pendingQueue: QueueItem[];
   onRefreshNotifications: () => void;
+  onOpenPreferences?: () => void;
   onQueueUpdated: () => void;
   onNavigateToConsole?: (tab?: ClinicianDashboardTab) => void;
   onNavigateToFeed?: () => void;
@@ -39,6 +41,7 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
   notifications,
   pendingQueue,
   onRefreshNotifications,
+  onOpenPreferences,
   onQueueUpdated,
   onNavigateToConsole,
   onNavigateToFeed,
@@ -227,7 +230,7 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
           aria-label="Notifications"
           tabIndex={-1}
           onClick={(e) => e.stopPropagation()}
-          className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 max-w-lg w-full max-h-[85vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 cursor-default transition-colors outline-none"
+          className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 max-w-lg w-full md:max-w-3xl max-h-[85vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 cursor-default transition-colors outline-none"
         >
           {/* Modal Header */}
           <div className="p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-white dark:bg-slate-900">
@@ -246,6 +249,17 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
               <X className="w-4 h-4" />
             </button>
           </div>
+
+          {onOpenPreferences && (
+            <button
+              type="button"
+              onClick={onOpenPreferences}
+              className="flex min-h-11 w-full shrink-0 items-center gap-2 border-b border-slate-200 px-4 text-left text-sm font-semibold text-[#002D72] hover:bg-blue-50 dark:border-slate-800 dark:text-blue-300 dark:hover:bg-slate-800 sm:px-5"
+            >
+              <Settings className="size-4" aria-hidden="true" />
+              Notification Preferences
+            </button>
+          )}
 
           {feedbackToast && (
             <div

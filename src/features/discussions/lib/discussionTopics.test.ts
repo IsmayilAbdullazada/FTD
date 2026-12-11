@@ -1,6 +1,6 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, test } from 'vitest';
 import { DISCUSSION_TOPICS, isDiscussionTopic } from './discussionTopics';
-import { isValidEditedTitle } from './discussionTopics';
+import { DISCUSSION_TOPIC_GROUPS } from '../components/QuestionAndTopicFields';
 
 describe('discussionTopics', () => {
   it('contains all 20 discussion topics', () => {
@@ -25,33 +25,7 @@ describe('discussionTopics', () => {
   });
 });
 
-describe('isValidEditedTitle', () => {
-  it('preserves existing discussion titles', () => {
-    expect(
-      isValidEditedTitle(
-        'Alpha Testing Discussion',
-        'Alpha Testing Discussion',
-      ),
-    ).toBe(true);
-  });
-
-  it('allows changing between discussion topics', () => {
-    expect(isValidEditedTitle('Safety', 'Therapist')).toBe(true);
-  });
-
-  it('allows categorizing an existing discussion', () => {
-    expect(isValidEditedTitle('Other', 'Alpha Testing Discussion')).toBe(true);
-  });
-
-  it('rejects arbitrary new titles', () => {
-    expect(isValidEditedTitle('Random title', 'Therapist')).toBe(false);
-  });
-
-  it('rejects replacing a legacy title with another free-text title', () => {
-    expect(isValidEditedTitle('New title', 'Old title')).toBe(false);
-  });
-
-  it('rejects empty titles', () => {
-    expect(isValidEditedTitle('', 'Therapist')).toBe(false);
-  });
+test('the grouped topic picker includes each allowed category once', () => {
+  const options = [...Object.values(DISCUSSION_TOPIC_GROUPS).flat(), 'Other'];
+  expect(options.sort()).toEqual([...DISCUSSION_TOPICS].sort());
 });

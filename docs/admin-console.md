@@ -99,6 +99,7 @@ must be reviewed and mapped rather than receiving a default raw-request action.
 | `GET /api/v1/moderation/audit`                     | Actions → moderate discussion/reply; Data → moderation audit; existing moderation queue   |
 | `GET /api/v1/moderation/queue`                     | Actions → moderate discussion/reply; Data → moderation audit; existing moderation queue   |
 | `GET /api/v1/notifications`                        | Actions → mark own notification read; existing notifications inbox                        |
+| `GET /api/v1/notifications/email-preferences`      | Account menu or notifications inbox → own preferences                                     |
 | `GET /api/v1/policies/status`                      | Data → read-only acknowledgment records; recipient acknowledges personally                |
 | `GET /api/v1/posts`                                | Data / Actions → discussions, replies, reply policy, private replies and upvotes          |
 | `GET /api/v1/posts/:id`                            | Data / Actions → discussions, replies, reply policy, private replies and upvotes          |
@@ -140,7 +141,9 @@ must be reviewed and mapped rather than receiving a default raw-request action.
 | `POST /api/v1/posts/:id/upvote`                    | Data / Actions → discussions, replies, reply policy, private replies and upvotes          |
 | `POST /api/v1/resources`                           | Data / Actions → resources; existing shared Guides page                                   |
 | `POST /api/v1/updates`                             | Data / Actions → clinic updates                                                           |
+| `POST /api/v1/updates/attachments`                 | Resources and Research → staff PDF upload                                                 |
 | `PUT /api/v1/chatbot/guides/:id`                   | Data → guides; Actions → guide publication; Diagnostics → search index                    |
+| `PUT /api/v1/notifications/email-preferences`      | Account menu or notifications inbox → save own preferences                                |
 | `PUT /api/v1/posts/:id`                            | Data / Actions → discussions, replies, reply policy, private replies and upvotes          |
 | `PUT /api/v1/posts/:id/close`                      | Data / Actions → discussions, replies, reply policy, private replies and upvotes          |
 | `PUT /api/v1/posts/:id/unmoderated-replies`        | Data / Actions → discussions, replies, reply policy, private replies and upvotes          |

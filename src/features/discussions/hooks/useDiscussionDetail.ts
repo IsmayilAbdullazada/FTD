@@ -7,7 +7,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useAutoRefresh } from '@/shared/hooks/useAutoRefresh';
 import { REFRESH_INTERVALS } from '@/shared/config/refreshIntervals';
 import { ApiError } from '@/shared/api/httpClient';
-import { isValidEditedTitle } from '../lib/discussionTopics';
+import { isDiscussionTopic } from '../lib/discussionTopics';
 
 export interface DiscussionDetailProps {
   post: Post;
@@ -46,6 +46,9 @@ export function useDiscussionDetail({
   // Main post editing
   const [isEditingMainPost, setIsEditingMainPost] = useState(false);
   const [mainPostTitle, setMainPostTitle] = useState(initialPost.title);
+  const [mainPostTopic, setMainPostTopic] = useState<string>(
+    initialPost.topic ?? 'Other',
+  );
   const [mainPostContent, setMainPostContent] = useState(initialPost.content);
   const [isSavingMainPost, setIsSavingMainPost] = useState(false);
   const [showWithdrawPostModal, setShowWithdrawPostModal] = useState(false);
@@ -185,7 +188,8 @@ export function useDiscussionDetail({
   const handleSaveMainPost = async (e: React.FormEvent) => {
     e.preventDefault();
     if (
-      !isValidEditedTitle(mainPostTitle, post.title) ||
+      !mainPostTitle.trim() ||
+      !isDiscussionTopic(mainPostTopic) ||
       mainPostContent.trim().length < 5 ||
       isSavingMainPost
     ) {
@@ -196,23 +200,14 @@ export function useDiscussionDetail({
     try {
       const res = await discussionApi.updatePost(post.id, {
         title: mainPostTitle.trim(),
+        topic: mainPostTopic,
         content: mainPostContent.trim(),
       });
-      setPost({
-        ...post,
-        title: mainPostTitle.trim(),
-        content: mainPostContent.trim(),
-      });
+      setPost(res.post);
       setIsEditingMainPost(false);
       setReplySuccessMessage(res.message || 'Question updated successfully.');
       setTimeout(() => setReplySuccessMessage(null), 3500);
-      if (onPostUpdated) {
-        onPostUpdated({
-          ...post,
-          title: mainPostTitle.trim(),
-          content: mainPostContent.trim(),
-        });
-      }
+      onPostUpdated?.(res.post);
     } catch (err) {
       reportError('Failed to update question:', err);
       setReplyErrorMessage('Unable to update question. Please try again.');
@@ -557,6 +552,8 @@ export function useDiscussionDetail({
     setIsEditingMainPost,
     mainPostTitle,
     setMainPostTitle,
+    mainPostTopic,
+    setMainPostTopic,
     mainPostContent,
     setMainPostContent,
     isSavingMainPost,

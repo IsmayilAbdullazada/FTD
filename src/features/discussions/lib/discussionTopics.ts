@@ -26,14 +26,3 @@ export type DiscussionTopic = (typeof DISCUSSION_TOPICS)[number];
 export function isDiscussionTopic(value: string): value is DiscussionTopic {
   return DISCUSSION_TOPICS.some((topic) => topic === value);
 }
-
-// Allow existing discussions to retain their original titles.
-export function isValidEditedTitle(
-  title: string,
-  originalTitle: string,
-): boolean {
-  return (
-    isDiscussionTopic(title) ||
-    (!isDiscussionTopic(originalTitle) && title === originalTitle)
-  );
-}

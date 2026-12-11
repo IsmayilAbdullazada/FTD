@@ -115,19 +115,14 @@ export function useModerationQueue({
   };
 
   const requestVersion = useRef(0);
-  const loadQueue = async (
-    preferredItemId?: string,
-    background = false,
-  ) => {
+  const loadQueue = async (preferredItemId?: string, background = false) => {
     if (
       background &&
-      (
-        queueRequestInProgress.current ||
+      (queueRequestInProgress.current ||
         queueMutationInProgress.current ||
         draftEdited.current ||
         showRejectModal ||
-        showPrivateReplyModal
-      )
+        showPrivateReplyModal)
     ) {
       return;
     }
@@ -150,22 +145,20 @@ export function useModerationQueue({
       // the draft since the request began
       if (
         background &&
-        (
-          interactionVersion !== queueInteractionVersion.current ||
+        (interactionVersion !== queueInteractionVersion.current ||
           draftEdited.current ||
-          queueMutationInProgress.current
-        )
+          queueMutationInProgress.current)
       ) {
         return;
       }
       const filteredItems = queueResponse.items;
-      const preservedIndex = background && activeItem
-      ? filteredItems.findIndex(
-          (item) =>
-            item.id === activeItem.id &&
-            item.type === activeItem.type,
-        )
-      : -1;
+      const preservedIndex =
+        background && activeItem
+          ? filteredItems.findIndex(
+              (item) =>
+                item.id === activeItem.id && item.type === activeItem.type,
+            )
+          : -1;
       const nextIndex = background
         ? Math.max(0, preservedIndex)
         : preferredItemId
@@ -182,7 +175,7 @@ export function useModerationQueue({
       } else {
         draftEdited.current = false;
         queueInteractionVersion.current++;
-      
+
         if (page > 1) {
           setPage(page - 1);
         }
@@ -198,9 +191,7 @@ export function useModerationQueue({
   };
 
   // prevent polling from interfering with moderation actions
-  async function runQueueMutation(
-    action: () => Promise<void>,
-  ): Promise<void> {
+  async function runQueueMutation(action: () => Promise<void>): Promise<void> {
     if (queueMutationInProgress.current) return;
 
     queueMutationInProgress.current = true;
@@ -383,9 +374,7 @@ export function useModerationQueue({
       setSelectedGroupIds(value);
     },
     allowUnmoderatedReplies,
-    setAllowUnmoderatedReplies: (
-      value: SetStateAction<boolean>,
-    ) => {
+    setAllowUnmoderatedReplies: (value: SetStateAction<boolean>) => {
       markDraftEdited();
       setAllowUnmoderatedReplies(value);
     },
@@ -399,15 +388,13 @@ export function useModerationQueue({
       queueInteractionVersion.current++;
       setShowRejectModal(value);
     },
-    
+
     rejectionCode,
     setRejectionCode,
     customRejectionText,
     setCustomRejectionText,
     showPrivateReplyModal,
-    setShowPrivateReplyModal: (
-      value: SetStateAction<boolean>,
-    ) => {
+    setShowPrivateReplyModal: (value: SetStateAction<boolean>) => {
       queueInteractionVersion.current++;
       setShowPrivateReplyModal(value);
     },
@@ -418,14 +405,11 @@ export function useModerationQueue({
     isSendingPrivateReply,
     loadQueue,
     handleSelectItem,
-    handlePublish: () =>
-      runQueueMutation(handlePublish),
-    
-    handleConfirmReject: () =>
-      runQueueMutation(handleConfirmReject),
-    
-    handleSendPrivateReply: () =>
-      runQueueMutation(handleSendPrivateReply),
+    handlePublish: () => runQueueMutation(handlePublish),
+
+    handleConfirmReject: () => runQueueMutation(handleConfirmReject),
+
+    handleSendPrivateReply: () => runQueueMutation(handleSendPrivateReply),
     handleCleanPersonalInfo,
     changeQueuePage,
   };

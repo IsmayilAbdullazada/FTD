@@ -54,12 +54,12 @@ export function useKnowledgeResources({
 
   const beginResourceMutation = () => {
     if (resourcesMutationInProgress.current) return false;
-  
+
     resourcesMutationInProgress.current = true;
     resourcesMutationVersion.current++;
     return true;
   };
-  
+
   const endResourceMutation = () => {
     resourcesMutationInProgress.current = false;
     resourcesMutationVersion.current++;
@@ -81,15 +81,15 @@ export function useKnowledgeResources({
     ) {
       return;
     }
-  
+
     const requestVersion = ++resourcesRequestVersion.current;
     const mutationVersion = resourcesMutationVersion.current;
-  
+
     resourcesRequestInProgress.current = true;
-  
+
     try {
       const data = await contentApi.getResources();
-  
+
       if (
         requestVersion !== resourcesRequestVersion.current ||
         mutationVersion !== resourcesMutationVersion.current ||
@@ -97,31 +97,26 @@ export function useKnowledgeResources({
       ) {
         return;
       }
-  
+
       setResources(data);
-  
+
       setActiveResource((previous) => {
         if (previous) {
           return data.find((r) => r.id === previous.id) ?? null;
         }
-  
+
         if (!background && initialResourceId) {
           return data.find((r) => r.id === initialResourceId) ?? null;
         }
-  
+
         return null;
       });
     } catch (err) {
       reportError('Failed to load resources:', err);
-  
-      if (
-        !background &&
-        requestVersion === resourcesRequestVersion.current
-      ) {
+
+      if (!background && requestVersion === resourcesRequestVersion.current) {
         setToastTone('error');
-        setSuccessToast(
-          'Could not load care guides. Please refresh the page.',
-        );
+        setSuccessToast('Could not load care guides. Please refresh the page.');
       }
     } finally {
       if (requestVersion === resourcesRequestVersion.current) {
@@ -139,7 +134,7 @@ export function useKnowledgeResources({
     return () => {
       requestVersion.current++;
       resourcesRequestInProgress.current = false;
-    }
+    };
   }, [initialResourceId, currentUser?.id]);
 
   const categories = [

@@ -6,8 +6,7 @@ describe('useAutoRefresh', () => {
   beforeEach(() => {
     vi.useFakeTimers();
 
-    vi.spyOn(document, 'visibilityState', 'get')
-      .mockReturnValue('visible');
+    vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('visible');
   });
 
   afterEach(() => {

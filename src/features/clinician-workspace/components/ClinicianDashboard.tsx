@@ -233,16 +233,16 @@ export const ClinicianDashboard: React.FC<ClinicianDashboardProps> = ({
     },
     [],
   );
-  
+
   useEffect(() => {
     const requestVersion = libraryRequestVersion;
-    
+
     return () => {
       requestVersion.current++;
       libraryRequestInProgress.current = false;
     };
   }, [currentUser.id, activeTab]);
-  
+
   useAutoRefresh({
     onRefresh: () => loadLibraryGuides(),
     intervalMs: REFRESH_INTERVALS.GUIDES,
@@ -266,7 +266,7 @@ export const ClinicianDashboard: React.FC<ClinicianDashboardProps> = ({
       void loadLibraryGuides();
     }
   });
-  
+
   useEffect(() => {
     refreshLibrary();
   }, [activeTab, currentUser.id]);

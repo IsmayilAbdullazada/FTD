@@ -74,8 +74,7 @@ export function DiscussionsTab({
   const filterPopoverRef = useRef<HTMLDivElement>(null);
 
   const activeFilterCount =
-    Number(dateFilter !== 'all') +
-    Number(sortOrder !== 'newest');
+    Number(dateFilter !== 'all') + Number(sortOrder !== 'newest');
 
   const hasActiveFilters = activeFilterCount > 0;
 
@@ -105,9 +104,7 @@ export function DiscussionsTab({
     const handleEscape = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         setIsFilterMenuOpen(false);
-        filterPopoverRef.current
-          ?.querySelector('button')
-          ?.focus();
+        filterPopoverRef.current?.querySelector('button')?.focus();
       }
     };
 
@@ -217,8 +214,8 @@ export function DiscussionsTab({
           </div>
         </div>
 
-                {/* Search and Unified Filter Bar */}
-                <div className="flex items-center gap-2.5 w-full">
+        {/* Search and Unified Filter Bar */}
+        <div className="flex items-center gap-2.5 w-full">
           {/* Search Bar */}
           <div className="relative flex-1 min-w-0">
             <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />

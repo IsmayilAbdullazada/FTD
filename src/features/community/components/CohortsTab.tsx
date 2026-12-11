@@ -40,8 +40,8 @@ export function CohortsTab({
             Community Groups
           </h2>
           <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
-            Regional and clinic-wide support cohorts. View enrolled members
-            and manage community groups.
+            Regional and clinic-wide support cohorts. View enrolled members and
+            manage community groups.
           </p>
         </div>
 

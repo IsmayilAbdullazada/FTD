@@ -36,12 +36,9 @@ export function useAppController() {
 
   // refresh the moderation badge and pending submissions.
   useAutoRefresh({
-    onRefresh: () =>
-      data.actions.refreshModerationQueue(currentUser),
+    onRefresh: () => data.actions.refreshModerationQueue(currentUser),
     intervalMs: REFRESH_INTERVALS.MODERATION,
-    enabled:
-      Boolean(currentUser) &&
-      currentUser?.role !== 'CARE_PARTNER',
+    enabled: Boolean(currentUser) && currentUser?.role !== 'CARE_PARTNER',
   });
 
   // refresh available community groups.

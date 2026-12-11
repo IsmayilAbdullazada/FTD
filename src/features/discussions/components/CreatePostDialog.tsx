@@ -7,10 +7,7 @@ import {
 import { X } from 'lucide-react';
 import type { Dispatch, FormEventHandler, SetStateAction } from 'react';
 import { GuidelinesReminder } from '@/features/policies';
-import {
-  DISCUSSION_TOPICS,
-  isDiscussionTopic,
-} from '../lib/discussionTopics';
+import { DISCUSSION_TOPICS, isDiscussionTopic } from '../lib/discussionTopics';
 
 interface CreatePostDialogProps {
   open: boolean;

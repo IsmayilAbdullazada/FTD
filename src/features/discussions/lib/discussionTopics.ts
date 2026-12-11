@@ -29,11 +29,11 @@ export function isDiscussionTopic(value: string): value is DiscussionTopic {
 
 // Allow existing discussions to retain their original titles.
 export function isValidEditedTitle(
-    title: string,
-    originalTitle: string,
-  ): boolean {
-    return (
-      isDiscussionTopic(title) ||
-      (!isDiscussionTopic(originalTitle) && title === originalTitle)
-    );
-  }
+  title: string,
+  originalTitle: string,
+): boolean {
+  return (
+    isDiscussionTopic(title) ||
+    (!isDiscussionTopic(originalTitle) && title === originalTitle)
+  );
+}

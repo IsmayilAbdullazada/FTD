@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
+import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { packageRelease } from '../package-release.mjs';
 import { copyPublicAssets } from '../public-assets.mjs';
@@ -96,10 +97,17 @@ test('release package includes complete runtime, checksums and revision; exclude
       await fs.readFile(path.join(unpack, 'app/package.json'), 'utf8'),
     );
     assert.deepEqual(manifest.allowScripts, { 'esbuild@0.28.2': true });
-    execFileSync('sha256sum', ['--check', 'SHA256SUMS'], {
-      cwd: unpack,
-      stdio: 'pipe',
-    });
+    const sumsRaw = await fs.readFile(path.join(unpack, 'SHA256SUMS'), 'utf8');
+    const sumLines = sumsRaw.trim().split(/\r?\n/).filter(Boolean);
+    assert.ok(sumLines.length > 0);
+    for (const line of sumLines) {
+      const match = /^([0-9a-f]{64})\s{2}(.+)$/.exec(line);
+      assert.ok(match, `Invalid SHA256SUMS line: ${line}`);
+      const actual = createHash('sha256')
+        .update(await fs.readFile(path.join(unpack, match[2])))
+        .digest('hex');
+      assert.equal(actual, match[1], `Checksum mismatch for ${match[2]}`);
+    }
     await assert.rejects(packageRelease(root, output), /local changes/);
   } finally {
     await fs.rm(root, { recursive: true, force: true });

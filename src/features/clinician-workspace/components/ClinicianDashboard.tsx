@@ -24,8 +24,6 @@ import { ReassignMemberDialog } from '@/features/community/components/ReassignMe
 import { DashboardHeader } from '@/features/clinician-workspace/components/DashboardHeader';
 import { DashboardNavigation } from '@/features/clinician-workspace/components/DashboardNavigation';
 import type { ClinicianDashboardTab } from '@/features/clinician-workspace/types';
-import { useDeleteCohort } from '@/features/community/hooks/useDeleteCohort';
-import { DeleteCohortDialog } from '@/features/community/components/DeleteCohortDialog';
 import { useAutoRefresh } from '@/shared/hooks/useAutoRefresh';
 import { REFRESH_INTERVALS } from '@/shared/config/refreshIntervals';
 
@@ -196,18 +194,6 @@ export const ClinicianDashboard: React.FC<ClinicianDashboardProps> = ({
   } = useCreateCohortForm({
     loadMembers,
     onCohortCreated,
-    setActionSuccessNotice,
-  });
-
-  const {
-    groupToDelete,
-    isDeletingGroup,
-    deleteGroupError,
-    openDeleteGroup,
-    cancelDeleteGroup,
-    handleDeleteGroup,
-  } = useDeleteCohort({
-    onCohortDeleted: onCohortCreated,
     setActionSuccessNotice,
   });
 
@@ -391,7 +377,6 @@ export const ClinicianDashboard: React.FC<ClinicianDashboardProps> = ({
             setSelectedCohortFilter(cohortId);
             setActiveTab('members');
           }}
-          onDeleteGroup={openDeleteGroup}
         />
       )}
 
@@ -432,13 +417,6 @@ export const ClinicianDashboard: React.FC<ClinicianDashboardProps> = ({
         onDescriptionChange={setNewGroupDescription}
         submitting={isSubmittingGroup}
         onSubmit={handleCreateGroup}
-      />
-      <DeleteCohortDialog
-        group={groupToDelete}
-        deleting={isDeletingGroup}
-        error={deleteGroupError}
-        onCancel={cancelDeleteGroup}
-        onConfirm={handleDeleteGroup}
       />
       <ReassignMemberDialog
         member={reassigningUser}

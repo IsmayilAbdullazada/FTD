@@ -1,4 +1,4 @@
-import { ArrowRight, MapPin, Plus, Trash2 } from 'lucide-react';
+import { ArrowRight, MapPin, Plus } from 'lucide-react';
 import { Pagination } from '@/shared/components/Pagination';
 import {
   getFullGroupName,
@@ -23,7 +23,6 @@ interface CohortsTabProps {
   pagination: PaginationModel<CommunityGroup>;
   onCreateGroup: () => void;
   onSelectCohort: (cohortId: string) => void;
-  onDeleteGroup: (cohort: CommunityGroup) => void;
 }
 
 export function CohortsTab({
@@ -32,7 +31,6 @@ export function CohortsTab({
   pagination,
   onCreateGroup,
   onSelectCohort,
-  onDeleteGroup,
 }: CohortsTabProps) {
   return (
     <div className="space-y-5">
@@ -100,17 +98,6 @@ export function CohortsTab({
                 </div>
 
                 <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between flex-wrap gap-2 text-sm">
-                  {!cohort.isGeneralBoard && (
-                    <button
-                      type="button"
-                      onClick={() => onDeleteGroup(cohort)}
-                      aria-label={`Delete ${getProperGroupName(cohort)}`}
-                      className="inline-flex items-center gap-1.5 px-2 py-1.5 rounded-lg font-semibold text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
-                    >
-                      <Trash2 className="w-4 h-4" />
-                      <span>Delete</span>
-                    </button>
-                  )}
                   <button
                     type="button"
                     onClick={() => onSelectCohort(cohort.id)}

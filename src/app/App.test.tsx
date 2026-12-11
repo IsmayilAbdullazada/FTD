@@ -316,11 +316,11 @@ test('a required guidelines acknowledgment preserves an in-progress discussion d
     }),
   );
   render(<App />);
-  const title = await screen.findByPlaceholderText(
-    'e.g. Managing resistance when bathing',
-  );
+  const title = await screen.findByRole('combobox', {
+    name: 'Question or Topic',
+  });
   fireEvent.change(title, {
-    target: { value: 'Keep this unfinished question' },
+    target: { value: 'Hygiene management' },
   });
   fireEvent.change(screen.getByLabelText('Details'), {
     target: { value: 'Keep these details while I review the guidelines.' },
@@ -338,11 +338,11 @@ test('a required guidelines acknowledgment preserves an in-progress discussion d
   );
   expect(
     (
-      screen.getByPlaceholderText(
-        'e.g. Managing resistance when bathing',
-      ) as HTMLInputElement
+      screen.getByRole('combobox', {
+        name: 'Question or Topic',
+      }) as HTMLSelectElement
     ).value,
-  ).toBe('Keep this unfinished question');
+  ).toBe('Hygiene management');
   expect((screen.getByLabelText('Details') as HTMLTextAreaElement).value).toBe(
     'Keep these details while I review the guidelines.',
   );

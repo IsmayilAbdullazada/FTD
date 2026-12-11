@@ -4,6 +4,10 @@ import { discussionApi } from '@/features/discussions/api/discussionApi';
 import { moderationApi } from '@/features/moderation/api/moderationApi';
 import { Comment, CurrentUser, Post, getProperGroupName } from '@/types';
 import React, { useEffect, useRef, useState } from 'react';
+import { useAutoRefresh } from '@/shared/hooks/useAutoRefresh';
+import { REFRESH_INTERVALS } from '@/shared/config/refreshIntervals';
+import { ApiError } from '@/shared/api/httpClient';
+import { isValidEditedTitle } from '../lib/discussionTopics';
 
 export interface DiscussionDetailProps {
   post: Post;
@@ -77,19 +81,80 @@ export function useDiscussionDetail({
   const regionName = getProperGroupName(post.assignedGroups[0]);
   const currentLikes = post.upvotes;
 
-  const loadComments = async () => {
-    setLoadingComments(true);
+  const commentsRequestVersion = useRef(0);
+  const commentsRequestInProgress = useRef(false);
+  const detailMutationVersion = useRef(0);
+  const detailMutationsInProgress = useRef(0);
+
+  // protect local discussion changes from stale refresh responses
+  async function runDetailMutation(action: () => Promise<void>): Promise<void> {
+    if (detailMutationsInProgress.current > 0) return;
+
+    detailMutationsInProgress.current++;
+    detailMutationVersion.current++;
+
+    try {
+      await action();
+    } finally {
+      detailMutationsInProgress.current--;
+      detailMutationVersion.current++;
+    }
+  }
+
+  const loadComments = async (background = false) => {
+    if (
+      background &&
+      (commentsRequestInProgress.current ||
+        detailMutationsInProgress.current > 0)
+    ) {
+      return;
+    }
+
+    const version = ++commentsRequestVersion.current;
+    const mutationVersion = detailMutationVersion.current;
+
+    commentsRequestInProgress.current = true;
+
+    if (!background) {
+      setLoadingComments(true);
+    }
     try {
       const res = await discussionApi.getPostDetails(post.id);
+
+      if (
+        version !== commentsRequestVersion.current ||
+        mutationVersion !== detailMutationVersion.current
+      ) {
+        return;
+      }
+
       setComments(res.comments || []);
+
       if (res.post) {
         setPost(res.post);
         setIsLiked(Boolean(res.post.isUpvoted));
       }
     } catch (err) {
+      if (
+        version !== commentsRequestVersion.current ||
+        mutationVersion !== detailMutationVersion.current
+      ) {
+        return;
+      }
+
       reportError('Failed to load discussion comments:', err);
+
+      if (
+        err instanceof ApiError &&
+        (err.status === 403 || err.status === 404)
+      ) {
+        onBack();
+      }
     } finally {
-      setLoadingComments(false);
+      if (version === commentsRequestVersion.current) {
+        commentsRequestInProgress.current = false;
+        setLoadingComments(false);
+      }
     }
   };
 
@@ -99,9 +164,33 @@ export function useDiscussionDetail({
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [post.id]);
 
+  // refresh the discussion and replies without interrupting drafts
+  useAutoRefresh({
+    onRefresh: () => loadComments(true),
+    intervalMs: REFRESH_INTERVALS.DISCUSSION_DETAIL,
+    enabled:
+      !isSubmitting &&
+      !isEditingMainPost &&
+      !isSavingMainPost &&
+      !editingCommentId &&
+      !isSavingComment &&
+      !deletingCommentId &&
+      !commentToDelete &&
+      !showConfirmCloseModal &&
+      !isTogglingClose &&
+      !showWithdrawPostModal &&
+      !isWithdrawingPost &&
+      !isSendingCarePrivateReply,
+  });
   const handleSaveMainPost = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!mainPostTitle.trim() || !mainPostContent.trim()) return;
+    if (
+      !isValidEditedTitle(mainPostTitle, post.title) ||
+      mainPostContent.trim().length < 5 ||
+      isSavingMainPost
+    ) {
+      return;
+    }
 
     setIsSavingMainPost(true);
     try {
@@ -431,6 +520,11 @@ export function useDiscussionDetail({
       if (onPostUpdated) onPostUpdated(syncedPost);
     } catch (err) {
       reportError('Failed to upvote post:', err);
+
+      setPost(post);
+      setIsLiked(wasLiked);
+
+      if (onPostUpdated) onPostUpdated(post);
     }
   };
 
@@ -494,17 +588,35 @@ export function useDiscussionDetail({
     regionName,
     currentLikes,
     loadComments,
-    handleSaveMainPost,
-    handleConfirmWithdrawPost,
     handleStartEditComment,
-    handleSaveComment,
-    handleDeleteComment,
-    handleSendCarePrivateReply,
-    handleToggleRepliesModeration,
     handleOpenRemoveReplyModal,
-    handleConfirmModeratorRemoveReply,
-    handleToggleCloseDiscussion,
-    handleSendReply,
-    handleToggleLike,
+    handleSaveMainPost: (e: React.FormEvent) =>
+      runDetailMutation(() => handleSaveMainPost(e)),
+
+    handleConfirmWithdrawPost: () =>
+      runDetailMutation(handleConfirmWithdrawPost),
+
+    handleSaveComment: (commentId: string) =>
+      runDetailMutation(() => handleSaveComment(commentId)),
+
+    handleDeleteComment: (commentId: string) =>
+      runDetailMutation(() => handleDeleteComment(commentId)),
+
+    handleSendCarePrivateReply: (e: React.FormEvent) =>
+      runDetailMutation(() => handleSendCarePrivateReply(e)),
+
+    handleToggleRepliesModeration: () =>
+      runDetailMutation(handleToggleRepliesModeration),
+
+    handleConfirmModeratorRemoveReply: () =>
+      runDetailMutation(handleConfirmModeratorRemoveReply),
+
+    handleToggleCloseDiscussion: () =>
+      runDetailMutation(handleToggleCloseDiscussion),
+
+    handleSendReply: (e: React.FormEvent) =>
+      runDetailMutation(() => handleSendReply(e)),
+
+    handleToggleLike: () => runDetailMutation(handleToggleLike),
   };
 }

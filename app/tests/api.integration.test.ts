@@ -261,7 +261,7 @@ test('JWT identity overrides forged user IDs through posting, moderation, and me
   const created = await request(
     '/api/v1/posts',
     json(careToken, {
-      title: 'Integration migration check',
+      title: 'Safety',
       content:
         "Does this PostgreSQL moderation workflow persist correctly? Contact test.person@example.com about a 25 mg dose. <script>alert('unsafe')</script>",
       targetCohortId: 'group-general',
@@ -383,7 +383,7 @@ test('private staff notes can publish and care-partner edits return content to m
   const created = await request(
     '/api/v1/posts',
     json(careToken, {
-      title: 'Moderation transition check',
+      title: 'Behavior management',
       content: 'This discussion verifies secure editing transitions.',
       targetCohortId: 'group-general',
     }),
@@ -900,6 +900,153 @@ test('private replies cannot publish rejected posts or bypass audit recording', 
     );
   } finally {
     await pool.query('DELETE FROM moderation_audit WHERE entity_id=$1', [id]);
+    await pool.query('DELETE FROM posts WHERE id=$1', [id]);
+  }
+});
+
+test('discussion creation requires a valid topic', async () => {
+  const invalid = await request(
+    '/api/v1/posts',
+    json(careToken, {
+      title: 'Invalid custom topic',
+      content: 'This question tests discussion topic validation.',
+      targetCohortId: 'group-general',
+    }),
+  );
+
+  assert.equal(invalid.status, 400);
+
+  const created = await request(
+    '/api/v1/posts',
+    json(careToken, {
+      title: 'Therapist',
+      content: 'This question tests a valid discussion topic.',
+      targetCohortId: 'group-general',
+    }),
+  );
+
+  assert.equal(created.status, 201);
+
+  cleanup.push(() =>
+    pool.query('DELETE FROM posts WHERE id=$1', [created.body.postId]),
+  );
+
+  assert.equal(created.body.status, 'PENDING_MODERATION');
+});
+
+test('clinicians can publish discussions with valid topics', async () => {
+  const created = await request(
+    '/api/v1/posts',
+    json(clinicianToken, {
+      title: 'Safety',
+      content: 'This is a clinician discussion topic test.',
+      targetCohortId: 'group-general',
+      condition: 'BOTH',
+    }),
+  );
+
+  assert.equal(created.status, 201);
+
+  cleanup.push(() =>
+    pool.query('DELETE FROM posts WHERE id=$1', [created.body.postId]),
+  );
+
+  assert.equal(created.body.status, 'APPROVED');
+});
+
+test('discussion edits require a valid replacement topic', async () => {
+  const created = await request(
+    '/api/v1/posts',
+    json(careToken, {
+      title: 'Therapist',
+      content: 'This question tests editing a discussion topic.',
+      targetCohortId: 'group-general',
+    }),
+  );
+
+  assert.equal(created.status, 201);
+
+  const postId = created.body.postId;
+
+  cleanup.push(() => pool.query('DELETE FROM posts WHERE id=$1', [postId]));
+
+  const invalid = await request(
+    `/api/v1/posts/${postId}`,
+    json(careToken, { title: 'Invalid custom title' }, 'PUT'),
+  );
+
+  assert.equal(invalid.status, 400);
+
+  const edited = await request(
+    `/api/v1/posts/${postId}`,
+    json(careToken, { title: 'Safety' }, 'PUT'),
+  );
+
+  assert.equal(edited.status, 200);
+
+  const saved = await pool.query('SELECT title,status FROM posts WHERE id=$1', [
+    postId,
+  ]);
+
+  assert.equal(saved.rows[0].title, 'Safety');
+  assert.equal(saved.rows[0].status, 'PENDING_MODERATION');
+});
+
+test('legacy discussion titles can be retained or changed to valid topics', async () => {
+  const id = 'legacy-discussion-topic-fixture';
+
+  try {
+    await pool.query(
+      `INSERT INTO posts(
+        id,author_id,title,raw_content,
+        sanitized_content,status,condition
+      )
+      VALUES(
+        $1,'user-care-1','Original custom title',
+        'Original discussion content',
+        'Original discussion content',
+        'PENDING_MODERATION','FTD'
+      )`,
+      [id],
+    );
+
+    await pool.query(
+      'INSERT INTO post_groups(post_id,cohort_id) VALUES($1,$2)',
+      [id, 'group-general'],
+    );
+
+    const retained = await request(
+      `/api/v1/posts/${id}`,
+      json(
+        careToken,
+        {
+          title: 'Original custom title',
+          content: 'Updated discussion content.',
+        },
+        'PUT',
+      ),
+    );
+
+    assert.equal(retained.status, 200);
+
+    const invalid = await request(
+      `/api/v1/posts/${id}`,
+      json(careToken, { title: 'Another custom title' }, 'PUT'),
+    );
+
+    assert.equal(invalid.status, 400);
+
+    const changed = await request(
+      `/api/v1/posts/${id}`,
+      json(careToken, { title: 'Other' }, 'PUT'),
+    );
+
+    assert.equal(changed.status, 200);
+
+    const saved = await pool.query('SELECT title FROM posts WHERE id=$1', [id]);
+
+    assert.equal(saved.rows[0].title, 'Other');
+  } finally {
     await pool.query('DELETE FROM posts WHERE id=$1', [id]);
   }
 });

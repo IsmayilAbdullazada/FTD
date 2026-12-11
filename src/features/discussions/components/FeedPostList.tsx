@@ -115,19 +115,6 @@ export function FeedPostList({
           return true;
         });
 
-        // Sort logic: in My Posts, items Under Review (PENDING_MODERATION) MUST always be pinned to the top!
-        const sortedPosts = [...filteredPosts].sort((a, b) => {
-          if (viewSection === 'my-posts') {
-            const aPending = a.status === 'PENDING_MODERATION';
-            const bPending = b.status === 'PENDING_MODERATION';
-            if (aPending && !bPending) return -1;
-            if (!aPending && bPending) return 1;
-          }
-          return (
-            new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
-          );
-        });
-
         const totalFilteredCount = totalPosts;
         const totalPages = Math.max(
           1,
@@ -135,7 +122,8 @@ export function FeedPostList({
         );
         const validCurrentPage = Math.min(currentPage, totalPages);
         const startIndex = (validCurrentPage - 1) * POSTS_PER_PAGE;
-        const paginatedPosts = sortedPosts;
+        // preserve server-side sorting, pagination, and pending post priority
+        const paginatedPosts = filteredPosts;
 
         return (
           <>

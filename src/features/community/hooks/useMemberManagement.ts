@@ -1,22 +1,26 @@
 import { reportError } from '@/shared/lib/logger';
-import { useState, type Dispatch, type SetStateAction } from 'react';
+import { useRef, useState, type Dispatch, type SetStateAction } from 'react';
 import { communityApi } from '@/features/community/api/communityApi';
 import {
   filterMembers,
   moveMemberToGroup,
 } from '@/features/community/lib/memberFilters';
 import type { Condition, GroupMember } from '@/types';
+import { useAutoRefresh } from '@/shared/hooks/useAutoRefresh';
+import { REFRESH_INTERVALS } from '@/shared/config/refreshIntervals';
 
 interface UseMemberManagementOptions {
   audienceFilter: 'all' | Condition;
   setActionSuccessNotice: Dispatch<SetStateAction<string | null>>;
   onReassigned?: () => void;
+  autoRefreshEnabled?: boolean;
 }
 
 export const useMemberManagement = ({
   audienceFilter,
   setActionSuccessNotice,
   onReassigned,
+  autoRefreshEnabled = false,
 }: UseMemberManagementOptions) => {
   const [members, setMembers] = useState<GroupMember[]>([]);
   const [selectedCohortFilter, setSelectedCohortFilter] = useState('all');
@@ -26,29 +30,71 @@ export const useMemberManagement = ({
     null,
   );
   const [targetNewGroupId, setTargetNewGroupId] = useState('');
+  const requestVersion = useRef(0);
+  const membersRequestInProgress = useRef(false);
+  const memberMutationInProgress = useRef(false);
+  const memberMutationVersion = useRef(0);
 
-  const loadMembers = async (groupId?: string) => {
-    setLoadingMembers(true);
+  const loadMembers = async (groupId?: string, background = false) => {
+    if (
+      background &&
+      (membersRequestInProgress.current || memberMutationInProgress.current)
+    ) {
+      return;
+    }
+
+    const version = ++requestVersion.current;
+    const mutationVersion = memberMutationVersion.current;
+
+    membersRequestInProgress.current = true;
+
+    if (!background) {
+      setLoadingMembers(true);
+    }
     try {
       const normalizedGroupId =
         groupId && groupId !== 'all' ? groupId : undefined;
       const response = await communityApi.getGroupMembers(normalizedGroupId);
+      if (
+        version !== requestVersion.current ||
+        mutationVersion !== memberMutationVersion.current ||
+        (background && memberMutationInProgress.current)
+      ) {
+        return;
+      }
       const filtered =
         audienceFilter === 'all'
           ? response
           : response.filter((member) => member.condition === audienceFilter);
       setMembers(filtered);
     } catch (error) {
+      if (version !== requestVersion.current) {
+        return;
+      }
       reportError('Request failed', error);
-      setActionSuccessNotice('Failed to load members. Please try again.');
-      setTimeout(() => setActionSuccessNotice(null), 4000);
+      if (!background) {
+        setActionSuccessNotice('Failed to load members. Please try again.');
+        setTimeout(() => setActionSuccessNotice(null), 4000);
+      }
     } finally {
-      setLoadingMembers(false);
+      if (version === requestVersion.current) {
+        membersRequestInProgress.current = false;
+        setLoadingMembers(false);
+      }
     }
   };
 
   const handleConfirmReassign = async () => {
-    if (!reassigningUser || !targetNewGroupId) return;
+    if (
+      !reassigningUser ||
+      !targetNewGroupId ||
+      memberMutationInProgress.current
+    ) {
+      return;
+    }
+
+    memberMutationInProgress.current = true;
+    memberMutationVersion.current++;
     try {
       await communityApi.updateMemberGroup(
         reassigningUser.userId,
@@ -69,8 +115,18 @@ export const useMemberManagement = ({
         'Failed to update member group. Please try again.',
       );
       setTimeout(() => setActionSuccessNotice(null), 4000);
+    } finally {
+      memberMutationInProgress.current = false;
+      memberMutationVersion.current++;
     }
   };
+
+  // refresh members without interrupting group reassignment
+  useAutoRefresh({
+    onRefresh: () => loadMembers(undefined, true),
+    intervalMs: REFRESH_INTERVALS.MEMBERS,
+    enabled: autoRefreshEnabled && !reassigningUser,
+  });
 
   const filteredMembers = filterMembers(members, {
     searchQuery: searchMemberQuery,

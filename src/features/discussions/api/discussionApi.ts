@@ -14,6 +14,8 @@ export const discussionApi = {
     section?: string;
     policy?: string;
     closed?: string;
+    dateFilter?: 'all' | 'day' | 'week' | 'month';
+    sortOrder?: 'newest' | 'oldest';
   }): Promise<{ total: number; posts: Post[] }> => {
     const params = new URLSearchParams();
     if (options.groupId) params.set('groupId', options.groupId);
@@ -22,7 +24,14 @@ export const discussionApi = {
 
     params.set('page', String(options.page ?? 1));
     params.set('pageSize', String(options.pageSize ?? 10));
-    for (const key of ['search', 'section', 'policy', 'closed'] as const)
+    for (const key of [
+      'search',
+      'section',
+      'policy',
+      'closed',
+      'dateFilter',
+      'sortOrder',
+    ] as const)
       if (options[key]) params.set(key, options[key]);
     return safeFetchJson(`/api/v1/posts?${params}`, undefined);
   },

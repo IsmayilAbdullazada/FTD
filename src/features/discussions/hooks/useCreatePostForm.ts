@@ -7,6 +7,7 @@ import {
   type FormEvent,
   type SetStateAction,
 } from 'react';
+import { isDiscussionTopic } from '../lib/discussionTopics';
 
 interface UseCreatePostFormOptions {
   currentUser: CurrentUser;
@@ -32,8 +33,8 @@ export function useCreatePostForm({
   const handleCreatePost = async (event: FormEvent) => {
     event.preventDefault();
     if (
-      !npTitle.trim() ||
-      !npContent.trim() ||
+      !isDiscussionTopic(npTitle) ||
+      npContent.trim().length < 5 ||
       !npGroupId ||
       !npAudience ||
       isSubmittingPost

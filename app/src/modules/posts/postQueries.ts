@@ -103,16 +103,25 @@ const postListWhere = `WHERE
  AND ($8::text <> 'open' OR NOT p.is_closed)
  AND ($9::text <> 'closed' OR p.is_closed)
  AND ($9::text <> 'moderated' OR (NOT p.allow_unmoderated_replies AND NOT p.is_closed))
- AND ($9::text <> 'unmoderated' OR (p.allow_unmoderated_replies AND NOT p.is_closed))`;
+ AND ($9::text <> 'unmoderated' OR (p.allow_unmoderated_replies AND NOT p.is_closed))
+ AND (
+  $10::text = 'all'
+  OR ($10::text = 'day' AND p.created_at >= NOW() - INTERVAL '24 hours')
+  OR ($10::text = 'week' AND p.created_at >= NOW() - INTERVAL '168 hours')
+  OR ($10::text = 'month' AND p.created_at >= NOW() - INTERVAL '720 hours')
+)`;
 
 export async function queryPostPage(
   values: unknown[],
   limit: number,
   offset: number,
+  sortOrder: 'newest' | 'oldest' = 'newest',
 ) {
+  const direction = sortOrder === 'newest' ? 'DESC' : 'ASC';
+
   const [result, countResult] = await Promise.all([
     query(
-      `${postSelect} ${postListWhere} ORDER BY CASE WHEN $7='my-posts' AND p.status='PENDING_MODERATION' THEN 0 ELSE 1 END,p.created_at DESC,p.id DESC LIMIT $10 OFFSET $11`,
+      `${postSelect} ${postListWhere} ORDER BY CASE WHEN $7='my-posts' AND p.status='PENDING_MODERATION' THEN 0 ELSE 1 END,p.created_at ${direction},p.id ${direction} LIMIT $11 OFFSET $12`,
       [...values, limit, offset],
     ),
     query(`SELECT COUNT(*)::int total FROM posts p ${postListWhere}`, values),

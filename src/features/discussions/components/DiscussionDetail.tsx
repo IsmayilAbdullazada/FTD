@@ -24,6 +24,12 @@ import {
   type DiscussionDetailProps,
 } from '../hooks/useDiscussionDetail';
 
+import {
+  DISCUSSION_TOPICS,
+  isDiscussionTopic,
+  isValidEditedTitle,
+} from '../lib/discussionTopics';
+
 export const DiscussionDetail: React.FC<DiscussionDetailProps> = ({
   post: initialPost,
   currentUser,
@@ -279,16 +285,27 @@ export const DiscussionDetail: React.FC<DiscussionDetailProps> = ({
           <form onSubmit={handleSaveMainPost} className="space-y-3 pt-2">
             <div>
               <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                Edit Title
+                Edit Topic / Question Title
               </label>
-              <input
-                aria-label="Edit Title"
-                type="text"
+              <select
+                aria-label="Edit Topic / Question Title"
                 value={mainPostTitle}
                 onChange={(e) => setMainPostTitle(e.target.value)}
                 className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-[#002D72] dark:focus:ring-blue-500 text-base font-semibold"
                 required
-              />
+              >
+                {!isDiscussionTopic(post.title) && (
+                  <option value={post.title}>
+                    {post.title} (Original title)
+                  </option>
+                )}
+
+                {DISCUSSION_TOPICS.map((topic) => (
+                  <option key={topic} value={topic}>
+                    {topic}
+                  </option>
+                ))}
+              </select>
             </div>
             <div>
               <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
@@ -296,6 +313,9 @@ export const DiscussionDetail: React.FC<DiscussionDetailProps> = ({
               </label>
               <textarea
                 aria-label="Edit Details"
+                spellCheck={true}
+                minLength={5}
+                maxLength={20000}
                 rows={4}
                 value={mainPostContent}
                 onChange={(e) => setMainPostContent(e.target.value)}
@@ -315,10 +335,10 @@ export const DiscussionDetail: React.FC<DiscussionDetailProps> = ({
                 type="submit"
                 disabled={
                   isSavingMainPost ||
-                  !mainPostTitle.trim() ||
-                  !mainPostContent.trim()
+                  !isValidEditedTitle(mainPostTitle, post.title) ||
+                  mainPostContent.trim().length < 5
                 }
-                className="min-h-11 px-5 py-2 bg-[#002D72] hover:bg-blue-900 dark:bg-blue-600 dark:hover:bg-blue-500 text-white rounded-xl text-sm font-semibold transition cursor-pointer"
+                className="min-h-11 px-5 py-2 bg-[#002D72] hover:bg-blue-900 dark:bg-blue-600 dark:hover:bg-blue-500 text-white rounded-xl text-sm font-semibold transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {isSavingMainPost ? 'Saving...' : 'Save Updates'}
               </button>

@@ -1,7 +1,25 @@
 import { AudienceBadge } from '@/shared/components/AudienceBadge';
 import { Pagination } from '@/shared/components/Pagination';
 import { getProperGroupName, type Post } from '@/types';
-import { Lock, LockOpen, Search, Shield, Sparkles } from 'lucide-react';
+import {
+  ArrowDownUp,
+  CalendarDays,
+  ChevronDown,
+  Lock,
+  LockOpen,
+  RotateCcw,
+  Search,
+  Shield,
+  SlidersHorizontal,
+  Sparkles,
+  X,
+} from 'lucide-react';
+import { useState, useEffect, useRef } from 'react';
+
+import type {
+  DiscussionDateFilter,
+  DiscussionSortOrder,
+} from '@/features/discussions/hooks/useDiscussionManagement';
 
 interface PaginationModel<T> {
   items: T[];
@@ -24,6 +42,10 @@ interface DiscussionsTabProps {
   discussionPage: PaginationModel<Post>;
   setSearchPostsQuery: (query: string) => void;
   setPostsPolicyFilter: (filter: PolicyFilter) => void;
+  dateFilter: DiscussionDateFilter;
+  setDateFilter: (filter: DiscussionDateFilter) => void;
+  sortOrder: DiscussionSortOrder;
+  setSortOrder: (order: DiscussionSortOrder) => void;
   setPostToClose: (post: Post) => void;
   handleTogglePostRepliesMode: (post: Post) => Promise<void>;
   handleTogglePostClose: (post: Post) => Promise<void>;
@@ -39,11 +61,61 @@ export function DiscussionsTab({
   discussionPage,
   setSearchPostsQuery,
   setPostsPolicyFilter,
+  dateFilter,
+  setDateFilter,
+  sortOrder,
+  setSortOrder,
   setPostToClose,
   handleTogglePostRepliesMode,
   handleTogglePostClose,
   onOpenDiscussion,
 }: DiscussionsTabProps) {
+  const [isFilterMenuOpen, setIsFilterMenuOpen] = useState(false);
+  const filterPopoverRef = useRef<HTMLDivElement>(null);
+
+  const activeFilterCount =
+    Number(dateFilter !== 'all') + Number(sortOrder !== 'newest');
+
+  const hasActiveFilters = activeFilterCount > 0;
+
+  const dateFilterLabels: Record<DiscussionDateFilter, string> = {
+    all: 'All time',
+    day: 'Past 24 hours',
+    week: 'Past 7 days',
+    month: 'Past 30 days',
+  };
+
+  const selectClassName =
+    'w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#002D72] dark:focus:ring-blue-500 cursor-pointer';
+
+  // Close the filter popover when clicking outside or pressing Escape.
+  useEffect(() => {
+    if (!isFilterMenuOpen) return;
+
+    const handleClickOutside = (event: PointerEvent) => {
+      if (
+        filterPopoverRef.current &&
+        !filterPopoverRef.current.contains(event.target as Node)
+      ) {
+        setIsFilterMenuOpen(false);
+      }
+    };
+
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsFilterMenuOpen(false);
+        filterPopoverRef.current?.querySelector('button')?.focus();
+      }
+    };
+
+    document.addEventListener('pointerdown', handleClickOutside);
+    document.addEventListener('keydown', handleEscape);
+
+    return () => {
+      document.removeEventListener('pointerdown', handleClickOutside);
+      document.removeEventListener('keydown', handleEscape);
+    };
+  }, [isFilterMenuOpen]);
   return (
     <div className="space-y-3.5 sm:space-y-4">
       {/* Header Description Card */}
@@ -142,18 +214,209 @@ export function DiscussionsTab({
           </div>
         </div>
 
-        {/* Search Bar */}
-        <div className="relative">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-          <input
-            type="text"
-            value={searchPostsQuery}
-            onChange={(e) => setSearchPostsQuery(e.target.value)}
-            placeholder="Search discussions by title, author handle, or keywords..."
-            className="w-full pl-10 pr-4 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-[#002D72] dark:focus:ring-blue-500"
-          />
+        {/* Search and Unified Filter Bar */}
+        <div className="flex items-center gap-2.5 w-full">
+          {/* Search Bar */}
+          <div className="relative flex-1 min-w-0">
+            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+
+            <input
+              type="text"
+              aria-label="Search discussions"
+              value={searchPostsQuery}
+              onChange={(e) => setSearchPostsQuery(e.target.value)}
+              placeholder="Search discussions by title, author handle, or keywords..."
+              className="w-full min-h-11 pl-10 pr-10 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-[#002D72] dark:focus:ring-blue-500"
+            />
+
+            {searchPostsQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchPostsQuery('')}
+                aria-label="Clear search"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            )}
+          </div>
+
+          {/* Filter Button & Popover */}
+          <div className="relative shrink-0" ref={filterPopoverRef}>
+            <button
+              type="button"
+              aria-expanded={isFilterMenuOpen}
+              aria-controls="moderator-discussion-filters"
+              onClick={() => setIsFilterMenuOpen((prev) => !prev)}
+              className={`min-h-11 px-3.5 py-2.5 rounded-xl border text-sm font-semibold flex items-center gap-2 transition cursor-pointer shadow-2xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#002D72] dark:focus-visible:ring-blue-500 ${
+                hasActiveFilters
+                  ? 'bg-blue-50 dark:bg-blue-950/60 border-[#002D72] dark:border-blue-500 text-[#002D72] dark:text-blue-300'
+                  : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800'
+              }`}
+            >
+              <SlidersHorizontal className="w-4 h-4 shrink-0" />
+              <span>Filters</span>
+
+              {hasActiveFilters && (
+                <span className="w-5 h-5 rounded-full bg-[#002D72] dark:bg-blue-600 text-white text-xs font-bold flex items-center justify-center">
+                  {activeFilterCount}
+                </span>
+              )}
+
+              <ChevronDown
+                className={`hidden sm:block w-3.5 h-3.5 transition-transform ${
+                  isFilterMenuOpen ? 'rotate-180' : ''
+                }`}
+              />
+            </button>
+
+            {isFilterMenuOpen && (
+              <div
+                id="moderator-discussion-filters"
+                className="absolute right-0 top-full mt-2 z-40 w-72 sm:w-80 bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-800 p-4 space-y-4 max-w-[calc(100vw-2rem)] max-h-[50dvh] overflow-y-auto overscroll-contain"
+              >
+                {/* Popover Header */}
+                <div className="flex items-center justify-between">
+                  <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                    Filters
+                  </h3>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setDateFilter('all');
+                      setSortOrder('newest');
+                    }}
+                    className="flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-[#002D72] dark:text-slate-400 dark:hover:text-blue-400 cursor-pointer"
+                  >
+                    <RotateCcw className="w-3.5 h-3.5" />
+                    Reset
+                  </button>
+                </div>
+
+                {/* Date Filter */}
+                <div className="space-y-1.5">
+                  <label
+                    htmlFor="moderator-date-filter"
+                    className="block text-sm font-semibold text-slate-700 dark:text-slate-200"
+                  >
+                    Date posted
+                  </label>
+
+                  <select
+                    id="moderator-date-filter"
+                    value={dateFilter}
+                    onChange={(e) =>
+                      setDateFilter(e.target.value as DiscussionDateFilter)
+                    }
+                    className={selectClassName}
+                  >
+                    <option value="all">All time</option>
+                    <option value="day">Past 24 hours</option>
+                    <option value="week">Past 7 days</option>
+                    <option value="month">Past 30 days</option>
+                  </select>
+                </div>
+
+                {/* Sort Order */}
+                <div className="space-y-1.5">
+                  <label
+                    htmlFor="moderator-sort-order"
+                    className="block text-sm font-semibold text-slate-700 dark:text-slate-200"
+                  >
+                    Sort by
+                  </label>
+
+                  <select
+                    id="moderator-sort-order"
+                    value={sortOrder}
+                    onChange={(e) =>
+                      setSortOrder(e.target.value as DiscussionSortOrder)
+                    }
+                    className={selectClassName}
+                  >
+                    <option value="newest">Newest first</option>
+                    <option value="oldest">Oldest first</option>
+                  </select>
+                </div>
+
+                {/* Popover Footer */}
+                <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex justify-end">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsFilterMenuOpen(false);
+                      filterPopoverRef.current
+                        ?.querySelector('button')
+                        ?.focus();
+                    }}
+                    className="min-h-11 px-5 py-2.5 bg-[#002D72] hover:bg-blue-900 dark:bg-blue-600 dark:hover:bg-blue-500 text-white rounded-xl text-sm font-semibold transition cursor-pointer"
+                  >
+                    Done
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
         </div>
       </div>
+
+      {/* Active Filter Chips Bar */}
+      {hasActiveFilters && (
+        <div className="flex flex-wrap items-center gap-2 pt-1">
+          <span className="text-sm font-medium text-slate-500 dark:text-slate-400 mr-1">
+            Active filters:
+          </span>
+
+          {/* Date Filter Chip */}
+          {dateFilter !== 'all' && (
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-sm font-medium bg-slate-200/80 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700">
+              <CalendarDays className="w-3.5 h-3.5 text-slate-500" />
+
+              <span>Date: {dateFilterLabels[dateFilter]}</span>
+
+              <button
+                type="button"
+                onClick={() => setDateFilter('all')}
+                aria-label="Remove date filter"
+                className="p-1 rounded-full cursor-pointer hover:text-slate-900 dark:hover:text-white focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#002D72]"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            </span>
+          )}
+
+          {/* Sort Order Chip */}
+          {sortOrder !== 'newest' && (
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-sm font-medium bg-slate-200/80 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700">
+              <ArrowDownUp className="w-3.5 h-3.5 text-slate-500" />
+
+              <span>Sort: Oldest first</span>
+
+              <button
+                type="button"
+                onClick={() => setSortOrder('newest')}
+                aria-label="Remove sort filter"
+                className="p-1 rounded-full cursor-pointer hover:text-slate-900 dark:hover:text-white focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#002D72]"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            </span>
+          )}
+
+          {/* Clear All Filters */}
+          <button
+            type="button"
+            onClick={() => {
+              setDateFilter('all');
+              setSortOrder('newest');
+            }}
+            className="text-sm font-semibold text-[#002D72] dark:text-blue-400 hover:underline cursor-pointer"
+          >
+            Clear all
+          </button>
+        </div>
+      )}
 
       {/* List of discussions */}
       {loadingPosts ? (
@@ -170,7 +433,7 @@ export function DiscussionsTab({
                 <p className="font-semibold text-slate-700 dark:text-slate-300">
                   No discussions match filter.
                 </p>
-                <p>Try modifying your search or policy filter above.</p>
+                <p>Try modifying your search or selected filters above.</p>
               </div>
             );
           }
@@ -206,6 +469,22 @@ export function DiscussionsTab({
                           {post.commentCount}{' '}
                           {post.commentCount === 1 ? 'reply' : 'replies'}
                         </span>
+                        <span className="text-slate-300 dark:text-slate-700">
+                          ·
+                        </span>
+                        <time
+                          dateTime={post.createdAt}
+                          className="text-slate-500 dark:text-slate-400 text-xs"
+                        >
+                          {new Date(post.createdAt).toLocaleDateString(
+                            'en-US',
+                            {
+                              month: 'short',
+                              day: 'numeric',
+                              year: 'numeric',
+                            },
+                          )}
+                        </time>
                       </div>
 
                       <h3 className="font-semibold text-slate-900 dark:text-slate-100 group-hover:text-[#002D72] dark:group-hover:text-blue-400 text-base leading-snug transition-colors">

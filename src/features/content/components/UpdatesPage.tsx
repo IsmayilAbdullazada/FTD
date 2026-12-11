@@ -1,6 +1,8 @@
 import { reportError } from '@/shared/lib/logger';
 import { useDialogFocus } from '@/shared/hooks/useDialogFocus';
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useEffectEvent, useRef } from 'react';
+import { useAutoRefresh } from '@/shared/hooks/useAutoRefresh';
+import { REFRESH_INTERVALS } from '@/shared/config/refreshIntervals';
 import {
   AlertCircle,
   Search,
@@ -80,6 +82,10 @@ export const UpdatesPage: React.FC<{ currentUser: CurrentUser }> = ({
 
   const [showAddModal, setShowAddModal] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const updatesRequestVersion = useRef(0);
+  const updatesRequestInProgress = useRef(false);
+  const updatesMutationInProgress = useRef(false);
+  const updatesMutationVersion = useRef(0);
   const [toast, setToast] = useState<string | null>(null);
   const [toastTone, setToastTone] = useState<'success' | 'error'>('success');
   const [form, setForm] = useState({
@@ -110,47 +116,87 @@ export const UpdatesPage: React.FC<{ currentUser: CurrentUser }> = ({
     setTimeout(() => setToast(null), tone === 'error' ? 4500 : 3500);
   };
 
+  const loadUpdates = async (background = false) => {
+    if (
+      background &&
+      (updatesRequestInProgress.current || updatesMutationInProgress.current)
+    ) {
+      return;
+    }
+
+    const requestVersion = ++updatesRequestVersion.current;
+    const mutationVersion = updatesMutationVersion.current;
+
+    updatesRequestInProgress.current = true;
+
+    if (!background) setLoading(true);
+
+    try {
+      const data = await contentApi.getUpdates();
+
+      if (
+        requestVersion !== updatesRequestVersion.current ||
+        mutationVersion !== updatesMutationVersion.current ||
+        updatesMutationInProgress.current
+      ) {
+        return;
+      }
+
+      setUpdates(data);
+
+      // Preserve the selected update using the latest data.
+      setActive((previous) =>
+        previous
+          ? (data.find((item) => item.id === previous.id) ?? null)
+          : null,
+      );
+    } catch (err) {
+      reportError('Failed to load updates:', err);
+
+      if (!background && requestVersion === updatesRequestVersion.current) {
+        showToast('Could not load updates. Please refresh the page.', 'error');
+      }
+    } finally {
+      if (requestVersion === updatesRequestVersion.current) {
+        updatesRequestInProgress.current = false;
+        setLoading(false);
+      }
+    }
+  };
+
+  const loadUpdatesEffect = useEffectEvent(() => loadUpdates());
+
   useEffect(() => {
-    let cancelled = false;
-    contentApi
-      .getUpdates()
-      .then((data) => {
-        if (!cancelled) setUpdates(data);
-      })
-      .catch((err) => {
-        reportError('Failed to load updates:', err);
-        if (!cancelled)
-          showToast(
-            'Could not load updates. Please refresh the page.',
-            'error',
-          );
-      })
-      .finally(() => {
-        if (!cancelled) setLoading(false);
-      });
+    const requestVersion = updatesRequestVersion;
+    setUpdates([]);
+    setActive(null);
+    void loadUpdatesEffect();
+
     return () => {
-      cancelled = true;
+      requestVersion.current++;
+      updatesRequestInProgress.current = false;
     };
   }, [currentUser.id]);
 
-  const filtered = updates.filter((u) => {
-    const q = searchQuery.toLowerCase();
-    const matchesSearch =
-      u.title.toLowerCase().includes(q) ||
-      u.summary.toLowerCase().includes(q) ||
-      u.body.toLowerCase().includes(q);
-    const matchesCategory =
-      categoryFilter === 'ALL' || u.category === categoryFilter;
-    const matchesCondition =
-      conditionFilter === 'ALL' ||
-      u.condition === conditionFilter ||
-      u.condition === 'BOTH';
-    return matchesSearch && matchesCategory && matchesCondition;
+  useAutoRefresh({
+    onRefresh: () => loadUpdates(true),
+    intervalMs: REFRESH_INTERVALS.UPDATES,
+    enabled: !loading && !showAddModal && !pendingDelete && !isSubmitting,
   });
 
   const handleCreate = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!form.title.trim() || !form.body.trim() || isSubmitting) return;
+    if (
+      !form.title.trim() ||
+      !form.body.trim() ||
+      isSubmitting ||
+      updatesMutationInProgress.current
+    )
+      return;
+
+    updatesMutationInProgress.current = true;
+    updatesMutationVersion.current++;
+
     setIsSubmitting(true);
     try {
       const created = await contentApi.createUpdate({
@@ -171,11 +217,18 @@ export const UpdatesPage: React.FC<{ currentUser: CurrentUser }> = ({
       reportError('Request failed', err);
       showToast('Could not publish update. Please try again.', 'error');
     } finally {
+      updatesMutationInProgress.current = false;
+      updatesMutationVersion.current++;
       setIsSubmitting(false);
     }
   };
 
   const handleDelete = async (u: ClinicUpdate) => {
+    if (updatesMutationInProgress.current) return;
+
+    updatesMutationInProgress.current = true;
+    updatesMutationVersion.current++;
+
     try {
       await contentApi.deleteUpdate(u.id);
       setUpdates((prev) => prev.filter((x) => x.id !== u.id));
@@ -185,8 +238,30 @@ export const UpdatesPage: React.FC<{ currentUser: CurrentUser }> = ({
     } catch (err) {
       reportError('Failed to delete update:', err);
       showToast('Could not delete update. Please try again.', 'error');
+    } finally {
+      updatesMutationInProgress.current = false;
+      updatesMutationVersion.current++;
     }
   };
+
+  const filtered = updates.filter((u) => {
+    const query = searchQuery.trim().toLowerCase();
+
+    const matchesSearch =
+      u.title.toLowerCase().includes(query) ||
+      u.summary.toLowerCase().includes(query) ||
+      u.body.toLowerCase().includes(query);
+
+    const matchesCategory =
+      categoryFilter === 'ALL' || u.category === categoryFilter;
+
+    const matchesCondition =
+      conditionFilter === 'ALL' ||
+      u.condition === 'BOTH' ||
+      u.condition === conditionFilter;
+
+    return matchesSearch && matchesCategory && matchesCondition;
+  });
 
   const inputCls =
     'w-full px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#002D72] dark:focus:ring-blue-500 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500';

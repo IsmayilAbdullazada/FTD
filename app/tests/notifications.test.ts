@@ -74,7 +74,7 @@ async function notifications(post: string, kind?: string) {
 }
 async function createPost() {
   const created = await request(ids.owner, '/posts', {
-    title: 'Sensitive fixture title',
+    title: 'Therapist',
     content: 'Sensitive private health text must stay out of email.',
     targetCohortId: 'group-general',
   });
@@ -283,14 +283,8 @@ test('resubmissions, moderator edits, closing, reopening, bulk approval, private
     ).length >= 2,
   );
   assert.equal(
-    (
-      await request(
-        ids.staff,
-        `/posts/${postId}`,
-        { title: 'Updated sensitive fixture title' },
-        'PUT',
-      )
-    ).status,
+    (await request(ids.staff, `/posts/${postId}`, { title: 'Safety' }, 'PUT'))
+      .status,
     200,
   );
   assert.equal((await notifications(postId, 'POST_UPDATED')).length, 1);

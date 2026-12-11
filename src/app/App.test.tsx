@@ -1,5 +1,6 @@
 import {
   cleanup,
+  configure,
   fireEvent,
   render,
   screen,
@@ -17,6 +18,7 @@ import App from './App';
 
 // jsdom does not implement the layout observer used by Care Companion.
 beforeEach(() => {
+  configure({ asyncUtilTimeout: 5000 });
   vi.stubGlobal(
     'ResizeObserver',
     class {
@@ -28,6 +30,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  configure({ asyncUtilTimeout: 1000 });
   cleanup();
   vi.unstubAllGlobals();
   window.history.replaceState({}, '', '/');

@@ -235,8 +235,10 @@ export const ClinicianDashboard: React.FC<ClinicianDashboardProps> = ({
   );
   
   useEffect(() => {
+    const requestVersion = libraryRequestVersion;
+    
     return () => {
-      libraryRequestVersion.current++;
+      requestVersion.current++;
       libraryRequestInProgress.current = false;
     };
   }, [currentUser.id, activeTab]);

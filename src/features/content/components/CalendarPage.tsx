@@ -152,11 +152,12 @@ export const CalendarPage: React.FC<{ currentUser: CurrentUser }> = ({
   const loadEventsEffect = useEffectEvent(() => loadEvents());
 
   useEffect(() => {
+    const requestVersion = eventsRequestVersion;
     setEvents([]);
     void loadEventsEffect();
 
     return () => {
-      eventsRequestVersion.current++;
+      requestVersion.current++;
       eventsRequestInProgress.current = false;
     };
   }, [currentUser.id]);

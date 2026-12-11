@@ -133,10 +133,11 @@ export function useKnowledgeResources({
 
   const loadResourcesEffect = useEffectEvent(() => loadResources());
   useEffect(() => {
+    const requestVersion = resourcesRequestVersion;
     void loadResourcesEffect();
 
     return () => {
-      resourcesRequestVersion.current++;
+      requestVersion.current++;
       resourcesRequestInProgress.current = false;
     }
   }, [initialResourceId, currentUser?.id]);

@@ -167,12 +167,13 @@ export const UpdatesPage: React.FC<{ currentUser: CurrentUser }> = ({
   const loadUpdatesEffect = useEffectEvent(() => loadUpdates());
 
   useEffect(() => {
+    const requestVersion = updatesRequestVersion;
     setUpdates([]);
     setActive(null);
     void loadUpdatesEffect();
 
     return () => {
-      updatesRequestVersion.current++;
+      requestVersion.current++;
       updatesRequestInProgress.current = false;
     };
   }, [currentUser.id]);

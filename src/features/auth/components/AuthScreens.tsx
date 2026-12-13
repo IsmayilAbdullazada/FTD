@@ -26,7 +26,7 @@ export const AuthScreens: React.FC<AuthScreensProps> = ({
 
   return (
     <AuthStateContext.Provider value={{ ...model, sessionNotice }}>
-      <div className="min-h-screen bg-slate-50 dark:bg-slate-950 page-shell flex flex-col pt-4 pb-6 sm:pt-5 sm:pb-8 transition-colors selection:bg-[#002D72]/20">
+      <main className="min-h-screen bg-slate-50 dark:bg-slate-950 page-shell flex flex-col pt-4 pb-6 sm:pt-5 sm:pb-8 transition-colors selection:bg-[#002D72]/20">
         <div className="w-full flex justify-end mb-2 sm:mb-3">
           <button
             type="button"
@@ -109,7 +109,7 @@ export const AuthScreens: React.FC<AuthScreensProps> = ({
             </div>
           </div>
         </div>
-      </div>
+      </main>
     </AuthStateContext.Provider>
   );
 };

@@ -151,7 +151,7 @@ export function DiscussionsTab({
               }`}
             >
               <span>All</span>
-              <span className="text-xs opacity-75 tabular-nums">
+              <span className="text-xs tabular-nums">
                 ({publishedPosts.length})
               </span>
             </button>
@@ -166,7 +166,7 @@ export function DiscussionsTab({
             >
               <Shield className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400 shrink-0" />
               <span>Moderated</span>
-              <span className="text-xs opacity-75 tabular-nums">
+              <span className="text-xs tabular-nums">
                 (
                 {
                   publishedPosts.filter(
@@ -187,7 +187,7 @@ export function DiscussionsTab({
             >
               <Sparkles className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
               <span>Unmoderated</span>
-              <span className="text-xs opacity-75 tabular-nums">
+              <span className="text-xs tabular-nums">
                 (
                 {
                   publishedPosts.filter(
@@ -208,7 +208,7 @@ export function DiscussionsTab({
             >
               <Lock className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400 shrink-0" />
               <span>Closed</span>
-              <span className="text-xs opacity-75 tabular-nums">
+              <span className="text-xs tabular-nums">
                 ({publishedPosts.filter((p) => p.isClosed).length})
               </span>
             </button>

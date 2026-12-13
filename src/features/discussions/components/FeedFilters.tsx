@@ -94,7 +94,8 @@ export function FeedFilters({
           <div className="relative flex-1">
             <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
-              type="text"
+              type="search"
+              aria-label="Search discussions"
               value={searchQuery}
               onChange={(e) => {
                 setSearchQuery(e.target.value);
@@ -133,6 +134,8 @@ export function FeedFilters({
                   : 'bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-750'
               }`}
               aria-label="Filter discussions"
+              aria-expanded={isFilterMenuOpen}
+              aria-controls="discussion-filters"
             >
               <SlidersHorizontal className="w-4 h-4 shrink-0" />
               <span>Filters</span>
@@ -148,7 +151,10 @@ export function FeedFilters({
 
             {/* Filter Popover Dropdown */}
             {isFilterMenuOpen && (
-              <div className="absolute right-0 top-full mt-2 z-40 w-72 sm:w-80 bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-800 p-4 space-y-4 animate-in fade-in zoom-in-95 text-slate-800 dark:text-slate-100 max-w-[calc(100vw-2rem)] max-h-[50dvh] overflow-y-auto overscroll-contain">
+              <div
+                id="discussion-filters"
+                className="absolute right-0 top-full mt-2 z-40 w-72 sm:w-80 bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-800 p-4 space-y-4 animate-in fade-in zoom-in-95 text-slate-800 dark:text-slate-100 max-w-[calc(100vw-2rem)] max-h-[50dvh] overflow-y-auto overscroll-contain"
+              >
                 <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-800">
                   <div className="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider">
                     <SlidersHorizontal className="w-4 h-4 text-[#002D72] dark:text-blue-400" />

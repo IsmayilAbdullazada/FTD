@@ -157,7 +157,12 @@ function AppContent() {
     return (
       <Suspense
         fallback={
-          <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#0B0F19]" />
+          <div
+            role="status"
+            className="min-h-screen flex items-center justify-center bg-[#F8F9FA] dark:bg-[#0B0F19]"
+          >
+            Loading Care Partner Connect…
+          </div>
         }
       >
         <AuthScreens
@@ -187,6 +192,9 @@ function AppContent() {
           }}
         />
       )}
+      <a className="skip-link" href="#main-content">
+        Skip to main content
+      </a>
       {/* Universal Top Header with Emergency Banner & Persona Switcher */}
       <Header
         currentUser={currentUser}
@@ -206,7 +214,12 @@ function AppContent() {
 
       {bootstrapAlert}
       {/* Main Content Area */}
-      <main className="flex-1 pb-10 md:pb-12 xl:pb-8">
+      <main
+        id="main-content"
+        aria-label="Community content"
+        tabIndex={-1}
+        className="min-w-0 flex-1 pb-10 md:pb-12 xl:pb-8"
+      >
         <Suspense
           fallback={
             <div className="max-w-6xl mx-auto px-4 py-12 text-center text-sm text-slate-500 dark:text-slate-400">

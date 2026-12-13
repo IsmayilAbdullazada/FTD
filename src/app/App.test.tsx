@@ -89,7 +89,9 @@ test('wrong credentials display the login error without expiring a session', asy
     target: { value: 'wrong-password' },
   });
   fireEvent.click(screen.getByRole('button', { name: 'Sign in' }));
-  expect(await screen.findByText('Invalid password')).toBeTruthy();
+  expect((await screen.findByRole('alert')).textContent).toContain(
+    'Invalid password',
+  );
   expect(screen.queryByText('Session Expired')).toBeNull();
 });
 
@@ -237,7 +239,7 @@ test('a care-partner staff URL resolves to the feed without requesting staff dat
       name: 'Community Guidelines acknowledgment',
     }),
   ).toBeNull();
-  const main = await screen.findByRole('main');
+  const main = await screen.findByRole('main', { name: 'Community content' });
   expect(
     await within(main).findByRole('button', { name: 'New Post' }),
   ).toBeTruthy();

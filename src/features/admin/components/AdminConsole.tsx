@@ -74,6 +74,23 @@ export function AdminConsole() {
     </div>
   );
 }
+function overviewLabel(key: string) {
+  const labels: Record<string, string> = {
+    carePartners: 'Care partners',
+    pendingQueue: 'Pending review',
+    auditEvents: 'Moderation activity',
+    databaseTlsConfigured: 'Database TLS configured',
+    developmentAuthPreviewsEnabled: 'Development auth previews',
+    databaseResetEnabled: 'Database reset',
+    allowedOrigins: 'Allowed origins',
+  };
+  return (
+    labels[key] ||
+    key
+      .replace(/([A-Z])/g, ' $1')
+      .replace(/^./, (letter) => letter.toUpperCase())
+  );
+}
 function Overview() {
   const [data, setData] = useState<Record<string, unknown> | null>(null),
     [error, setError] = useState('');
@@ -87,12 +104,72 @@ function Overview() {
     <section>
       <h2 className="text-lg font-semibold">Overview</h2>
       {error && <p role="alert">{error}</p>}
-      <pre
-        tabIndex={0}
-        className="my-4 max-h-[65dvh] overflow-auto whitespace-pre-wrap break-words rounded bg-slate-100 p-4 text-sm dark:bg-slate-800"
-      >
-        {JSON.stringify(data, null, 2)}
-      </pre>
+      {!data && !error && (
+        <p
+          role="status"
+          className="py-6 text-sm text-slate-600 dark:text-slate-300"
+        >
+          Loading overview…
+        </p>
+      )}
+      {data && (
+        <>
+          <dl className="my-4 grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5">
+            {Object.entries((data.counts || {}) as Record<string, unknown>).map(
+              ([key, value]) => (
+                <div
+                  key={key}
+                  className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900"
+                >
+                  <dt className="text-sm font-medium text-slate-600 dark:text-slate-300">
+                    {overviewLabel(key)}
+                  </dt>
+                  <dd className="mt-2 text-2xl font-bold tabular-nums">
+                    {String(value)}
+                  </dd>
+                </div>
+              ),
+            )}
+          </dl>
+          <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-slate-800 dark:bg-slate-900">
+            <h3 className="font-semibold">Runtime configuration</h3>
+            <dl className="mt-3 divide-y divide-slate-200 text-sm dark:divide-slate-700">
+              {Object.entries(
+                (data.securityStatus || {}) as Record<string, unknown>,
+              ).map(([key, value]) => (
+                <div
+                  key={key}
+                  className="grid gap-1 py-3 sm:grid-cols-2 sm:gap-4"
+                >
+                  <dt className="text-slate-600 dark:text-slate-300">
+                    {overviewLabel(key)}
+                  </dt>
+                  <dd className="font-medium break-words">
+                    {typeof value === 'boolean'
+                      ? value
+                        ? 'Enabled'
+                        : 'Disabled'
+                      : Array.isArray(value)
+                        ? value.join(', ')
+                        : String(value)}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <details className="mt-4 rounded-xl border border-slate-200 p-4 dark:border-slate-800">
+            <summary className="min-h-6 cursor-pointer text-sm font-semibold">
+              Technical response
+            </summary>
+            <pre
+              tabIndex={0}
+              className="mt-3 max-h-80 overflow-auto whitespace-pre-wrap break-words text-xs"
+            >
+              {JSON.stringify(data, null, 2)}
+            </pre>
+          </details>
+        </>
+      )}
     </section>
   );
 }

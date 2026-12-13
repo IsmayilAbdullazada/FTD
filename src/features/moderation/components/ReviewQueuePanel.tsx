@@ -97,7 +97,10 @@ export function ReviewQueuePanel({
         </button>
       </div>
       {loadingQueue ? (
-        <div className="py-20 text-center text-slate-400 dark:text-slate-500 text-sm">
+        <div
+          role="status"
+          className="py-20 text-center text-slate-600 dark:text-slate-400 text-sm"
+        >
           Loading submissions...
         </div>
       ) : queueItems.length === 0 ? (
@@ -116,25 +119,24 @@ export function ReviewQueuePanel({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
           {/* Left Column: Post list */}
           <div className="lg:col-span-4 space-y-2">
-            <div className="space-y-2.5 p-1">
+            <div
+              role="region"
+              aria-label="Submissions awaiting review"
+              tabIndex={0}
+              className="max-h-[22rem] lg:max-h-none overflow-y-auto space-y-2.5 p-1 rounded-xl"
+            >
               {queuePage.items.map((item, pageIndex) => {
                 const idx = pageIndex;
                 const isSelected = idx === selectedIndex;
                 const hasPhi = item.phiAlerts && item.phiAlerts.length > 0;
                 return (
-                  <div
+                  <button
+                    type="button"
                     key={item.id}
-                    role="button"
-                    tabIndex={0}
+                    aria-controls="review-details"
                     aria-pressed={isSelected}
                     onClick={() => handleSelectItem(idx)}
-                    onKeyDown={(event) => {
-                      if (event.key === 'Enter' || event.key === ' ') {
-                        event.preventDefault();
-                        handleSelectItem(idx);
-                      }
-                    }}
-                    className={`p-3.5 rounded-xl border text-sm cursor-pointer transition space-y-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
+                    className={`w-full text-left p-3.5 rounded-xl border text-sm cursor-pointer transition space-y-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
                       isSelected
                         ? 'bg-blue-50/70 dark:bg-blue-950/40 border-[#002D72] dark:border-blue-500 ring-1 ring-[#002D72] dark:ring-blue-500'
                         : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
@@ -172,7 +174,7 @@ export function ReviewQueuePanel({
                         </span>
                       )}
                     </div>
-                  </div>
+                  </button>
                 );
               })}
             </div>
@@ -185,7 +187,10 @@ export function ReviewQueuePanel({
 
           {/* Right Column: Review details */}
           {activeItem && (
-            <div className="lg:col-span-8 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 sm:p-6 space-y-5 transition-colors">
+            <div
+              id="review-details"
+              className="lg:col-span-8 min-w-0 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 sm:p-6 space-y-5 transition-colors"
+            >
               {/* Author Banner */}
               <div className="bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-750 rounded-xl p-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-sm">
                 <div>

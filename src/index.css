@@ -517,3 +517,66 @@ html {
   font-display: swap;
   src: url(/fonts/font-36.woff2) format('truetype');
 }
+
+/* Leave room for sticky navigation when the browser scrolls focused controls. */
+html {
+  scroll-padding-block: 8rem 6rem;
+}
+:where(button, a, input, select, textarea, [tabindex]) {
+  scroll-margin-block: 8rem 6rem;
+}
+
+/* Shared interaction and reflow foundations. */
+@layer base {
+  :where(button, a, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid #005eb8;
+    outline-offset: 3px;
+  }
+  .dark :where(button, a, input, select, textarea, [tabindex]):focus-visible {
+    outline-color: #7dd3fc;
+  }
+  :where(input, select, textarea) {
+    min-width: 0;
+  }
+  :where(main, [role='dialog']) {
+    overflow-wrap: anywhere;
+  }
+  [id] {
+    scroll-margin-top: 8rem;
+  }
+}
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 200;
+  transform: translateY(-200%);
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  background: #002d72;
+  color: white;
+  font-weight: 700;
+}
+.skip-link:focus {
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Keep data entry readable and avoid automatic zoom on mobile browsers. */
+:where(main, [role='dialog'])
+  :where(
+    input:not([type='checkbox']):not([type='radio']):not([type='range']),
+    select,
+    textarea
+  ) {
+  font-size: max(1rem, 16px);
+}

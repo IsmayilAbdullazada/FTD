@@ -78,15 +78,17 @@ export function MembersTab({
             <div className="relative">
               <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
-                type="text"
+                type="search"
+                aria-label="Search care partner members"
                 value={searchMemberQuery}
                 onChange={(event) => onSearchChange(event.target.value)}
                 placeholder="Search by name, handle, or contact..."
-                className="w-full sm:w-64 pl-9 pr-3 py-2 text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-[#002D72] dark:focus:ring-blue-400"
+                className="w-full sm:w-48 lg:w-64 pl-9 pr-3 py-2 text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-[#002D72] dark:focus:ring-blue-400"
               />
             </div>
 
             <select
+              aria-label="Filter members by group"
               value={selectedCohortFilter}
               onChange={(event) => onCohortFilterChange(event.target.value)}
               className="px-3 py-2 text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 font-medium text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-[#002D72] dark:focus:ring-blue-400 cursor-pointer"
@@ -111,7 +113,7 @@ export function MembersTab({
         </div>
 
         {loadingMembers ? (
-          <div className="py-12 text-center text-slate-400 dark:text-slate-500 text-sm">
+          <div className="py-12 text-center text-slate-600 dark:text-slate-400 text-sm">
             Loading members...
           </div>
         ) : filteredMembers.length === 0 ? (
@@ -129,7 +131,12 @@ export function MembersTab({
             )}
           </div>
         ) : (
-          <div className="overflow-x-auto">
+          <div
+            className="overflow-x-auto"
+            role="region"
+            aria-label="Care partner members table"
+            tabIndex={0}
+          >
             <table className="w-full text-left text-sm border-collapse">
               <thead>
                 <tr className="border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 font-semibold text-xs sm:text-sm whitespace-nowrap">
@@ -158,19 +165,19 @@ export function MembersTab({
                       {member.phone ? (
                         <a
                           href={`tel:${member.phone.replace(/[^\d+]/g, '')}`}
-                          className="text-[#002D72] dark:text-blue-400 hover:underline font-medium"
+                          className="inline-flex min-h-9 items-center text-[#002D72] dark:text-blue-400 hover:underline font-medium"
                         >
                           {member.phone}
                         </a>
                       ) : (
-                        <span className="text-slate-400 dark:text-slate-500">
+                        <span className="text-slate-600 dark:text-slate-400">
                           No phone on file
                         </span>
                       )}
                       <div>
                         <a
                           href={`mailto:${member.email}`}
-                          className="text-xs sm:text-sm text-[#002D72] dark:text-blue-400 hover:underline"
+                          className="inline-flex min-h-9 items-center text-xs sm:text-sm text-[#002D72] dark:text-blue-400 hover:underline"
                         >
                           {member.email}
                         </a>

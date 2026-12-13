@@ -11,7 +11,7 @@ The defined local audit matrix is complete: 12 route families, public plus three
 3. Deep PDF/reply testing found disappearing guide errors and an unnamed reply-edit field. Fixes and regressions merged in PR #24 at `2d57e6081f44752451edf78a9fe278b15a064fd2`; both CI jobs passed.
 4. Completion pass verified admin Data/typed actions/reauthentication/preview write guard, session lifecycle, form boundaries/preferences, successful password change/restoration, research PDF attachments, pending-question edit/withdrawal, helpful toggle and discussion close/reopen. Additional submission/session semantics, timeout copy/44px actions and confirmation-label contrast were corrected.
 5. Firefox/WebKit startup obstacles were resolved in the external browser test setup. All three engine route sweeps passed. Real browser zoom was tested with the tab zoom API; text resizing remains separately identified.
-6. Final local gates passed: 117 frontend tests, 4 packaging tests, 8 slow-loading App tests, typecheck, lint, formatting and both builds. Documentation was consolidated to remove stale unfinished checkpoints. Completion branch: `feat/audit-completion`; push/PR/CI/merge status is recorded below when delivered.
+6. Final local gates passed: 117 frontend tests, 4 packaging tests, 8 slow-loading App tests, typecheck, lint, formatting and both builds. Documentation was consolidated to remove stale unfinished checkpoints. Completion delivery: [PR #25](https://github.com/IsmayilAbdullazada/FTD/pull/25) (`feat/audit-completion`). Live CI and merge status are recorded on the PR.
 
 ## Safety and interpretation
 

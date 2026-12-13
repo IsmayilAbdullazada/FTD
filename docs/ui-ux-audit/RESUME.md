@@ -4,7 +4,7 @@ The defined local audit is complete. Read FINAL_REPORT for scope, PAGE_INVENTORY
 
 ## Current repository and delivery
 
-Repository: `/workspace/FTD`. Completion branch: `feat/audit-completion`, based on merged PR #24 (`2d57e6081f44752451edf78a9fe278b15a064fd2`). PR #23 and #24 are already merged with PostgreSQL 16/18 CI passing. The final completion PR must also have green CI before merging. Inspect Git/PR state before resuming a delivery interrupted during CI.
+Repository: `/workspace/FTD`. Completion branch: `feat/audit-completion`, based on merged PR #24 (`2d57e6081f44752451edf78a9fe278b15a064fd2`). PR #23 and #24 are already merged with PostgreSQL 16/18 CI passing. Completion delivery is [PR #25](https://github.com/IsmayilAbdullazada/FTD/pull/25); its CI and merge record are the source of truth. Inspect Git/PR state before resuming a delivery interrupted during CI; only merge after green checks.
 
 ## Local environment
 

@@ -114,11 +114,11 @@ There are **no open actionable local P0/P1 findings**. Three external validation
 2. Physical devices/OS: no iOS/Android hardware, native mobile keyboard or Windows high-contrast session. Linux engines and touch emulation do not prove those platforms.
 3. Production-only services/data: SMTP delivery, deployed/field performance and real traffic telemetry are unavailable. No production access was requested to fill those gaps.
 
-The defined local audit, fixes and regression review are complete when the completion PR CI is green. Recommended release follow-ups are the three external checks above, then normal deployment through the existing process. No new migration is required by these audit refinements. Do not copy the isolated database, test credentials, uploads, browser profiles, screenshots or environment files into production. No production deployment was authorized or performed.
+The defined local audit, fixes and final regression review are complete. Delivery is gated by PostgreSQL 16/18 CI before merge. Recommended release follow-ups are the three external checks above, then normal deployment through the existing process. No new migration is required by these audit refinements. Do not copy the isolated database, test credentials, uploads, browser profiles, screenshots or environment files into production. No production deployment was authorized or performed.
 
 ## Delivery and modified files
 
-Previously merged: [PR #23](https://github.com/IsmayilAbdullazada/FTD/pull/23) and [PR #24](https://github.com/IsmayilAbdullazada/FTD/pull/24). The completion branch consolidates the final semantics/timeout/contrast corrections, reusable browser selection and coherent final audit documents. Unrelated upstream notification, research/resource, topic, polling and mutation-guard changes were preserved.
+Previously merged: [PR #23](https://github.com/IsmayilAbdullazada/FTD/pull/23) and [PR #24](https://github.com/IsmayilAbdullazada/FTD/pull/24). Completion delivery: [PR #25](https://github.com/IsmayilAbdullazada/FTD/pull/25). It consolidates the final semantics/timeout/contrast corrections, reusable browser selection and coherent final audit documents. Its live checks and merge record are available on the PR. Unrelated upstream notification, research/resource, topic, polling and mutation-guard changes were preserved.
 
 Audit diff against the integrated upstream base (`3521bd9`):
 

@@ -39,8 +39,12 @@ Environment-local evidence root: `/workspace/work/fresh-audit/evidence/`. Raw sc
 
 `regression/` contains freshly executed PDF, reply, admin mutation, attachment, completion-state, deep moderation/guide, post-lifecycle, admin-action, preview-guard and resource/event outputs. TEST_RESULTS distinguishes successful steps from corrected harness failures.
 
-Outside the evidence folder, `password-race.json`, `password-race-after.log`, `session-race-before.log` and `session-race-after.log` capture the renewal race and its regression. `verify-final.log`, `build-final.log`, `loading-final.log` and `native-zoom-final.log` record source gates. `performance.json` inside the evidence folder contains six current-only login-page lab samples.
+Outside the evidence folder, `password-race.json`, `password-race-after.log`, `session-race-before.log` and `session-race-after.log` capture the renewal race and its regression. `verify-delivery.log`, `build-delivery.log`, `loading-final.log` and `native-zoom-final.log` record source gates. `performance.json` inside the evidence folder contains six current-only login-page lab samples.
 
 ## Visual inspection
 
 Twenty-one route comparison contact sheets in `/workspace/work/fresh-audit/review/` were inspected across all ten sizes for public, care, clinician and admin views. Full-resolution targeted inspection covered password/account short-height layouts, companion landscape/modal behavior, rejection/guide/private/support dialogs and extreme content. The contact sheets establish overall layout review; they are not a claim that every pixel of every full-resolution capture was manually certified. Geometry/axe records and functional assertions supplement visual review. Fixed navigation appears at the original viewport position inside a full-page screenshot; this capture behavior is not a duplicated navigation defect.
+
+`resource-footer-before/` preserves four full-size screenshots preceding REV-10. Final `regression/attachments` captures follow its sizing fix. The final broad engine matrix predates this last isolated footer change; the targeted lifecycle verifies the changed state. Miscellaneous dark-route captures were also retaken with explicit render readiness after the initial desktop snapshots caught loading fallback.
+
+Supplemental workflow contact sheets under `review/states/` were inspected for all admin/staff sections, registration/reset, replies, moderation/guide mutations, PDFs/attachments, preference/error/success states, previews/admin safeguards, session lifecycle and the revised overlays. This review exposed REV-10, which was fixed and recaptured at full resolution.

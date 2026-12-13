@@ -627,7 +627,7 @@ export const UpdatesPage: React.FC<{ currentUser: CurrentUser }> = ({
             </div>
 
             <div className="p-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/90 flex items-center justify-between text-xs sm:text-sm gap-3">
-              <div className="flex flex-wrap items-center gap-4">
+              <div className="min-w-0 flex flex-wrap items-center gap-4">
                 {active.attachment && (
                   <a
                     href={active.attachment.pdfUrl}
@@ -669,7 +669,7 @@ export const UpdatesPage: React.FC<{ currentUser: CurrentUser }> = ({
               </div>
               <button
                 onClick={() => setActive(null)}
-                className="px-5 py-2 bg-slate-800 hover:bg-slate-900 dark:bg-slate-700 dark:hover:bg-slate-600 text-white rounded-xl font-semibold transition"
+                className="min-h-11 shrink-0 whitespace-nowrap px-5 py-2 bg-slate-800 hover:bg-slate-900 dark:bg-slate-700 dark:hover:bg-slate-600 text-white rounded-xl font-semibold transition"
               >
                 Close
               </button>

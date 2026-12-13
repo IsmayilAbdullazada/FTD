@@ -1,6 +1,6 @@
 # Independent UI/UX review
 
-The fresh local audit is complete: nine reproduced problem groups were fixed (five P1, four P2), with no known actionable finding left open in the tested scope. The most consequential fix prevents an obsolete request's 401 from signing out a successfully renewed password session. Short-height dialogs, account menus and the Care Companion now keep controls reachable; extreme content no longer dominates feed previews or moderation actions.
+The fresh local audit is complete: ten reproduced problem groups were fixed (five P1, five P2), with no known actionable finding left open in the tested scope. The most consequential fix prevents an obsolete request's 401 from signing out a successfully renewed password session. Short-height dialogs, account menus and the Care Companion now keep controls reachable; extreme content no longer dominates feed previews or moderation actions.
 
 This reassessment began from main `f673dce` after the user paused the deployed browser. Previous audit conclusions and scores were not used as acceptance evidence. Current source discovery, new captures and newly executed workflows determined the findings. Existing tools/accounts were reused as infrastructure. No production site audit or deployment is implied.
 
@@ -19,6 +19,7 @@ Twelve source-discovered route families, 21 repeated role/route combinations and
 | REV-07, P2: excessive moderation scroll    | 12k original text pushes decisions thousands of pixels down           | All 12,263 characters retained in a named 286px keyboard-scrollable region; actions reachable                          |
 | REV-08, P1: renewal race                   | Password succeeds, old GET 401 hides success through false logout     | Session generation ignores obsolete expiry; stale GET retries once, writes never replay; real current expiry preserved |
 | REV-09, P2: oversized card title           | Unbroken 255-character title takes 660px                              | Three-line 82.5px preview, full accessible name/title and complete detail heading                                      |
+| REV-10, P2: compressed reader action       | Resource detail Close label wraps into three lines at 320px           | Button keeps intrinsic width and a 44px minimum height; adjacent links wrap in remaining space                         |
 
 No wholesale aesthetic replacement was justified by the fresh baseline. The existing brand, typography hierarchy, responsive grids and navigation were coherent across the inspected route matrix. Changes address measured failures and preserve established workflows. DESIGN_SYSTEM records the resulting overlay, contrast, focus and long-content rules.
 
@@ -59,6 +60,6 @@ Physical device keyboards, actual screen readers, Windows high contrast, real SM
 
 ## Delivery contents
 
-Product changes touch Header, SessionTimeoutModal, FontSizeSelector, ChangePasswordModal, CreateCohortDialog, FeedPostList, FloatingChatbotAssistant, GuideUploadDialog, RejectPostDialog, ReviewQueuePanel, shared HTTP transport and short-height CSS. Behavioral tests cover password error focus, companion breakpoints and transport renewal. Audit infrastructure adds `scripts/ui-dialog-audit.mjs`, a package command/ignored output directory and reliable route capture readiness. Eight documents in this directory hold the checklist, inventory, design rules, progress, test results, evidence index, report and handoff.
+Product changes touch UpdatesPage, Header, SessionTimeoutModal, FontSizeSelector, ChangePasswordModal, CreateCohortDialog, FeedPostList, FloatingChatbotAssistant, GuideUploadDialog, RejectPostDialog, ReviewQueuePanel, shared HTTP transport and short-height CSS. Behavioral tests cover password error focus, companion breakpoints and transport renewal. Audit infrastructure adds `scripts/ui-dialog-audit.mjs`, a package command/ignored output directory and reliable route capture readiness. Eight documents in this directory hold the checklist, inventory, design rules, progress, test results, evidence index, report and handoff.
 
 The delivery branch is `feat/independent-ui-review`. GitHub PR status and required CI checks determine merge readiness; this report does not substitute for those checks. No deployment was performed.

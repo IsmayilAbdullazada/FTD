@@ -32,3 +32,5 @@ Production build preview on localhost, six cold contexts (three desktop 1440×90
 ## Limits
 
 No deployed-site interaction or deployment occurred. Physical iOS/Android keyboards, Windows high contrast, actual assistive-technology sessions, human usability research, real SMTP delivery and field performance remain unverified because those devices/services were unavailable or production browser work was paused. All reproduced actionable local findings were fixed; these external limitations are not represented as completed checks.
+
+The final screenshot review additionally caught the resource detail footer label wrapping at 320px. After the small sizing fix, the attachment validation/upload/retry/download/delete workflow and its four-size screenshots were rerun. The three-engine broad matrix predates that last isolated button sizing change; targeted attachment verification follows it.

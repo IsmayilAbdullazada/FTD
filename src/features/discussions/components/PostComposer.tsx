@@ -209,7 +209,10 @@ export const PostComposer: React.FC<PostComposerProps> = ({
       </div>
 
       {submitError && (
-        <div className="bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/60 text-rose-800 dark:text-rose-200 text-sm p-4 rounded-xl">
+        <div
+          role="alert"
+          className="bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/60 text-rose-800 dark:text-rose-200 text-sm p-4 rounded-xl"
+        >
           {submitError}
         </div>
       )}
@@ -236,7 +239,7 @@ export const PostComposer: React.FC<PostComposerProps> = ({
           {/* Submission Details Card */}
           <div className="bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl p-4 sm:p-5 text-left max-w-lg mx-auto space-y-3 text-xs sm:text-sm font-sans">
             <div>
-              <span className="text-slate-400 dark:text-slate-500 block text-xs">
+              <span className="text-slate-600 dark:text-slate-300 block text-xs">
                 Question
               </span>
               <span className="font-semibold text-slate-900 dark:text-slate-100 text-sm sm:text-base">

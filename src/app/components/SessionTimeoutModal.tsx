@@ -141,6 +141,7 @@ export const SessionTimeoutModal: React.FC<SessionTimeoutModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-labelledby="session-timeout-title"
+      aria-describedby="session-timeout-description"
       className="fixed inset-0 z-50 bg-slate-900/60 dark:bg-black/75 backdrop-blur-2xs flex items-center justify-center p-4 animate-in fade-in"
     >
       <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 max-w-sm w-full p-6 text-center space-y-4 animate-in zoom-in-95">
@@ -156,9 +157,13 @@ export const SessionTimeoutModal: React.FC<SessionTimeoutModalProps> = ({
           >
             Session Expiring Soon
           </h3>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed">
+          <p
+            id="session-timeout-description"
+            className="text-xs text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed"
+          >
             For your security and privacy, your session will automatically time
-            out due to inactivity.
+            out due to inactivity. Unsubmitted changes will be cleared when you
+            sign out.
           </p>
         </div>
 
@@ -177,7 +182,7 @@ export const SessionTimeoutModal: React.FC<SessionTimeoutModalProps> = ({
           <button
             type="button"
             onClick={handleStaySignedIn}
-            className="w-full py-2.5 px-4 bg-[#002D72] hover:bg-blue-900 dark:bg-blue-600 dark:hover:bg-blue-500 text-white rounded-xl text-xs font-bold transition shadow-xs flex items-center justify-center gap-1.5 cursor-pointer"
+            className="min-h-11 w-full py-2.5 px-4 bg-[#002D72] hover:bg-blue-900 dark:bg-blue-600 dark:hover:bg-blue-500 text-white rounded-xl text-xs font-bold transition shadow-xs flex items-center justify-center gap-1.5 cursor-pointer"
           >
             <CheckCircle2 className="w-4 h-4" />
             <span>Stay Signed In</span>
@@ -186,7 +191,7 @@ export const SessionTimeoutModal: React.FC<SessionTimeoutModalProps> = ({
           <button
             type="button"
             onClick={handleSignOutNow}
-            className="w-full py-2 px-4 text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white rounded-xl border border-slate-200 dark:border-slate-700/80 hover:bg-slate-50 dark:hover:bg-slate-800 transition flex items-center justify-center gap-1.5 cursor-pointer"
+            className="min-h-11 w-full py-2 px-4 text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white rounded-xl border border-slate-200 dark:border-slate-700/80 hover:bg-slate-50 dark:hover:bg-slate-800 transition flex items-center justify-center gap-1.5 cursor-pointer"
           >
             <LogOut className="w-3.5 h-3.5" />
             <span>Sign Out Now</span>

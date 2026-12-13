@@ -1,4 +1,4 @@
-import { chromium } from 'playwright';
+import { chromium, firefox, webkit } from 'playwright';
 import AxeBuilder from '@axe-core/playwright';
 import fs from 'node:fs';
 const phase = process.argv[2] || 'current';
@@ -10,10 +10,18 @@ if (!process.env.AUDIT_ACCOUNTS_FILE)
 const { accounts, password } = JSON.parse(
   fs.readFileSync(process.env.AUDIT_ACCOUNTS_FILE),
 );
-const browser = await chromium.launch({
-  executablePath: process.env.AUDIT_CHROMIUM_PATH || undefined,
+const browserName = process.env.AUDIT_BROWSER || 'chromium';
+const browserType = { chromium, firefox, webkit }[browserName];
+if (!browserType)
+  throw new Error('AUDIT_BROWSER must be chromium, firefox or webkit.');
+const browser = await browserType.launch({
+  ...(browserName === 'chromium'
+    ? {
+        executablePath: process.env.AUDIT_CHROMIUM_PATH || undefined,
+        args: ['--no-sandbox'],
+      }
+    : {}),
   headless: true,
-  args: ['--no-sandbox'],
 });
 const results = [];
 const dir = `${process.env.AUDIT_OUTPUT_DIR || 'work/ui-audit'}/${phase}`;

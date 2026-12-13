@@ -48,7 +48,10 @@ export function LoginPanel() {
           </div>
 
           {sessionNotice && (
-            <div className="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900/60 text-amber-800 dark:text-amber-200 text-sm flex items-start gap-2.5 shadow-2xs animate-in fade-in">
+            <div
+              role="status"
+              className="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900/60 text-amber-800 dark:text-amber-200 text-sm flex items-start gap-2.5 shadow-2xs animate-in fade-in"
+            >
               <Clock className="w-4 h-4 shrink-0 mt-0.5 text-amber-600 dark:text-amber-400" />
               <div className="flex-1">
                 <div className="font-semibold text-amber-900 dark:text-amber-100">

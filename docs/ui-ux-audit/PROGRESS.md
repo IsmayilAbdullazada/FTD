@@ -1,15 +1,18 @@
-# Progress
+# Audit progress and delivery log
 
-2026-12-13: Read brief and clean checkout. Installed locked dependencies; fresh isolated PGlite, migrations 001–016; random local accounts for all three roles. Existing seed guides plus synthetic posts/reply/updates/events. Normal login, guidelines and invitation registration; no production or SMTP use.
+## Completed audit
 
-Completed 12 grouped frontend issues: shared responsive header/popovers/navigation/focus, readable forms, calendar semantics, motion/loading, admin overview, keyboard update details, persistent error/retry, contextual contrast/targets and a bounded mobile moderation list. All acceptance checks recorded in MASTER_CHECKLIST are verified.
+The defined local audit matrix is complete: 12 route families, public plus three authenticated roles, 30 workflow groups, ten sizes in Chromium/Firefox/WebKit, actual 125/150/200% Chromium zoom, root-text resizing and targeted accessibility/recovery/mutation states. Fifteen grouped findings are resolved (7 P1, 8 P2). External physical-device, real AT and production-only checks remain explicitly blocked in MASTER_CHECKLIST.
 
-Final route sweep: 210 viewport checks + 21 axe scans passed. Workflow sweep: 59 role/states at 4 widths; final targeted rechecks clear the remaining discovered contrast findings. Extended error/retry, registration, dark routes and real local create/delete checks passed. Frontend 79 tests, release 4 tests, slow-loading 8 tests and both builds passed; see TEST_RESULTS.
+## Delivery history
 
-This is a substantial implementation pass, not the exhaustive completion requested. Session work is saved with unfinished coverage COV-01–03. Further deep passes completed text guide lifecycle, moderation publishing/rejection/private-send, member movement/restoration and valid reset intake/password/login/reuse rejection. Next: PDF ingestion, threaded reply mutations, admin mutation/preview safeguards, timeout/extremes and cross-browser/device/AT coverage. No commit/push/deployment was performed.
+1. Initial source/visual inventory and isolated environment established. Shared responsive, keyboard, form, contrast, content error and staff/admin usability refinements implemented. Baselines and before/after comparisons preserved outside Git.
+2. Newer upstream main was integrated without dropping notification preferences, resource/research attachments, discussion topics, polling or mutation/session guards. PR #23 merged at `358a51a9feba3aa1df5483eb32569de747f76066`; PostgreSQL 16/18 CI passed.
+3. Deep PDF/reply testing found disappearing guide errors and an unnamed reply-edit field. Fixes and regressions merged in PR #24 at `2d57e6081f44752451edf78a9fe278b15a064fd2`; both CI jobs passed.
+4. Completion pass verified admin Data/typed actions/reauthentication/preview write guard, session lifecycle, form boundaries/preferences, successful password change/restoration, research PDF attachments, pending-question edit/withdrawal, helpful toggle and discussion close/reopen. Additional submission/session semantics, timeout copy/44px actions and confirmation-label contrast were corrected.
+5. Firefox/WebKit startup obstacles were resolved in the external browser test setup. All three engine route sweeps passed. Real browser zoom was tested with the tab zoom API; text resizing remains separately identified.
+6. Final local gates passed: 117 frontend tests, 4 packaging tests, 8 slow-loading App tests, typecheck, lint, formatting and both builds. Documentation was consolidated to remove stale unfinished checkpoints. Completion branch: `feat/audit-completion`; push/PR/CI/merge status is recorded below when delivered.
 
-## Resumed pass after PR #23
+## Safety and interpretation
 
-User authorized push, PR and merge. Saved audit branch was merged with newer main, preserving notification preferences, resources, discussion topics and polling/mutation race guards. PR #23 merged at 358a51a after both PostgreSQL CI jobs passed. The integrated branch passed 113 frontend tests, builds and 210 viewport checks/21 scans. Local DB migrated through 018.
-
-Resumed PDF/reply coverage found and fixed UI-13 (transient/unannounced PDF/save failure) and UI-14 (unnamed reply editing field). Four new unit cases pass; full gate now has 117 tests in 33 files plus 4 packaging tests. PDF ingest, protected download, injected failure/retry, approve/delete and root/nested reply workflows passed with 52 screenshots and 13 axe scans. Save failure preserves draft content. No production service used.
+Only local synthetic records were mutated. Normal authentication and permission behavior were used. No production data, account, SMTP or deployment was touched. Failed harness selectors, clock/scroll setup and browser dependency attempts are not counted as successful checks; corrected reruns provide the evidence. No real-world speedup, exhaustive state certification or score of 9/10 is asserted.

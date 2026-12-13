@@ -12,3 +12,7 @@ Preserve Hopkins navy (`#002D72`), clinical serif headings, hyperlegible body ty
 - Admin overview favors labeled numeric cards and definition lists; raw response remains available for technical inspection.
 - All CSS motion respects reduced-motion preferences.
 - Existing colors that failed contrast checks were adjusted in context; no blanket claim of WCAG conformance.
+
+Session warnings describe the consequence of signing out and use at least 44px actions. Submission failures use alert semantics; session notices use status semantics. These changes support existing security behavior without altering timeout duration or session permissions.
+
+Browser validation covers three engines and actual tab zoom, alongside root text resizing. No new font, brand color, UI framework or runtime dependency was introduced. Optional email settings and resource/research sections retain the upstream design and behavior.

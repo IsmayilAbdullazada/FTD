@@ -1,36 +1,40 @@
-# Screenshot index
+# Screenshot and evidence index
 
-Screenshots are outside production assets and are intentionally not committed. Root: `/workspace/work/ui-audit/evidence/`.
+Root: `/workspace/work/ui-audit/evidence/`. PNGs, raw results, synthetic data and browser profiles remain outside tracked production assets. The report/checklist/inventory are committed; external evidence requires this retained workspace. No public archive or permanent screenshot hosting is implied.
 
-| Directory       | Contents                                        | Interpretation                                                                                                                                                                                 |
-| --------------- | ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| before          | 84 full-page PNGs, 105 measurement/scan records | Pre-edit route baselines. Care feed initially empty; data/service setup changed during this run. One clinician guide capture is a transient 502. Do not compare data counts as design changes. |
-| after           | Initial post-edit sweep                         | Intermediate, superseded by final.                                                                                                                                                             |
-| final           | 84 PNGs, 231 records                            | 21 role/routes × 10 viewport checks + 21 axe scans. Screenshots at 1440,768,390,320. Remaining viewport entries are measurements.                                                              |
-| workflows       | Earlier 59-state captures                       | Intermediate checks with contrast/target findings and earlier harness navigation errors.                                                                                                       |
-| workflows-final | 236 PNGs, 298 records                           | 59 role/states × 4 widths + scans + account-focus checks. One missing-phone contrast finding was fixed after this pass; see last-checks.                                                       |
-| extended        | 20 PNGs                                         | Registration details, password, completion; rejection/private-reply dialogs. Private label contrast fixed later.                                                                               |
-| extended-final  | 44 PNGs, 12 records                             | Write-guide/private-reply dialogs, error/retry states, 5 dark routes and skip-link focus.                                                                                                      |
-| functional      | 5 PNGs                                          | Real local question submit and event/update create/delete outcomes.                                                                                                                            |
-| last-checks     | Targeted latest verification                    | Account touch close, bounded queue, members including missing phone, overview in light/dark, reduced motion.                                                                                   |
-| reflow.json     | 35 measurements                                 | Seven widths at 100/125/130/150/200% root text. Last run found no document overflow/header overlap. This is text resizing, not native browser zoom.                                            |
+| Directory         | PNGs | JSON records | Interpretation                                                                                                                                         |
+| ----------------- | ---: | -----------: | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| before            |   84 |          105 | Pre-edit route baseline; initially empty care data and one transient guide 502. Counts/content differ from later synthetic data.                       |
+| completion-final  |   84 |          231 | Final Chromium role/route sweep; 210 measurements + 21 scans.                                                                                          |
+| firefox-final     |   84 |          231 | Final Firefox role/route sweep; Linux headless environment overrides documented in TEST_RESULTS.                                                       |
+| webkit-final      |   84 |          231 | Final Linux WebKit role/route sweep; user-local test-browser libraries, not physical Safari.                                                           |
+| native-zoom       |   63 |           84 | Actual Chromium zoom 125/150/200%; 63 measurements + 21 scans, 1280×720 browser.                                                                       |
+| workflows-final   |  236 |          298 | 59 role/states and focus checks. Historical missing-phone contrast finding was fixed and rescanned in last-checks; not every historical scan is clear. |
+| extended          |   20 |            6 | Registration details/password/completion and reject/private dialogs. Historical private-label contrast was subsequently fixed.                         |
+| extended-final    |   44 |           12 | Write-guide, failure/retry, dark care routes and actual skip-link focus.                                                                               |
+| last-checks       |   20 |           28 | Account explicit close/focus, bounded queue, missing-phone contrast, admin light/dark, reduced motion.                                                 |
+| clearance-check   |   20 |           28 | Controlled-scroll targeted scans; clears obscured-target resize artifacts.                                                                             |
+| functional        |    5 |            5 | Real local care submission and event/update create/delete outcomes.                                                                                    |
+| deep              |   36 |           10 | Text-guide lifecycle, moderation publish/reject/private-send, member move/restore. Scrolled-resize findings superseded by controlled follow-ups.       |
+| reset             |   12 |            5 | Valid local one-use token: intake/password/success; normal login and reuse rejection.                                                                  |
+| integrated        |   84 |          231 | Route sweep after upstream integration before PR #23; superseded by completion-final.                                                                  |
+| pdf               |   20 |            7 | Invalid/extracted PDF, save failure/retry, approval/deletion and protected download.                                                                   |
+| replies           |   32 |            8 | Root/nested pending/edit/save/cancel/publish/remove; latest scans clear.                                                                               |
+| admin-preview     |    4 |            2 | Populated read-only care preview and action reason validation.                                                                                         |
+| admin-mutation    |   20 |            6 | Admin Data create/delete, reason/table confirmation and wrong/correct password safeguards.                                                             |
+| admin-actions     |    8 |            2 | Typed create-cohort preview/commit.                                                                                                                    |
+| preview-guard     |    4 |            2 | Preview composer blocked before POST; zero write requests.                                                                                             |
+| session           |   16 |            7 | Warning/focus/stay/draft retention, inactivity expiry, missing/401 session.                                                                            |
+| completion-states |   40 |           13 | Preferences errors/recovery/persistence, long composition, submit error/retry, password rejection, resource/research sections.                         |
+| input-bounds      |    4 |           17 | Age and password boundary checks; masked password screenshot.                                                                                          |
+| password-success  |    8 |            4 | Normal successful change/new login/restoration of synthetic fixture.                                                                                   |
+| attachments       |   16 |            7 | Research PDF invalid/remove/replacement, failed create/retry without duplicate upload, protected download and deletion.                                |
+| post-lifecycle    |   24 |            7 | Pending question editing/withdrawal, helpful toggle restored, staff close/reopen.                                                                      |
 
-Useful before/after comparisons: `before/care-feed-320.png` vs `final/care-feed-320.png` (header); `before/admin-admin-390.png` vs `final/admin-admin-390.png` (overview). Popover/error/keyboard improvements have source or automated supporting evidence where pre-edit screenshots are unavailable.
+`reflow.json` contains 35 root-text measurements across seven widths and five sizes through 200%; this is separate from native browser zoom. `role-notification/results.json` records route/authoring restrictions and keyboard notification destination checks.
 
-Visual review used individual images and contact sheets under `/workspace/work/ui-audit/review-*.jpg`. Detailed full-resolution review was selective; not every long capture was inspected pixel-by-pixel. Automated checks complement that review. Fixed controls in full-page screenshots appear at the viewport scroll position and should be assessed using viewport context as well.
+Earlier `after`, `final`, `workflows` and `firefox-completion` directories are intermediate runs, not additional independent coverage. Latest reruns overwrite same-phase evidence. Historical failures and harness mistakes are described in TEST_RESULTS; a finding is reported resolved only after its corrected acceptance check.
 
-## Additional completed workflows
+Before/after: `before/care-feed-320.png` → `completion-final/care-feed-320.png`; `before/admin-admin-390.png` → `completion-final/admin-admin-390.png`. Popover/error/focus improvements sometimes have source/test evidence without a pre-edit popup screenshot.
 
-- `deep/`: 36 PNGs for nine guide/moderation/member states plus one restoration result. Some scans reflect partially scrolled resize positions; `clearance-check/` is the controlled follow-up.
-- `reset/`: 12 PNGs for intake/password/success; results include successful normal login and rejection of token reuse.
-- `clearance-check/`: 20 PNGs for account/queue/members/overview and controlled scroll-reset scans, with no findings.
-
-- `admin-preview/`: 4 PNGs and results for populated care-partner preview plus action reason validation.
-
-## Resumed pass
-
-- `integrated/`: 84 PNGs and 231 records after integrating main before PR #23 merge.
-- `pdf/`: 20 PNGs for invalid document, extracted PDF, save failure, approval and deletion; protected PDF retrieval checked separately. Reused existing bundled PDF in the isolated instance; no newly authored clinical content.
-- `replies/`: 32 PNGs for root pending/edit/save/cancel and nested pending/publish/remove confirmation/removal; all latest scans clear.
-
-These directories contain the latest reruns. The first invalid PDF/reply-edit captures were superseded; baseline findings are recorded in TEST_RESULTS rather than represented as retained before-images.
+Individual captures and contact sheets were visually inspected, including `/workspace/work/ui-audit/review-completion.jpg`. Full-resolution review was selective. Fixed navigation in full-page captures appears at the viewport scroll position; assess it with the recorded viewport, not as content attached to that point in the long page.

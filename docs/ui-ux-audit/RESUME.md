@@ -1,44 +1,35 @@
-# Resume
+# Audit handoff and reproducibility
 
-## Workspace
+The defined local audit is complete. Read FINAL_REPORT for scope, PAGE_INVENTORY for the 12 routes/30 workflows, MASTER_CHECKLIST for 15 resolved findings and three external blockers, and SCREENSHOT_INDEX for evidence. Do not restart the completed audit merely because historical directories contain superseded findings.
 
-Repository `/workspace/FTD`; PR #23 merged into main at 358a51a; current branch is feat/ui-ux-audit-followup. No production deployment. Dependencies installed with Node 24. Work/config/database/screenshots under `/workspace/work/ui-audit/`. Do not read or print the random local credentials into reports.
+## Current repository and delivery
 
-Actual app: React 19/Vite/Tailwind, Express/TypeScript, development-only PGlite. Fresh isolated DB migrated through 018. Normal cookie login for care, clinician and system-admin roles. Admin feature flag enabled only in external local configuration. No auth bypass added. Synthetic content and a newly registered synthetic care partner exist only in local DB. No SMTP relay configured.
+Repository: `/workspace/FTD`. Completion branch: `feat/audit-completion`, based on merged PR #24 (`2d57e6081f44752451edf78a9fe278b15a064fd2`). PR #23 and #24 are already merged with PostgreSQL 16/18 CI passing. The final completion PR must also have green CI before merging. Inspect Git/PR state before resuming a delivery interrupted during CI.
 
-## Run
+## Local environment
 
-```sh
-cd /workspace/FTD/app
-node --env-file=/workspace/work/ui-audit/local.env --import tsx src/server.ts
-# Another terminal:
-cd /workspace/FTD
-npm run dev:frontend
-```
+External root: `/workspace/work/ui-audit/`. Credentials, synthetic DB, uploads, browser profiles, scripts, logs and screenshots are outside Git. Never print or commit `local.env`, `accounts.json` or reset/password fixtures. Stop the API before any direct PGlite fixture script; two processes must never open its data directory concurrently. No production credentials are needed or permitted for this workflow.
 
-API 3000, Vite 5173. Do not open the PGlite data directory from two live processes; stop the API before seed scripts. Initial fixtures/scripts are under `/workspace/work/ui-audit/`. Old temporary files elsewhere in the workspace are not part of this audit.
+Frontend: `npm run dev:frontend -- --host 0.0.0.0` from repo, port 5173. API: `node --env-file=/workspace/work/ui-audit/local.env --import tsx src/server.ts` from `app`, port 3000. The local environment enables development PGlite and opt-in admin console only. Use normal login; credentials are read by the audit harness from the external file.
 
-## Check
+## Repeat relevant gates
 
 ```sh
-cd /workspace/FTD
 npm run verify
 npm run build
 npm run test:app-loading
 AUDIT_ACCOUNTS_FILE=/workspace/work/ui-audit/accounts.json \
 AUDIT_OUTPUT_DIR=/workspace/work/ui-audit/evidence \
 AUDIT_CHROMIUM_PATH=/usr/bin/chromium \
-npm run test:ui-audit -- resumed
+npm run test:ui-audit -- repeated
 ```
 
-For a fresh machine: `npm ci`, install Chromium through Playwright or point AUDIT_CHROMIUM_PATH to an existing browser. Account file is external JSON `{accounts:[{role:"care",email:...},{role:"clinician",email:...},{role:"admin",email:...}],password:...}`. Use normal local accounts with a common random test-only password; never production accounts. `test:ui-audit` writes screenshots/results outside tracked assets and exits nonzero on findings.
+On a fresh machine, `npm ci`, install a supported Playwright browser or point AUDIT_CHROMIUM_PATH at Chromium. The external account-file shape is `{accounts:[{role:"care",email:...},{role:"clinician",email:...},{role:"admin",email:...}],password:...}` using a shared random **local-only** password. `AUDIT_BASE_URL` can target another isolated instance. `AUDIT_BROWSER` accepts `chromium` (default), `firefox` or `webkit`. The harness writes PNG/JSON evidence and exits nonzero on recorded failures.
 
-## State and exact next task
+The retained environment needs external XDG config/cache directories and test-renderer sandbox overrides for Firefox; WebKit uses unpacked user-local libraries and a local wrapper preserving their LD path. Exact successful external scripts are `firefox.mjs`, `webkit.mjs` and `native-zoom.mjs`. These test-browser workarounds are not app security changes. Prefer a normally supported browser host on another machine instead of reproducing host restrictions.
 
-Read MASTER_CHECKLIST and TEST_RESULTS. Shared responsive/accessibility/recovery improvements are implemented. Final targeted verification updates are recorded there. COV-01 is next: finish admin typed action commits/reauthentication and preview write rejection through normal UI with fresh synthetic records. PDF ingestion/save failure/retry/approve/delete and root/nested reply edit/cancel/publish/remove are now complete (see pdf/replies evidence). Text-guide create/edit/approval/delete, moderation publish/reject/private-send, member movement/restoration and valid reset intake/password/login/reuse rejection are now completed in deep/reset evidence. Then COV-02 timeout/input extremes and COV-03 cross-browser/device/AT coverage. No claim of a complete exhaustive website audit.
+Targeted scripts in the same external root cover guide/replies, admin safeguards, session, boundaries/preferences, password success/restoration, attachments and post lifecycle. They modify only synthetic fixtures. Inspect each before reuse; a failed script can leave harmless local synthetic records. Passwords and one-use tokens must stay external, and normal UI restoration should be preferred after successful change tests.
 
-Do not repeat the completed route sweep unless code changes affect it. Preserve all unrelated edits. Changed files are listed in FINAL_REPORT. Screenshot index distinguishes superseded scans from final evidence. Test harness failures (wrong accessible label, global vs main New Post, wrong deletion selector, missing explicit context for axe) were corrected; successful reruns are the reported results.
+## Remaining release checks
 
-Latest: admin care-partner preview and action reason validation passed (`evidence/admin-preview`). Firefox installed under external `browsers/` but could not launch (“Could not find profile folder” with two temp paths); do not mark Firefox audited. WebKit untested. All source changes pass build and 79 frontend tests; final lint/format and diff checks pass. Browser evidence remains external; repository worktree is attached to the chat.
-
-Resumed delivery: PR #23 merged with passing PostgreSQL 16/18 CI. UI-13/14 follow-up changes are on feat/ui-ux-audit-followup, with local verify/build passing (117 frontend tests + 4 packaging). Inspect current Git status before continuing or publishing. Evidence is under `/workspace/work/ui-audit/evidence/{integrated,pdf,replies}`; newest unit file is GuideEditor.test.tsx. No local credentials or uploaded test PDFs are tracked.
+Only external validation remains: actual screen-reader sessions with users; physical iOS/Android/native keyboards and Windows high contrast; configured mail delivery and deployed/field performance telemetry. These require hardware/services unavailable in this task. There is no open actionable local high-priority finding and no production deployment has been performed. Deploy only through the normal release process and exclude all local audit fixtures/assets.

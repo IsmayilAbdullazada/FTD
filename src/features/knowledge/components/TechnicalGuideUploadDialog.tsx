@@ -17,6 +17,7 @@ import {
 import type { GuideUploadDialogProps } from './guideDialog.types';
 
 export function TechnicalGuideUploadDialog({
+  errorMessage,
   metadata,
   onMetadataChange,
   open: showUploadGuideModal,
@@ -106,6 +107,17 @@ export function TechnicalGuideUploadDialog({
                 <X className="w-5 h-5" />
               </button>
             </div>
+
+            {errorMessage && (
+              <div className="shrink-0 px-4 pt-3">
+                <p
+                  role="alert"
+                  className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-900 dark:border-rose-900 dark:bg-rose-950 dark:text-rose-100"
+                >
+                  {errorMessage}
+                </p>
+              </div>
+            )}
 
             {/* Hidden file input for uploading or replacing PDF */}
             <input

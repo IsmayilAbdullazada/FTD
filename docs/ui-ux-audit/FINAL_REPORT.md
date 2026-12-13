@@ -1,6 +1,6 @@
 # Care Partner Connect UI/UX implementation report
 
-Audit date: 2026-12-13. Repository: IsmayilAbdullazada/FTD. **Status: substantial verified implementation pass; exhaustive assignment unfinished.** Changes are in the actual repository working tree. Nothing was committed, pushed, merged or deployed.
+Audit date: 2026-12-13. Repository: IsmayilAbdullazada/FTD. **Status: substantial verified implementation pass; exhaustive assignment unfinished.** This document preserves the initial audit assessment. Its implementation was subsequently merged through PR #23; the resumed pass and updated verification are recorded below. No production deployment was performed.
 
 ## Executive assessment
 
@@ -146,3 +146,11 @@ The designated chat output directory could not be created on this environment be
 A system-admin care-partner preview was opened through the normal reason/account UI; the iframe rendered the selected synthetic care partner’s populated feed while the admin remained signed in. Four-width screenshots and an axe scan passed. The Actions form also correctly required a written reason. Actual administrative commits, reauthentication and preview write-rejection attempts remain outside verified coverage.
 
 Firefox 162 (Playwright build 1586) was downloaded into the external work directory. It failed to launch with “Could not find profile folder” using both the default temporary directory and a workspace temporary directory. No Firefox compatibility result is claimed. WebKit remains untested.
+
+## Resumed delivery and audit pass
+
+The user authorized pushing, opening a PR, merging and resuming. PR [#23](https://github.com/IsmayilAbdullazada/FTD/pull/23) merged at `358a51a9feba3aa1df5483eb32569de747f76066`. Its branch incorporated newer main changes without dropping notification preferences, resources, topics or refresh/mutation guards. Both PostgreSQL 16/18 CI jobs, backend tests and Docker builds passed. Local integrated verification passed 113 frontend tests and the route matrix.
+
+The resumed pass completed PDF ingestion, protected PDF retrieval, approval/deletion and save retry, along with root/nested reply creation/edit/cancel/moderation/removal. It found two additional P1 accessibility/usability groups: disappearing PDF/save error notices and an unnamed reply-edit field. Both are corrected. Errors are retained inside both guide-dialog variants, save failures preserve the draft, and the reply field now has an accessible name.
+
+The working follow-up passes 117 tests in 33 frontend files, 4 release tests, typecheck/lint/format and both builds. Latest PDF/reply evidence adds 52 screenshots across four widths and 13 clear axe scans. Total grouped improvements are now 14 (7 P1 and 7 P2). Scores in the initial assessment remain conservative; exhaustive device/AT/extreme-state coverage and deeper admin action safeguards remain open.

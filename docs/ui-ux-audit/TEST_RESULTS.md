@@ -38,3 +38,11 @@ Intermediate harness failures were corrected: case-sensitive Sign in label, glob
 A system-admin care-partner preview was opened through the normal reason/account UI; the iframe rendered the selected synthetic care partner’s populated feed while the admin remained signed in. Four-width screenshots and an axe scan passed. The Actions form also correctly required a written reason. Actual administrative commits, reauthentication and preview write-rejection attempts remain outside verified coverage.
 
 Firefox 162 (Playwright build 1586) was downloaded into the external work directory. It failed to launch with “Could not find profile folder” using both the default temporary directory and a workspace temporary directory. No Firefox compatibility result is claimed. WebKit remains untested.
+
+## Integrated and resumed verification
+
+- PR #23: integrated current main; `npm run verify` passed **113 tests / 32 files** and 4 packaging tests; both builds passed. Repeated **210 viewport measurements and 21 axe scans** with exit 0 (`evidence/integrated`). GitHub PostgreSQL 16/18 jobs, backend integration suites and Docker builds passed before merge.
+- Follow-up UI-13/14: `npm run verify` passed **117 tests / 33 files** plus 4 packaging tests; both builds passed. Four added unit cases check PDF error persistence/replacement, save failure retaining draft, and errors in both admin/moderator dialogs.
+- `evidence/pdf`: 20 PNGs, 5 state scans, all clear; invalid-file error persists after 4.5 seconds, replacement loads, protected PDF returns HTTP 200 with `%PDF-`, injected save 503 keeps the dialog/draft, retry approves and guide deletion succeeds. The original failure was observed as zero dialog alerts after the notice timeout; pre-fix image was not retained.
+- `evidence/replies`: 32 PNGs, 8 scans, all clear after naming the edit field. Root reply create/edit/cancel and nested reply create/publish/moderator-remove completed through normal UI. The initial edit-state scan reported a missing label; the corrected rerun has no violation.
+- Logs: `/workspace/work/ui-audit/merge-verify.log`, `merge-build.log`, `followup-verify.log`, `followup-build.log`.

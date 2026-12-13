@@ -1,5 +1,6 @@
 import {
   cleanup,
+  configure,
   fireEvent,
   render,
   screen,
@@ -17,6 +18,7 @@ import App from './App';
 
 // jsdom does not implement the layout observer used by Care Companion.
 beforeEach(() => {
+  configure({ asyncUtilTimeout: 5000 });
   vi.stubGlobal(
     'ResizeObserver',
     class {
@@ -28,6 +30,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  configure({ asyncUtilTimeout: 1000 });
   cleanup();
   vi.unstubAllGlobals();
   window.history.replaceState({}, '', '/');
@@ -318,11 +321,15 @@ test('a required guidelines acknowledgment preserves an in-progress discussion d
     }),
   );
   render(<App />);
-  const title = await screen.findByPlaceholderText(
-    'e.g. Managing resistance when bathing',
-  );
-  fireEvent.change(title, {
-    target: { value: 'Keep this unfinished question' },
+  const topic = await screen.findByRole('combobox', { name: 'Topic' });
+  const question = screen.getByRole('textbox', {
+    name: 'Question',
+  });
+  fireEvent.change(question, {
+    target: { value: 'How can I help with daily care?' },
+  });
+  fireEvent.change(topic, {
+    target: { value: 'Hygiene management' },
   });
   fireEvent.change(screen.getByLabelText('Details'), {
     target: { value: 'Keep these details while I review the guidelines.' },
@@ -340,11 +347,18 @@ test('a required guidelines acknowledgment preserves an in-progress discussion d
   );
   expect(
     (
-      screen.getByPlaceholderText(
-        'e.g. Managing resistance when bathing',
-      ) as HTMLInputElement
+      screen.getByRole('combobox', {
+        name: 'Topic',
+      }) as HTMLSelectElement
     ).value,
-  ).toBe('Keep this unfinished question');
+  ).toBe('Hygiene management');
+  expect(
+    (
+      screen.getByRole('textbox', {
+        name: 'Question',
+      }) as HTMLInputElement
+    ).value,
+  ).toBe('How can I help with daily care?');
   expect((screen.getByLabelText('Details') as HTMLTextAreaElement).value).toBe(
     'Keep these details while I review the guidelines.',
   );

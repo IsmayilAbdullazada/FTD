@@ -23,6 +23,7 @@ test(
       );
       execFileSync('npm', ['run', 'build'], {
         cwd: root,
+        shell: process.platform === 'win32',
         stdio: 'pipe',
         timeout: 170000,
       });

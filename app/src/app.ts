@@ -111,8 +111,10 @@ app.use(
     const name = path.basename(req.path);
     if (isStaffRole(req.user!.role)) return next();
     const allowed = await query(
-      `SELECT 1 FROM chatbot_guides g JOIN users u ON u.id=$2 WHERE g.pdf_url=$1 AND g.status='APPROVED' AND g.is_active AND g.condition IN(u.condition,'GENERAL') UNION ALL SELECT 1 FROM resources r JOIN users u ON u.id=$2 WHERE r.file_attachment_url=$1 AND r.disease_domain IN(u.condition,'BOTH')`,
-      ['/uploads/guides/' + name, req.user!.id],
+      `SELECT 1 FROM chatbot_guides g JOIN users u ON u.id=$2 WHERE g.pdf_url=$1 AND g.status='APPROVED' AND g.is_active AND g.condition IN(u.condition,'GENERAL') UNION ALL SELECT 1 FROM resources r JOIN users u ON u.id=$2 WHERE r.file_attachment_url=$1 AND r.disease_domain IN(u.condition,'BOTH')
+       UNION ALL SELECT 1 FROM clinic_updates cu JOIN users u ON u.id=$2
+       WHERE cu.attachment_storage_name=$3 AND cu.condition IN(u.condition,'BOTH')`,
+      ['/uploads/guides/' + name, req.user!.id, name],
     );
     if (!allowed.rowCount) throw new HttpError(404, 'PDF not found');
     next();

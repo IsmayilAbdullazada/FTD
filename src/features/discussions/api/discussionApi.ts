@@ -1,6 +1,7 @@
 import { safeFetchJson } from '@/shared/api/httpClient';
 
 import { Audience, Comment, Post } from '@/types';
+import type { DiscussionTopic } from '../lib/discussionTopics';
 
 export const discussionApi = {
   // Posts Feed
@@ -14,6 +15,8 @@ export const discussionApi = {
     section?: string;
     policy?: string;
     closed?: string;
+    dateFilter?: 'all' | 'day' | 'week' | 'month';
+    sortOrder?: 'newest' | 'oldest';
   }): Promise<{ total: number; posts: Post[] }> => {
     const params = new URLSearchParams();
     if (options.groupId) params.set('groupId', options.groupId);
@@ -22,7 +25,14 @@ export const discussionApi = {
 
     params.set('page', String(options.page ?? 1));
     params.set('pageSize', String(options.pageSize ?? 10));
-    for (const key of ['search', 'section', 'policy', 'closed'] as const)
+    for (const key of [
+      'search',
+      'section',
+      'policy',
+      'closed',
+      'dateFilter',
+      'sortOrder',
+    ] as const)
       if (options[key]) params.set(key, options[key]);
     return safeFetchJson(`/api/v1/posts?${params}`, undefined);
   },
@@ -38,6 +48,7 @@ export const discussionApi = {
 
   createPost: async (payload: {
     title: string;
+    topic: DiscussionTopic;
     content: string;
     targetCohortId?: string;
     condition?: Audience;
@@ -107,7 +118,12 @@ export const discussionApi = {
 
   updatePost: async (
     postId: string,
-    payload: { title?: string; content?: string; targetCohortId?: string },
+    payload: {
+      title?: string;
+      topic?: DiscussionTopic;
+      content?: string;
+      targetCohortId?: string;
+    },
   ): Promise<{ post: Post; message: string }> => {
     return safeFetchJson(`/api/v1/posts/${encodeURIComponent(postId)}`, {
       method: 'PUT',

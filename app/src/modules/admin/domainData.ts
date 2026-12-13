@@ -109,21 +109,20 @@ export async function writeDomainRow(
       if (mode === 'create')
         return run(req, 'create-post', {
           title: v.title,
+          topic: v.topic,
           content: v.raw_content ?? v.sanitized_content,
           targetCohortId: values.target_cohort_id || 'group-general',
         });
       if (
-        ['title', 'raw_content', 'sanitized_content'].some((field) =>
+        ['title', 'topic', 'raw_content', 'sanitized_content'].some((field) =>
           Object.hasOwn(values, field),
         )
       )
         await run(req, 'edit-post', {
           id,
-          title: v.title,
-          content:
-            values.sanitized_content ??
-            values.raw_content ??
-            before?.raw_content,
+          title: values.title,
+          topic: values.topic,
+          content: values.sanitized_content ?? values.raw_content,
         });
       if (Object.hasOwn(values, 'is_closed'))
         await run(req, 'close-post', { id, isClosed: values.is_closed });

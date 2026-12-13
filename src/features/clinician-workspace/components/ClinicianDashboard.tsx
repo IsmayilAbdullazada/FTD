@@ -1,6 +1,6 @@
 import { KnowledgeBaseExplorer } from '@/features/knowledge/components/KnowledgeBaseExplorer';
 import { useEffectEvent } from 'react';
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { CurrentUser, Condition, CommunityGroup } from '@/types';
 import { usePagination } from '@/shared/hooks/usePagination';
 import { contentApi } from '@/features/content/api/contentApi';
@@ -24,6 +24,8 @@ import { ReassignMemberDialog } from '@/features/community/components/ReassignMe
 import { DashboardHeader } from '@/features/clinician-workspace/components/DashboardHeader';
 import { DashboardNavigation } from '@/features/clinician-workspace/components/DashboardNavigation';
 import type { ClinicianDashboardTab } from '@/features/clinician-workspace/types';
+import { useAutoRefresh } from '@/shared/hooks/useAutoRefresh';
+import { REFRESH_INTERVALS } from '@/shared/config/refreshIntervals';
 
 interface ClinicianDashboardProps {
   currentUser: CurrentUser;
@@ -73,6 +75,10 @@ export const ClinicianDashboard: React.FC<ClinicianDashboardProps> = ({
     setSearchPostsQuery,
     postsPolicyFilter,
     setPostsPolicyFilter,
+    dateFilter,
+    setDateFilter,
+    sortOrder,
+    setSortOrder,
     postToClose,
     setPostToClose,
     isTogglingClose,
@@ -84,6 +90,7 @@ export const ClinicianDashboard: React.FC<ClinicianDashboardProps> = ({
     audienceFilter,
     onQueueUpdated,
     setActionSuccessNotice,
+    autoRefreshEnabled: activeTab === 'discussions',
   });
 
   const {
@@ -91,6 +98,8 @@ export const ClinicianDashboard: React.FC<ClinicianDashboardProps> = ({
     setShowNewPostModal,
     npTitle,
     setNpTitle,
+    npTopic,
+    setNpTopic,
     npContent,
     setNpContent,
     npGroupId,
@@ -149,6 +158,7 @@ export const ClinicianDashboard: React.FC<ClinicianDashboardProps> = ({
     onQueueUpdated,
     onPublishedPostsChanged: loadPublishedPosts,
     setActionSuccessNotice,
+    autoRefreshEnabled: activeTab === 'queue',
   });
 
   const {
@@ -169,6 +179,7 @@ export const ClinicianDashboard: React.FC<ClinicianDashboardProps> = ({
     audienceFilter,
     setActionSuccessNotice,
     onReassigned: onCohortCreated,
+    autoRefreshEnabled: activeTab === 'members' || activeTab === 'cohorts',
   });
 
   const {
@@ -189,22 +200,78 @@ export const ClinicianDashboard: React.FC<ClinicianDashboardProps> = ({
   });
 
   const [libraryGuides, setLibraryGuides] = useState<ClinicalResource[]>([]);
+
+  const libraryRequestVersion = useRef(0);
+  const libraryRequestInProgress = useRef(false);
+
   async function loadLibraryGuides() {
+    if (libraryRequestInProgress.current) return;
+
+    const requestVersion = ++libraryRequestVersion.current;
+    libraryRequestInProgress.current = true;
+
     try {
-      setLibraryGuides(await contentApi.getResources());
+      const data = await contentApi.getResources();
+
+      if (requestVersion !== libraryRequestVersion.current) {
+        return;
+      }
+
+      setLibraryGuides(data);
     } catch (error) {
       reportError('Could not load dashboard guide counts:', error);
+    } finally {
+      if (requestVersion === libraryRequestVersion.current) {
+        libraryRequestInProgress.current = false;
+      }
     }
   }
 
+  const handleLibraryResourcesChanged = useCallback(
+    (resources: ClinicalResource[]) => {
+      libraryRequestVersion.current++;
+      libraryRequestInProgress.current = false;
+      setLibraryGuides(resources);
+    },
+    [],
+  );
+
+  useEffect(() => {
+    const requestVersion = libraryRequestVersion;
+
+    return () => {
+      requestVersion.current++;
+      libraryRequestInProgress.current = false;
+    };
+  }, [currentUser.id, activeTab]);
+
+  useAutoRefresh({
+    onRefresh: () => loadLibraryGuides(),
+    intervalMs: REFRESH_INTERVALS.GUIDES,
+    enabled: activeTab !== 'chatbot-knowledge',
+  });
+
   const refreshAudience = useEffectEvent(() => {
     loadMembers();
-    void loadLibraryGuides();
+
+    if (activeTab !== 'chatbot-knowledge') {
+      void loadLibraryGuides();
+    }
   });
   const refreshQueue = useEffectEvent(() => loadQueue());
   useEffect(() => {
     refreshAudience();
   }, [audienceFilter]);
+
+  const refreshLibrary = useEffectEvent(() => {
+    if (activeTab !== 'chatbot-knowledge') {
+      void loadLibraryGuides();
+    }
+  });
+
+  useEffect(() => {
+    refreshLibrary();
+  }, [activeTab, currentUser.id]);
 
   const previousTab = useRef(activeTab);
   useEffect(() => {
@@ -221,7 +288,7 @@ export const ClinicianDashboard: React.FC<ClinicianDashboardProps> = ({
   );
 
   return (
-    <div className="max-w-6xl mx-auto px-3.5 sm:px-4 py-3.5 sm:py-6 space-y-4 sm:space-y-5 transition-colors">
+    <div className="page-shell py-3.5 sm:py-6 space-y-4 sm:space-y-5 transition-colors">
       <DashboardHeader
         audienceFilter={audienceFilter}
         actionSuccessNotice={actionSuccessNotice}
@@ -234,7 +301,11 @@ export const ClinicianDashboard: React.FC<ClinicianDashboardProps> = ({
       />
       <DashboardNavigation
         activeTab={activeTab}
-        pendingCount={queuePage.total}
+        pendingCount={
+          audienceFilter === 'all'
+            ? (initialQueue?.totalPending ?? queuePage.total)
+            : queuePage.total
+        }
         discussionCount={discussionPage.total}
         activeGuideCount={
           libraryGuides.filter(
@@ -288,6 +359,10 @@ export const ClinicianDashboard: React.FC<ClinicianDashboardProps> = ({
           discussionPage={discussionPage}
           setSearchPostsQuery={setSearchPostsQuery}
           setPostsPolicyFilter={setPostsPolicyFilter}
+          dateFilter={dateFilter}
+          setDateFilter={setDateFilter}
+          sortOrder={sortOrder}
+          setSortOrder={setSortOrder}
           setPostToClose={setPostToClose}
           handleTogglePostRepliesMode={handleTogglePostRepliesMode}
           handleTogglePostClose={handleTogglePostClose}
@@ -331,7 +406,7 @@ export const ClinicianDashboard: React.FC<ClinicianDashboardProps> = ({
       {activeTab === 'chatbot-knowledge' && (
         <KnowledgeBaseExplorer
           currentUser={currentUser}
-          onResourcesChanged={setLibraryGuides}
+          onResourcesChanged={handleLibraryResourcesChanged}
         />
       )}
 
@@ -388,6 +463,8 @@ export const ClinicianDashboard: React.FC<ClinicianDashboardProps> = ({
         onOpenChange={setShowNewPostModal}
         title={npTitle}
         onTitleChange={setNpTitle}
+        topic={npTopic}
+        onTopicChange={setNpTopic}
         content={npContent}
         onContentChange={setNpContent}
         groupId={npGroupId}

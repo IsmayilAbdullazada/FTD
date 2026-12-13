@@ -7,12 +7,16 @@ import {
 import { X } from 'lucide-react';
 import type { Dispatch, FormEventHandler, SetStateAction } from 'react';
 import { GuidelinesReminder } from '@/features/policies';
+import { isDiscussionTopic } from '../lib/discussionTopics';
+import { QuestionAndTopicFields } from './QuestionAndTopicFields';
 
 interface CreatePostDialogProps {
   open: boolean;
   onOpenChange: Dispatch<SetStateAction<boolean>>;
   title: string;
   onTitleChange: Dispatch<SetStateAction<string>>;
+  topic: string;
+  onTopicChange: Dispatch<SetStateAction<string>>;
   content: string;
   onContentChange: Dispatch<SetStateAction<string>>;
   groupId: string;
@@ -29,6 +33,8 @@ export function CreatePostDialog({
   onOpenChange: setShowNewPostModal,
   title: npTitle,
   onTitleChange: setNpTitle,
+  topic: npTopic,
+  onTopicChange: setNpTopic,
   content: npContent,
   onContentChange: setNpContent,
   groupId: npGroupId,
@@ -84,18 +90,12 @@ export function CreatePostDialog({
               onSubmit={handleCreatePost}
               className="p-4 sm:p-5 space-y-4 text-sm"
             >
-              <div>
-                <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
-                  Title
-                </label>
-                <input
-                  aria-label="Title"
-                  value={npTitle}
-                  onChange={(e) => setNpTitle(e.target.value)}
-                  className="w-full px-3 py-2.5 text-base sm:text-sm border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white rounded-lg focus:outline-none focus:ring-1 focus:ring-[#002D72] dark:focus:ring-blue-400"
-                  required
-                />
-              </div>
+              <QuestionAndTopicFields
+                question={npTitle}
+                topic={npTopic}
+                onQuestionChange={setNpTitle}
+                onTopicChange={setNpTopic}
+              />
 
               <div>
                 <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
@@ -103,6 +103,9 @@ export function CreatePostDialog({
                 </label>
                 <textarea
                   aria-label="Post"
+                  spellCheck={true}
+                  minLength={5}
+                  maxLength={20000}
                   rows={5}
                   value={npContent}
                   onChange={(e) => setNpContent(e.target.value)}
@@ -176,7 +179,8 @@ export function CreatePostDialog({
                   disabled={
                     isSubmittingPost ||
                     !npTitle.trim() ||
-                    !npContent.trim() ||
+                    !isDiscussionTopic(npTopic) ||
+                    npContent.trim().length < 5 ||
                     !npGroupId ||
                     !npAudience
                   }

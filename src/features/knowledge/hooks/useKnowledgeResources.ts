@@ -1,10 +1,9 @@
 import { GUIDE_TOPICS, normalizeGuideTopic } from '../lib/guideTopics';
-import { useEffectEvent } from 'react';
 import { contentApi } from '@/features/content/api/contentApi';
 import { guideApi } from '@/features/knowledge/api/guideApi';
 import { reportError } from '@/shared/lib/logger';
 import { Audience, ClinicalResource, CurrentUser } from '@/types';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useEffectEvent, useRef, useState } from 'react';
 
 export interface KnowledgeBaseExplorerProps {
   initialResourceId?: string | null;
@@ -48,6 +47,24 @@ export function useKnowledgeResources({
   const [formError, setFormError] = useState<string | null>(null);
   const [newPdfFile, setNewPdfFile] = useState<File | null>(null);
 
+  const resourcesRequestVersion = useRef(0);
+  const resourcesRequestInProgress = useRef(false);
+  const resourcesMutationInProgress = useRef(false);
+  const resourcesMutationVersion = useRef(0);
+
+  const beginResourceMutation = () => {
+    if (resourcesMutationInProgress.current) return false;
+
+    resourcesMutationInProgress.current = true;
+    resourcesMutationVersion.current++;
+    return true;
+  };
+
+  const endResourceMutation = () => {
+    resourcesMutationInProgress.current = false;
+    resourcesMutationVersion.current++;
+  };
+
   const isClinician =
     currentUser?.role === 'CLINICIAN_MODERATOR' ||
     currentUser?.role === 'SYSTEM_ADMIN';
@@ -56,26 +73,68 @@ export function useKnowledgeResources({
     if (!loading) onResourcesChanged?.(resources);
   }, [loading, resources, onResourcesChanged]);
 
-  const loadResources = async () => {
+  const loadResources = async (background = false) => {
+    if (
+      background &&
+      (resourcesRequestInProgress.current ||
+        resourcesMutationInProgress.current)
+    ) {
+      return;
+    }
+
+    const requestVersion = ++resourcesRequestVersion.current;
+    const mutationVersion = resourcesMutationVersion.current;
+
+    resourcesRequestInProgress.current = true;
+
     try {
       const data = await contentApi.getResources();
-      setResources(data);
-      if (initialResourceId) {
-        const match = data.find((r) => r.id === initialResourceId);
-        if (match) setActiveResource(match);
+
+      if (
+        requestVersion !== resourcesRequestVersion.current ||
+        mutationVersion !== resourcesMutationVersion.current ||
+        (background && resourcesMutationInProgress.current)
+      ) {
+        return;
       }
+
+      setResources(data);
+
+      setActiveResource((previous) => {
+        if (previous) {
+          return data.find((r) => r.id === previous.id) ?? null;
+        }
+
+        if (!background && initialResourceId) {
+          return data.find((r) => r.id === initialResourceId) ?? null;
+        }
+
+        return null;
+      });
     } catch (err) {
       reportError('Failed to load resources:', err);
-      setToastTone('error');
-      setSuccessToast('Could not load care guides. Please refresh the page.');
+
+      if (!background && requestVersion === resourcesRequestVersion.current) {
+        setToastTone('error');
+        setSuccessToast('Could not load care guides. Please refresh the page.');
+      }
     } finally {
-      setLoading(false);
+      if (requestVersion === resourcesRequestVersion.current) {
+        resourcesRequestInProgress.current = false;
+        setLoading(false);
+      }
     }
   };
 
   const loadResourcesEffect = useEffectEvent(() => loadResources());
   useEffect(() => {
-    loadResourcesEffect();
+    const requestVersion = resourcesRequestVersion;
+    void loadResourcesEffect();
+
+    return () => {
+      requestVersion.current++;
+      resourcesRequestInProgress.current = false;
+    };
   }, [initialResourceId, currentUser?.id]);
 
   const categories = [
@@ -105,7 +164,7 @@ export function useKnowledgeResources({
 
   const handleCreateGuide = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (isSubmitting) return;
+    if (isSubmitting || resourcesMutationInProgress.current) return;
     setFormError(null);
 
     if (!newTitle.trim() || !newSummary.trim()) {
@@ -127,7 +186,10 @@ export function useKnowledgeResources({
       return;
     }
 
+    resourcesMutationInProgress.current = true;
+    resourcesMutationVersion.current++;
     setIsSubmitting(true);
+
     try {
       let fileAttachmentUrl: string | undefined =
         editingResource?.fileAttachmentUrl;
@@ -203,6 +265,8 @@ export function useKnowledgeResources({
           : 'Could not save guide. Please verify all fields and try again.',
       );
     } finally {
+      resourcesMutationInProgress.current = false;
+      resourcesMutationVersion.current++;
       setIsSubmitting(false);
     }
   };
@@ -228,6 +292,10 @@ export function useKnowledgeResources({
     setShowAddModal(true);
   };
   const handleDeleteGuide = async (resource: ClinicalResource) => {
+    if (resourcesMutationInProgress.current) return;
+
+    resourcesMutationInProgress.current = true;
+    resourcesMutationVersion.current++;
     try {
       if (resource.source === 'guide')
         await guideApi.deleteChatbotGuide(resource.id);
@@ -243,10 +311,15 @@ export function useKnowledgeResources({
       setToastTone('error');
       setSuccessToast('Could not delete guide. Please try again.');
       setTimeout(() => setSuccessToast(null), 4000);
+    } finally {
+      resourcesMutationInProgress.current = false;
+      resourcesMutationVersion.current++;
     }
   };
 
   return {
+    beginResourceMutation,
+    endResourceMutation,
     openResourceForm,
     resources,
     loadResources,

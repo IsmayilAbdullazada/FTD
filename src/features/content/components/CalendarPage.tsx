@@ -1,6 +1,14 @@
 import { reportError } from '@/shared/lib/logger';
 import { useDialogFocus } from '@/shared/hooks/useDialogFocus';
-import React, { useState, useEffect, useMemo } from 'react';
+import React, {
+  useState,
+  useEffect,
+  useEffectEvent,
+  useMemo,
+  useRef,
+} from 'react';
+import { useAutoRefresh } from '@/shared/hooks/useAutoRefresh';
+import { REFRESH_INTERVALS } from '@/shared/config/refreshIntervals';
 import {
   AlertCircle,
   ChevronLeft,
@@ -79,6 +87,10 @@ export const CalendarPage: React.FC<{ currentUser: CurrentUser }> = ({
   const [showModal, setShowModal] = useState(false);
   const [form, setForm] = useState(emptyForm());
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const eventsRequestVersion = useRef(0);
+  const eventsRequestInProgress = useRef(false);
+  const eventsMutationInProgress = useRef(false);
+  const eventsMutationVersion = useRef(0);
   const [toast, setToast] = useState<string | null>(null);
   const [toastTone, setToastTone] = useState<'success' | 'error'>('success');
   const [error, setError] = useState<string | null>(null);
@@ -99,27 +111,68 @@ export const CalendarPage: React.FC<{ currentUser: CurrentUser }> = ({
     setTimeout(() => setToast(null), tone === 'error' ? 4500 : 3500);
   };
 
-  useEffect(() => {
-    let cancelled = false;
-    setLoading(true);
-    setLoadError(false);
-    const loadEvents = async () => {
-      try {
-        const data = await contentApi.getEvents();
-        if (!cancelled) setEvents(data);
-      } catch (err) {
-        reportError('Failed to load calendar events:', err);
-        if (!cancelled) setLoadError(true);
-      } finally {
-        if (!cancelled) setLoading(false);
+  const loadEvents = async (background = false) => {
+    if (
+      background &&
+      (eventsRequestInProgress.current || eventsMutationInProgress.current)
+    ) {
+      return;
+    }
+
+    const requestVersion = ++eventsRequestVersion.current;
+    const mutationVersion = eventsMutationVersion.current;
+
+    eventsRequestInProgress.current = true;
+    if (!background) {
+      setLoading(true);
+      setLoadError(false);
+    }
+
+    try {
+      const data = await contentApi.getEvents();
+
+      if (
+        requestVersion !== eventsRequestVersion.current ||
+        mutationVersion !== eventsMutationVersion.current ||
+        eventsMutationInProgress.current
+      ) {
+        return;
       }
-    };
-    loadEvents();
+
+      setEvents(data);
+      setLoadError(false);
+    } catch (err) {
+      reportError('Failed to load calendar events:', err);
+
+      if (!background && requestVersion === eventsRequestVersion.current) {
+        setLoadError(true);
+      }
+    } finally {
+      if (requestVersion === eventsRequestVersion.current) {
+        eventsRequestInProgress.current = false;
+        setLoading(false);
+      }
+    }
+  };
+
+  const loadEventsEffect = useEffectEvent(() => loadEvents());
+
+  useEffect(() => {
+    const requestVersion = eventsRequestVersion;
+    setEvents([]);
+    void loadEventsEffect();
 
     return () => {
-      cancelled = true;
+      requestVersion.current++;
+      eventsRequestInProgress.current = false;
     };
   }, [currentUser.id, loadAttempt]);
+
+  useAutoRefresh({
+    onRefresh: () => loadEvents(true),
+    intervalMs: REFRESH_INTERVALS.EVENTS,
+    enabled: !loading && !showModal && !pendingDelete && !isSubmitting,
+  });
 
   const eventsByDay = useMemo(() => {
     const map: Record<string, CalendarEvent[]> = {};
@@ -176,7 +229,17 @@ export const CalendarPage: React.FC<{ currentUser: CurrentUser }> = ({
 
   const handleAdd = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!form.title.trim() || !form.startsAt || isSubmitting) return;
+    if (
+      !form.title.trim() ||
+      !form.startsAt ||
+      isSubmitting ||
+      eventsMutationInProgress.current
+    )
+      return;
+
+    eventsMutationInProgress.current = true;
+    eventsMutationVersion.current++;
+
     setIsSubmitting(true);
     try {
       const created = await contentApi.createEvent({
@@ -205,11 +268,18 @@ export const CalendarPage: React.FC<{ currentUser: CurrentUser }> = ({
           : 'Could not add event. Please try again.',
       );
     } finally {
+      eventsMutationInProgress.current = false;
+      eventsMutationVersion.current++;
       setIsSubmitting(false);
     }
   };
 
   const handleDelete = async (ev: CalendarEvent) => {
+    if (eventsMutationInProgress.current) return;
+
+    eventsMutationInProgress.current = true;
+    eventsMutationVersion.current++;
+
     try {
       await contentApi.deleteEvent(ev.id);
       setEvents((prev) => prev.filter((x) => x.id !== ev.id));
@@ -218,6 +288,9 @@ export const CalendarPage: React.FC<{ currentUser: CurrentUser }> = ({
     } catch (err) {
       reportError('Failed to delete calendar event:', err);
       showToast('Could not remove event. Please try again.', 'error');
+    } finally {
+      eventsMutationInProgress.current = false;
+      eventsMutationVersion.current++;
     }
   };
 
@@ -226,7 +299,7 @@ export const CalendarPage: React.FC<{ currentUser: CurrentUser }> = ({
   const todayKey = toKey(today);
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-5 sm:py-7 space-y-6">
+    <div className="page-shell py-5 sm:py-7 space-y-6">
       {/* Header */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
         <div>

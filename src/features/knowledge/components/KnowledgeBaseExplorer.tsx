@@ -12,7 +12,8 @@ import type { ChatbotGuideFile } from '../types';
 import type { ClinicalResource } from '@/types';
 import { CreateResourceDialog } from './CreateResourceDialog';
 import { ResourceInspectorDialogs } from './ResourceInspectorDialogs';
-
+import { useAutoRefresh } from '@/shared/hooks/useAutoRefresh';
+import { REFRESH_INTERVALS } from '@/shared/config/refreshIntervals';
 import {
   useKnowledgeResources,
   type KnowledgeBaseExplorerProps,
@@ -24,6 +25,8 @@ export const KnowledgeBaseExplorer: React.FC<KnowledgeBaseExplorerProps> = ({
   onResourcesChanged,
 }) => {
   const {
+    beginResourceMutation,
+    endResourceMutation,
     openResourceForm,
     loadResources,
     loading,
@@ -93,6 +96,20 @@ export const KnowledgeBaseExplorer: React.FC<KnowledgeBaseExplorerProps> = ({
   } | null>(null);
   const [undoing, setUndoing] = useState(false);
   const operationId = useRef(0);
+  useAutoRefresh({
+    onRefresh: () => loadResources(true),
+    intervalMs: REFRESH_INTERVALS.GUIDES,
+    enabled:
+      Boolean(currentUser) &&
+      !loading &&
+      !showChoices &&
+      !editorOpen &&
+      !showAddModal &&
+      !pendingDelete &&
+      !isSubmitting &&
+      !undoing &&
+      busyGuides.size === 0,
+  });
   useEffect(() => {
     if (!publication) return;
     const timer = window.setTimeout(
@@ -106,6 +123,7 @@ export const KnowledgeBaseExplorer: React.FC<KnowledgeBaseExplorerProps> = ({
   }, [publication]);
   async function undoPublication() {
     if (!publication || undoing) return;
+    if (!beginResourceMutation()) return;
     const operation = publication;
     setUndoing(true);
     setGuideError(null);
@@ -124,6 +142,7 @@ export const KnowledgeBaseExplorer: React.FC<KnowledgeBaseExplorerProps> = ({
           : 'Could not undo the publication change.',
       );
     } finally {
+      endResourceMutation();
       setUndoing(false);
     }
   }
@@ -132,6 +151,7 @@ export const KnowledgeBaseExplorer: React.FC<KnowledgeBaseExplorerProps> = ({
     action: 'edit' | 'approve' | 'toggle',
   ) {
     if (busyGuides.has(item.id)) return;
+    if (!beginResourceMutation()) return;
     setBusyGuides((previous) => new Set(previous).add(item.id));
     try {
       setGuideError(null);
@@ -161,6 +181,7 @@ export const KnowledgeBaseExplorer: React.FC<KnowledgeBaseExplorerProps> = ({
         error instanceof Error ? error.message : 'Could not update this guide.',
       );
     } finally {
+      endResourceMutation();
       setBusyGuides((previous) => {
         const next = new Set(previous);
         next.delete(item.id);
@@ -174,7 +195,7 @@ export const KnowledgeBaseExplorer: React.FC<KnowledgeBaseExplorerProps> = ({
   );
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-5 sm:py-7 space-y-6">
+    <div className="page-shell py-5 sm:py-7 space-y-6">
       {guideError && (
         <p
           role="alert"
@@ -400,7 +421,7 @@ export const KnowledgeBaseExplorer: React.FC<KnowledgeBaseExplorerProps> = ({
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
           {guidePage.items.map((res) => (
             <GuideCard
               key={`${res.source || 'resource'}:${res.id}`}

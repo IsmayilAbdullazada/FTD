@@ -7,6 +7,7 @@ import {
   type FormEvent,
   type SetStateAction,
 } from 'react';
+import { isDiscussionTopic } from '../lib/discussionTopics';
 
 interface UseCreatePostFormOptions {
   currentUser: CurrentUser;
@@ -24,6 +25,7 @@ export function useCreatePostForm({
 }: UseCreatePostFormOptions) {
   const [showNewPostModal, setShowNewPostModal] = useState(false);
   const [npTitle, setNpTitle] = useState('');
+  const [npTopic, setNpTopic] = useState('');
   const [npContent, setNpContent] = useState('');
   const [npGroupId, setNpGroupId] = useState('');
   const [npAudience, setNpAudience] = useState<Audience | ''>('');
@@ -33,7 +35,8 @@ export function useCreatePostForm({
     event.preventDefault();
     if (
       !npTitle.trim() ||
-      !npContent.trim() ||
+      !isDiscussionTopic(npTopic) ||
+      npContent.trim().length < 5 ||
       !npGroupId ||
       !npAudience ||
       isSubmittingPost
@@ -43,12 +46,14 @@ export function useCreatePostForm({
     try {
       await discussionApi.createPost({
         title: npTitle.trim(),
+        topic: npTopic,
         content: npContent.trim(),
         targetCohortId: npGroupId,
         condition: npAudience,
       });
       setShowNewPostModal(false);
       setNpTitle('');
+      setNpTopic('');
       setNpContent('');
       setNpGroupId('');
       setNpAudience('');
@@ -71,6 +76,8 @@ export function useCreatePostForm({
     setShowNewPostModal,
     npTitle,
     setNpTitle,
+    npTopic,
+    setNpTopic,
     npContent,
     setNpContent,
     npGroupId,

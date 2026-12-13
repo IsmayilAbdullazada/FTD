@@ -85,9 +85,9 @@ export function GuidelinesGate({ onContinue, onSignOut }: GuidelinesGateProps) {
       role="dialog"
       aria-modal="true"
       aria-label="Community Guidelines acknowledgment"
-      className="fixed inset-0 z-[100] overflow-y-auto bg-slate-50 px-4 py-10 dark:bg-slate-950 sm:py-16"
+      className="fixed inset-0 z-[100] overflow-y-auto bg-slate-50 py-10 dark:bg-slate-950 sm:py-16"
     >
-      <div className="mx-auto max-w-2xl space-y-6">
+      <div className="page-shell mx-auto space-y-6">
         <div className="space-y-3 text-center">
           <img
             src="/website_logo.png"

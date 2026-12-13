@@ -44,6 +44,7 @@ test('failed update loading recovers in place to a populated, keyboard accessibl
         summary: 'A synthetic announcement.',
         body: 'More information.',
         category: 'ANNOUNCEMENT',
+        section: 'RESOURCES',
         condition: 'FTD',
         createdAt: new Date().toISOString(),
         authorId: 'staff-test',

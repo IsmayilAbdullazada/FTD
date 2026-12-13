@@ -34,6 +34,7 @@ export function mapPost(
   return {
     id: row.id,
     title: row.title,
+    topic: row.topic,
     content: row.sanitized_content,
     rawContent: privileged ? row.raw_content : undefined,
     status: row.status,
@@ -96,23 +97,32 @@ const postListWhere = `WHERE
     OR (p.author_id=$1 AND p.status='PENDING_MODERATION'))))
  AND ($4::text IS NULL OR EXISTS(SELECT 1 FROM post_groups filter_pg WHERE filter_pg.post_id=p.id AND filter_pg.cohort_id=$4))
  AND ($5::text IS NULL OR p.condition IN ($5,'BOTH'))
- AND ($6::text = '' OR p.title ILIKE '%'||$6||'%' OR p.sanitized_content ILIKE '%'||$6||'%' OR EXISTS(SELECT 1 FROM users su WHERE su.id=p.author_id AND su.anonymous_handle ILIKE '%'||$6||'%') OR EXISTS(SELECT 1 FROM post_groups sg JOIN cohorts sc ON sc.id=sg.cohort_id WHERE sg.post_id=p.id AND (sc.name ILIKE '%'||$6||'%' OR sc.geographic_region ILIKE '%'||$6||'%')))
+ AND ($6::text = '' OR p.title ILIKE '%'||$6||'%' OR p.topic ILIKE '%'||$6||'%' OR p.sanitized_content ILIKE '%'||$6||'%' OR EXISTS(SELECT 1 FROM users su WHERE su.id=p.author_id AND su.anonymous_handle ILIKE '%'||$6||'%') OR EXISTS(SELECT 1 FROM post_groups sg JOIN cohorts sc ON sc.id=sg.cohort_id WHERE sg.post_id=p.id AND (sc.name ILIKE '%'||$6||'%' OR sc.geographic_region ILIKE '%'||$6||'%')))
  AND ($7::text <> 'my-posts' OR p.author_id=$1)
  AND ($7::text <> 'all' OR p.status='APPROVED')
  AND ($8::text <> 'closed' OR p.is_closed)
  AND ($8::text <> 'open' OR NOT p.is_closed)
  AND ($9::text <> 'closed' OR p.is_closed)
  AND ($9::text <> 'moderated' OR (NOT p.allow_unmoderated_replies AND NOT p.is_closed))
- AND ($9::text <> 'unmoderated' OR (p.allow_unmoderated_replies AND NOT p.is_closed))`;
+ AND ($9::text <> 'unmoderated' OR (p.allow_unmoderated_replies AND NOT p.is_closed))
+ AND (
+  $10::text = 'all'
+  OR ($10::text = 'day' AND p.created_at >= NOW() - INTERVAL '24 hours')
+  OR ($10::text = 'week' AND p.created_at >= NOW() - INTERVAL '168 hours')
+  OR ($10::text = 'month' AND p.created_at >= NOW() - INTERVAL '720 hours')
+)`;
 
 export async function queryPostPage(
   values: unknown[],
   limit: number,
   offset: number,
+  sortOrder: 'newest' | 'oldest' = 'newest',
 ) {
+  const direction = sortOrder === 'newest' ? 'DESC' : 'ASC';
+
   const [result, countResult] = await Promise.all([
     query(
-      `${postSelect} ${postListWhere} ORDER BY CASE WHEN $7='my-posts' AND p.status='PENDING_MODERATION' THEN 0 ELSE 1 END,p.created_at DESC,p.id DESC LIMIT $10 OFFSET $11`,
+      `${postSelect} ${postListWhere} ORDER BY CASE WHEN $7='my-posts' AND p.status='PENDING_MODERATION' THEN 0 ELSE 1 END,p.created_at ${direction},p.id ${direction} LIMIT $11 OFFSET $12`,
       [...values, limit, offset],
     ),
     query(`SELECT COUNT(*)::int total FROM posts p ${postListWhere}`, values),

@@ -52,6 +52,7 @@ export interface PostRow {
   id: string;
   author_id: string;
   title: string;
+  topic: import('../contracts/discussionTopics.js').DiscussionTopic;
   raw_content: string;
   sanitized_content: string;
   status: string;

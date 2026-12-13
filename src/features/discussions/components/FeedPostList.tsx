@@ -1,3 +1,4 @@
+import { DiscussionTopicBadge } from './DiscussionTopicBadge';
 import { AudienceBadge } from '@/shared/components/AudienceBadge';
 import { getProperGroupName } from '@/types';
 import {
@@ -96,7 +97,9 @@ export function FeedPostList({
 
           if (searchQuery.trim()) {
             const q = searchQuery.toLowerCase().trim();
-            const titleMatch = post.title.toLowerCase().includes(q);
+            const titleMatch =
+              post.title.toLowerCase().includes(q) ||
+              post.topic?.toLowerCase().includes(q);
             const contentMatch = post.content.toLowerCase().includes(q);
             const authorMatch = post.author.anonymousHandle
               .toLowerCase()
@@ -115,19 +118,6 @@ export function FeedPostList({
           return true;
         });
 
-        // Sort logic: in My Posts, items Under Review (PENDING_MODERATION) MUST always be pinned to the top!
-        const sortedPosts = [...filteredPosts].sort((a, b) => {
-          if (viewSection === 'my-posts') {
-            const aPending = a.status === 'PENDING_MODERATION';
-            const bPending = b.status === 'PENDING_MODERATION';
-            if (aPending && !bPending) return -1;
-            if (!aPending && bPending) return 1;
-          }
-          return (
-            new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
-          );
-        });
-
         const totalFilteredCount = totalPosts;
         const totalPages = Math.max(
           1,
@@ -135,7 +125,8 @@ export function FeedPostList({
         );
         const validCurrentPage = Math.min(currentPage, totalPages);
         const startIndex = (validCurrentPage - 1) * POSTS_PER_PAGE;
-        const paginatedPosts = sortedPosts;
+        // preserve server-side sorting, pagination, and pending post priority
+        const paginatedPosts = filteredPosts;
 
         return (
           <>
@@ -329,6 +320,9 @@ export function FeedPostList({
                           {post.title}
                         </button>
                       </h2>
+                      {post.topic && (
+                        <DiscussionTopicBadge topic={post.topic} />
+                      )}
 
                       {/* Body Content Snippet */}
                       <p className="text-base text-slate-600 dark:text-slate-300 leading-relaxed font-sans line-clamp-3">
@@ -439,6 +433,7 @@ export function FeedPostList({
                                   className="space-y-2 pt-1"
                                 >
                                   <textarea
+                                    spellCheck={true}
                                     rows={2}
                                     value={carePartnerReplyText[post.id] || ''}
                                     onChange={(e) =>

@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import bcrypt from 'bcryptjs';
 import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
@@ -261,7 +262,8 @@ test('JWT identity overrides forged user IDs through posting, moderation, and me
   const created = await request(
     '/api/v1/posts',
     json(careToken, {
-      title: 'Integration migration check',
+      title: 'Safety',
+      topic: 'Safety',
       content:
         "Does this PostgreSQL moderation workflow persist correctly? Contact test.person@example.com about a 25 mg dose. <script>alert('unsafe')</script>",
       targetCohortId: 'group-general',
@@ -383,7 +385,8 @@ test('private staff notes can publish and care-partner edits return content to m
   const created = await request(
     '/api/v1/posts',
     json(careToken, {
-      title: 'Moderation transition check',
+      title: 'Behavior management',
+      topic: 'Behavior management',
       content: 'This discussion verifies secure editing transitions.',
       targetCohortId: 'group-general',
     }),
@@ -902,4 +905,169 @@ test('private replies cannot publish rejected posts or bypass audit recording', 
     await pool.query('DELETE FROM moderation_audit WHERE entity_id=$1', [id]);
     await pool.query('DELETE FROM posts WHERE id=$1', [id]);
   }
+});
+
+test('topic migration preserves legacy headlines and backfills matching categories', async () => {
+  const migration = await readFile(
+    new URL('../src/db/migrations/018_discussion_topics.sql', import.meta.url),
+    'utf8',
+  );
+  const client = await pool.connect();
+  try {
+    await client.query('BEGIN');
+    await client.query('CREATE TEMP TABLE posts (title TEXT NOT NULL)');
+    await client.query(
+      "INSERT INTO posts(title) VALUES ('Therapist'), ('A previous custom headline')",
+    );
+    await client.query(migration);
+    const { rows } = await client.query(
+      'SELECT title, topic FROM posts ORDER BY title',
+    );
+    assert.deepEqual(rows, [
+      { title: 'A previous custom headline', topic: 'Other' },
+      { title: 'Therapist', topic: 'Therapist' },
+    ]);
+  } finally {
+    await client.query('ROLLBACK');
+    client.release();
+  }
+});
+
+test('discussion creation requires a headline and a separate valid topic', async () => {
+  const draft = {
+    title: 'How can I make the house safer?',
+    content: 'This question tests discussion topic validation.',
+    targetCohortId: 'group-general',
+  };
+  for (const invalid of [
+    draft,
+    { ...draft, topic: 'Unlisted category' },
+    { ...draft, title: '  ', topic: 'Safety' },
+  ]) {
+    assert.equal(
+      (await request('/api/v1/posts', json(careToken, invalid))).status,
+      400,
+    );
+  }
+  const created = await request(
+    '/api/v1/posts',
+    json(careToken, { ...draft, topic: 'Safety' }),
+  );
+  assert.equal(created.status, 201);
+  const id = created.body.postId;
+  cleanup.push(() => pool.query('DELETE FROM posts WHERE id=$1', [id]));
+  const result = await request(`/api/v1/posts/${id}`, {
+    headers: { cookie: careToken, origin: 'http://localhost:5173' },
+  });
+  assert.equal(result.body.post.title, draft.title);
+  assert.equal(result.body.post.topic, 'Safety');
+  assert.equal(result.body.post.status, 'PENDING_MODERATION');
+});
+
+test('clinicians can publish a separate headline and topic', async () => {
+  const created = await request(
+    '/api/v1/posts',
+    json(clinicianToken, {
+      title: 'Planning a routine around a new diagnosis',
+      topic: 'Useful services',
+      content: 'This is a clinician discussion topic test.',
+      targetCohortId: 'group-general',
+      condition: 'BOTH',
+    }),
+  );
+  assert.equal(created.status, 201);
+  cleanup.push(() =>
+    pool.query('DELETE FROM posts WHERE id=$1', [created.body.postId]),
+  );
+  assert.equal(created.body.status, 'APPROVED');
+  const result = await request('/api/v1/posts?search=Useful+services', {
+    headers: { cookie: careToken, origin: 'http://localhost:5173' },
+  });
+  assert.ok(
+    result.body.posts.some(
+      (post: { id: string }) => post.id === created.body.postId,
+    ),
+  );
+});
+
+test('legacy headlines stay editable and topic-only edits preserve moderated text', async () => {
+  const id = 'legacy-discussion-topic-fixture';
+  await pool.query(
+    `INSERT INTO posts(id,author_id,title,raw_content,sanitized_content,status,condition)
+     VALUES($1,'user-care-1','Original custom title','Original raw discussion content',
+       'Moderator-reviewed discussion content','APPROVED','FTD')`,
+    [id],
+  );
+  cleanup.push(() => pool.query('DELETE FROM posts WHERE id=$1', [id]));
+  const url = `/api/v1/posts/${id}`;
+  const invalid = await request(
+    url,
+    json(clinicianToken, { topic: 'Unlisted category' }, 'PUT'),
+  );
+  assert.equal(invalid.status, 400);
+  const recategorized = await request(
+    url,
+    json(clinicianToken, { topic: 'Safety' }, 'PUT'),
+  );
+  assert.equal(recategorized.status, 200);
+  assert.equal(recategorized.body.post.topic, 'Safety');
+  assert.equal(recategorized.body.post.title, 'Original custom title');
+  assert.equal(
+    recategorized.body.post.content,
+    'Moderator-reviewed discussion content',
+  );
+  const renamed = await request(
+    url,
+    json(careToken, { title: 'A new custom headline' }, 'PUT'),
+  );
+  assert.equal(renamed.status, 200);
+  assert.equal(renamed.body.post.title, 'A new custom headline');
+  assert.equal(renamed.body.post.topic, 'Safety');
+  assert.equal(renamed.body.post.status, 'PENDING_MODERATION');
+});
+
+test('moderators can change open-reply settings on open discussions', async () => {
+  const result = await request(
+    '/api/v1/posts',
+    json(clinicianToken, {
+      title: 'Other',
+      topic: 'Other',
+      content: 'A discussion for testing its reply policy.',
+      targetCohortId: 'group-general',
+    }),
+  );
+  assert.equal(result.status, 201);
+  const id = result.body.postId;
+  cleanup.push(async () => {
+    await pool.query("DELETE FROM notifications WHERE context->>'postId'=$1", [
+      id,
+    ]);
+    await pool.query('DELETE FROM posts WHERE id=$1', [id]);
+  });
+
+  const setPolicy = (
+    allowUnmoderatedReplies: boolean,
+    token = clinicianToken,
+  ) =>
+    request(
+      `/api/v1/posts/${id}/unmoderated-replies`,
+      json(token, { allowUnmoderatedReplies }, 'PUT'),
+    );
+  assert.equal((await setPolicy(true, careToken)).status, 403);
+  assert.equal((await setPolicy(true)).body.post.allowUnmoderatedReplies, true);
+  const reply = await request(
+    `/api/v1/posts/${id}/comments`,
+    json(careToken, { content: 'An open reply.' }),
+  );
+  assert.equal(reply.body.comment.status, 'APPROVED');
+  assert.equal(
+    (await setPolicy(false)).body.post.allowUnmoderatedReplies,
+    false,
+  );
+  const close = await request(
+    `/api/v1/posts/${id}/close`,
+    json(clinicianToken, { isClosed: true }, 'PUT'),
+  );
+  assert.equal(close.status, 200);
+  assert.equal((await setPolicy(true)).status, 409);
 });

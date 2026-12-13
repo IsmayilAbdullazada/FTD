@@ -1,3 +1,4 @@
+import { DiscussionTopicBadge } from '@/features/discussions/components/DiscussionTopicBadge';
 import {
   AlertTriangle,
   Check,
@@ -248,6 +249,9 @@ export function ReviewQueuePanel({
                   >
                     {activeItem.title}
                   </a>
+                  {activeItem.topic && (
+                    <DiscussionTopicBadge topic={activeItem.topic} />
+                  )}
                   <p className="text-slate-700 dark:text-slate-300 whitespace-pre-line">
                     {activeItem.postContent}
                   </p>
@@ -279,6 +283,9 @@ export function ReviewQueuePanel({
                   <div className="font-semibold text-slate-900 dark:text-white text-base">
                     {activeItem.title}
                   </div>
+                  {activeItem.type === 'POST' && activeItem.topic && (
+                    <DiscussionTopicBadge topic={activeItem.topic} />
+                  )}
                   <p className="text-slate-700 dark:text-slate-300 leading-relaxed font-sans whitespace-pre-line text-sm sm:text-base">
                     {activeItem.rawContent}
                   </p>
@@ -328,6 +335,7 @@ export function ReviewQueuePanel({
                   </span>
                 </div>
                 <textarea
+                  spellCheck={true}
                   aria-label="Public submission text"
                   rows={4}
                   value={sanitizedDraft}

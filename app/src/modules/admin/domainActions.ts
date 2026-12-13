@@ -1,3 +1,4 @@
+import { DISCUSSION_TOPICS } from '../../contracts/discussionTopics.js';
 import type { Request, Response, Router } from 'express';
 import { HttpError } from '../../lib/http.js';
 import auth from '../auth/auth.routes.js';
@@ -116,7 +117,12 @@ export const domainActions: DomainAction[] = [
     posts,
     'POST',
     () => '/',
-    [field('title'), field('content', 'longtext'), field('targetCohortId')],
+    [
+      field('title'),
+      field('topic', 'select', true, [...DISCUSSION_TOPICS]),
+      field('content', 'longtext'),
+      field('targetCohortId'),
+    ],
   ),
   action(
     'edit-post',
@@ -128,6 +134,7 @@ export const domainActions: DomainAction[] = [
     [
       field('id'),
       field('title', 'text', false),
+      field('topic', 'select', false, [...DISCUSSION_TOPICS]),
       field('content', 'longtext', false),
       field('targetCohortId', 'text', false),
     ],

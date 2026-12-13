@@ -1,12 +1,15 @@
 import { reportError } from '@/shared/lib/logger';
 import { useDialogFocus } from '@/shared/hooks/useDialogFocus';
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useEffectEvent, useRef } from 'react';
+import { useAutoRefresh } from '@/shared/hooks/useAutoRefresh';
+import { REFRESH_INTERVALS } from '@/shared/config/refreshIntervals';
 import {
   AlertCircle,
   Search,
   Plus,
   X,
   ExternalLink,
+  FileText,
   Trash2,
   CheckCircle2,
   FlaskConical,
@@ -21,6 +24,7 @@ import {
   CurrentUser,
   TrialStatus,
   UpdateCategory,
+  UpdateSection,
 } from '@/types';
 
 const CATEGORY_META: Record<
@@ -53,6 +57,11 @@ const CATEGORY_META: Record<
   },
 };
 
+const SECTIONS: Record<UpdateSection, string> = {
+  RESOURCES: 'Resources',
+  RESEARCH_PARTICIPATION: 'Resources for Research Participation',
+};
+
 const CONDITION_LABEL: Record<ClinicUpdate['condition'], string> = {
   FTD: 'FTD',
   AD: "Alzheimer's",
@@ -71,6 +80,14 @@ export const UpdatesPage: React.FC<{ currentUser: CurrentUser }> = ({
   const [loadError, setLoadError] = useState(false);
   const [loadAttempt, setLoadAttempt] = useState(0);
   const [searchQuery, setSearchQuery] = useState('');
+  const [section, setSection] = useState<UpdateSection>('RESOURCES');
+  const [attachmentFile, setAttachmentFile] = useState<File | null>(null);
+  const attachmentInput = useRef<HTMLInputElement>(null);
+  const uploadedAttachment = useRef<{
+    file: File;
+    upload: NonNullable<ClinicUpdate['attachment']>;
+  } | null>(null);
+  const [createError, setCreateError] = useState('');
   const [categoryFilter, setCategoryFilter] = useState<'ALL' | UpdateCategory>(
     'ALL',
   );
@@ -82,9 +99,14 @@ export const UpdatesPage: React.FC<{ currentUser: CurrentUser }> = ({
 
   const [showAddModal, setShowAddModal] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const updatesRequestVersion = useRef(0);
+  const updatesRequestInProgress = useRef(false);
+  const updatesMutationInProgress = useRef(false);
+  const updatesMutationVersion = useRef(0);
   const [toast, setToast] = useState<string | null>(null);
   const [toastTone, setToastTone] = useState<'success' | 'error'>('success');
   const [form, setForm] = useState({
+    section: 'RESOURCES' as UpdateSection,
     title: '',
     summary: '',
     body: '',
@@ -98,9 +120,16 @@ export const UpdatesPage: React.FC<{ currentUser: CurrentUser }> = ({
     Boolean(active && !pendingDelete),
     () => setActive(null),
   );
-  const addDialogRef = useDialogFocus(Boolean(canEdit && showAddModal), () => {
-    if (!isSubmitting) setShowAddModal(false);
-  });
+  const closeAddModal = () => {
+    if (isSubmitting) return;
+    setShowAddModal(false);
+    setAttachmentFile(null);
+    uploadedAttachment.current = null;
+  };
+  const addDialogRef = useDialogFocus(
+    Boolean(canEdit && showAddModal),
+    closeAddModal,
+  );
   const deleteDialogRef = useDialogFocus(
     Boolean(canEdit && pendingDelete),
     () => setPendingDelete(null),
@@ -112,52 +141,112 @@ export const UpdatesPage: React.FC<{ currentUser: CurrentUser }> = ({
     setTimeout(() => setToast(null), tone === 'error' ? 4500 : 3500);
   };
 
+  const loadUpdates = async (background = false) => {
+    if (
+      background &&
+      (updatesRequestInProgress.current || updatesMutationInProgress.current)
+    ) {
+      return;
+    }
+
+    const requestVersion = ++updatesRequestVersion.current;
+    const mutationVersion = updatesMutationVersion.current;
+
+    updatesRequestInProgress.current = true;
+
+    if (!background) {
+      setLoading(true);
+      setLoadError(false);
+    }
+
+    try {
+      const data = await contentApi.getUpdates();
+
+      if (
+        requestVersion !== updatesRequestVersion.current ||
+        mutationVersion !== updatesMutationVersion.current ||
+        updatesMutationInProgress.current
+      ) {
+        return;
+      }
+
+      setUpdates(data);
+      setLoadError(false);
+
+      // Preserve the selected update using the latest data.
+      setActive((previous) =>
+        previous
+          ? (data.find((item) => item.id === previous.id) ?? null)
+          : null,
+      );
+    } catch (err) {
+      reportError('Failed to load updates:', err);
+
+      if (!background && requestVersion === updatesRequestVersion.current) {
+        setLoadError(true);
+      }
+    } finally {
+      if (requestVersion === updatesRequestVersion.current) {
+        updatesRequestInProgress.current = false;
+        setLoading(false);
+      }
+    }
+  };
+
+  const loadUpdatesEffect = useEffectEvent(() => loadUpdates());
+
   useEffect(() => {
-    let cancelled = false;
-    setLoading(true);
-    setLoadError(false);
-    contentApi
-      .getUpdates()
-      .then((data) => {
-        if (!cancelled) setUpdates(data);
-      })
-      .catch((err) => {
-        reportError('Failed to load updates:', err);
-        if (!cancelled) setLoadError(true);
-      })
-      .finally(() => {
-        if (!cancelled) setLoading(false);
-      });
+    const requestVersion = updatesRequestVersion;
+    setUpdates([]);
+    setActive(null);
+    void loadUpdatesEffect();
+
     return () => {
-      cancelled = true;
+      requestVersion.current++;
+      updatesRequestInProgress.current = false;
     };
   }, [currentUser.id, loadAttempt]);
 
-  const filtered = updates.filter((u) => {
-    const q = searchQuery.toLowerCase();
-    const matchesSearch =
-      u.title.toLowerCase().includes(q) ||
-      u.summary.toLowerCase().includes(q) ||
-      u.body.toLowerCase().includes(q);
-    const matchesCategory =
-      categoryFilter === 'ALL' || u.category === categoryFilter;
-    const matchesCondition =
-      conditionFilter === 'ALL' ||
-      u.condition === conditionFilter ||
-      u.condition === 'BOTH';
-    return matchesSearch && matchesCategory && matchesCondition;
+  useAutoRefresh({
+    onRefresh: () => loadUpdates(true),
+    intervalMs: REFRESH_INTERVALS.UPDATES,
+    enabled: !loading && !showAddModal && !pendingDelete && !isSubmitting,
   });
 
   const handleCreate = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!form.title.trim() || !form.body.trim() || isSubmitting) return;
+    if (
+      !form.title.trim() ||
+      !form.body.trim() ||
+      isSubmitting ||
+      updatesMutationInProgress.current
+    )
+      return;
+
+    updatesMutationInProgress.current = true;
+    updatesMutationVersion.current++;
+
     setIsSubmitting(true);
+    setCreateError('');
     try {
+      if (
+        attachmentFile &&
+        uploadedAttachment.current?.file !== attachmentFile
+      ) {
+        uploadedAttachment.current = {
+          file: attachmentFile,
+          upload: await contentApi.uploadUpdateAttachment(attachmentFile),
+        };
+      }
       const created = await contentApi.createUpdate({
         title: form.title.trim(),
         summary: form.summary.trim() || form.title.trim(),
         body: form.body.trim(),
         category: form.category,
+        section: form.section,
+        attachment: attachmentFile
+          ? uploadedAttachment.current?.upload
+          : undefined,
         condition: form.condition,
         trialStatus:
           form.category === 'CLINICAL_TRIAL' ? form.trialStatus : undefined,
@@ -165,17 +254,34 @@ export const UpdatesPage: React.FC<{ currentUser: CurrentUser }> = ({
       });
       setUpdates((prev) => [created, ...prev]);
       setShowAddModal(false);
+      setSection(created.section);
+      setCategoryFilter('ALL');
+      setConditionFilter('ALL');
+      setSearchQuery('');
+      setAttachmentFile(null);
+      uploadedAttachment.current = null;
       setForm({ ...form, title: '', summary: '', body: '', externalUrl: '' });
       showToast(`Update "${created.title}" published.`, 'success');
     } catch (err) {
       reportError('Request failed', err);
-      showToast('Could not publish update. Please try again.', 'error');
+      setCreateError(
+        err instanceof Error
+          ? err.message
+          : 'Could not publish update. Please try again.',
+      );
     } finally {
+      updatesMutationInProgress.current = false;
+      updatesMutationVersion.current++;
       setIsSubmitting(false);
     }
   };
 
   const handleDelete = async (u: ClinicUpdate) => {
+    if (updatesMutationInProgress.current) return;
+
+    updatesMutationInProgress.current = true;
+    updatesMutationVersion.current++;
+
     try {
       await contentApi.deleteUpdate(u.id);
       setUpdates((prev) => prev.filter((x) => x.id !== u.id));
@@ -185,28 +291,63 @@ export const UpdatesPage: React.FC<{ currentUser: CurrentUser }> = ({
     } catch (err) {
       reportError('Failed to delete update:', err);
       showToast('Could not delete update. Please try again.', 'error');
+    } finally {
+      updatesMutationInProgress.current = false;
+      updatesMutationVersion.current++;
     }
   };
+
+  const filtered = updates.filter((u) => {
+    const query = searchQuery.trim().toLowerCase();
+
+    const matchesSearch =
+      u.title.toLowerCase().includes(query) ||
+      u.summary.toLowerCase().includes(query) ||
+      u.body.toLowerCase().includes(query);
+
+    const matchesCategory =
+      categoryFilter === 'ALL' || u.category === categoryFilter;
+
+    const matchesCondition =
+      conditionFilter === 'ALL' ||
+      u.condition === 'BOTH' ||
+      u.condition === conditionFilter;
+
+    return (
+      u.section === section &&
+      matchesSearch &&
+      matchesCategory &&
+      matchesCondition
+    );
+  });
 
   const inputCls =
     'w-full px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#002D72] dark:focus:ring-blue-500 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500';
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-5 sm:py-7 space-y-6">
+    <div className="page-shell py-5 sm:py-7 space-y-6">
       {/* Header */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
         <div>
           <h1 className="font-serif text-2xl sm:text-3xl font-semibold text-slate-900 dark:text-white tracking-tight">
-            Updates (Research &amp; Science)
+            Resources and Research
           </h1>
           <p className="text-sm text-slate-500 dark:text-slate-400 mt-1 font-sans">
-            Research studies, newly approved medications, scientific
-            discoveries, and announcements from the clinic.
+            Handouts, support resources, research opportunities, science news,
+            and clinic announcements.
           </p>
         </div>
         {canEdit && (
           <button
-            onClick={() => setShowAddModal(true)}
+            onClick={() => {
+              const category =
+                section === 'RESEARCH_PARTICIPATION'
+                  ? 'CLINICAL_TRIAL'
+                  : 'ANNOUNCEMENT';
+              setForm({ ...form, section, category });
+              setCreateError('');
+              setShowAddModal(true);
+            }}
             className="px-4 py-2.5 bg-[#002D72] hover:bg-blue-900 dark:bg-blue-600 dark:hover:bg-blue-500 text-white rounded-xl text-sm font-semibold flex items-center gap-2 transition shrink-0 shadow-xs cursor-pointer"
           >
             <Plus className="w-4 h-4" />
@@ -232,6 +373,26 @@ export const UpdatesPage: React.FC<{ currentUser: CurrentUser }> = ({
           )}
         </div>
       )}
+
+      <nav
+        aria-label="Resource sections"
+        className="flex flex-wrap gap-2 border-b border-slate-200 pb-3 dark:border-slate-800"
+      >
+        {(Object.keys(SECTIONS) as UpdateSection[]).map((value) => (
+          <button
+            key={value}
+            type="button"
+            aria-pressed={section === value}
+            onClick={() => {
+              setSection(value);
+              setCategoryFilter('ALL');
+            }}
+            className="min-h-11 rounded-lg border border-slate-200 px-3 text-sm font-semibold text-slate-700 hover:bg-slate-50 aria-pressed:border-[#002D72] aria-pressed:bg-blue-50 aria-pressed:text-[#002D72] dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 dark:aria-pressed:border-blue-400 dark:aria-pressed:bg-blue-950 dark:aria-pressed:text-blue-200"
+          >
+            {SECTIONS[value]}
+          </button>
+        ))}
+      </nav>
 
       {/* Search + filters */}
       <div className="flex flex-col lg:flex-row items-stretch lg:items-center gap-3">
@@ -319,7 +480,7 @@ export const UpdatesPage: React.FC<{ currentUser: CurrentUser }> = ({
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
           {filtered.map((u) => {
             const meta = CATEGORY_META[u.category];
             return (
@@ -397,6 +558,11 @@ export const UpdatesPage: React.FC<{ currentUser: CurrentUser }> = ({
                       </span>
                     )}
                   </div>
+                  {u.attachment && (
+                    <span className="inline-flex items-center gap-1 text-slate-600 dark:text-slate-300">
+                      <FileText className="size-4" /> PDF
+                    </span>
+                  )}
                   <span className="text-[#002D72] dark:text-blue-400 font-semibold group-hover:underline">
                     Read more →
                   </span>
@@ -461,7 +627,22 @@ export const UpdatesPage: React.FC<{ currentUser: CurrentUser }> = ({
             </div>
 
             <div className="p-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/90 flex items-center justify-between text-xs sm:text-sm gap-3">
-              <div className="flex items-center gap-4">
+              <div className="flex flex-wrap items-center gap-4">
+                {active.attachment && (
+                  <a
+                    href={active.attachment.pdfUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 font-semibold text-[#002D72] hover:underline dark:text-blue-400"
+                  >
+                    <FileText className="size-4" />
+                    Open PDF
+                    <span className="sr-only">
+                      {' '}
+                      {active.attachment.fileName}
+                    </span>
+                  </a>
+                )}
                 {active.externalUrl ? (
                   <a
                     href={active.externalUrl}
@@ -500,14 +681,14 @@ export const UpdatesPage: React.FC<{ currentUser: CurrentUser }> = ({
       {/* Add modal (clinicians only) */}
       {canEdit && showAddModal && (
         <div
-          onClick={() => setShowAddModal(false)}
+          onClick={closeAddModal}
           className="fixed inset-0 bg-slate-900/50 dark:bg-black/70 backdrop-blur-2xs z-50 flex items-center justify-center p-4 cursor-pointer"
         >
           <div
             ref={addDialogRef}
             role="dialog"
             aria-modal="true"
-            aria-label="Add Research or Medical Update"
+            aria-label="Add Update"
             tabIndex={-1}
             onClick={(e) => e.stopPropagation()}
             className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 max-w-xl w-full max-h-[90vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 cursor-default outline-none"
@@ -515,16 +696,17 @@ export const UpdatesPage: React.FC<{ currentUser: CurrentUser }> = ({
             <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
               <div>
                 <h3 className="font-semibold text-sm text-slate-900 dark:text-white">
-                  Add Research or Medical Update
+                  Add Update
                 </h3>
                 <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                  Visible to the selected group once published.
+                  Published to care partners in the selected condition audience.
                 </p>
               </div>
               <button
                 type="button"
                 aria-label="Close dialog"
-                onClick={() => setShowAddModal(false)}
+                disabled={isSubmitting}
+                onClick={closeAddModal}
                 className="p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded-lg transition cursor-pointer"
               >
                 <X className="w-4 h-4" />
@@ -547,6 +729,26 @@ export const UpdatesPage: React.FC<{ currentUser: CurrentUser }> = ({
                   required
                 />
               </div>
+
+              <label className="block space-y-1 font-semibold text-slate-700 dark:text-slate-300">
+                <span>Section</span>
+                <select
+                  className={inputCls}
+                  value={form.section}
+                  onChange={(e) =>
+                    setForm({
+                      ...form,
+                      section: e.target.value as UpdateSection,
+                    })
+                  }
+                >
+                  {(Object.keys(SECTIONS) as UpdateSection[]).map((value) => (
+                    <option key={value} value={value}>
+                      {SECTIONS[value]}
+                    </option>
+                  ))}
+                </select>
+              </label>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
@@ -663,10 +865,49 @@ export const UpdatesPage: React.FC<{ currentUser: CurrentUser }> = ({
                 />
               </div>
 
+              <label className="block space-y-1 font-semibold text-slate-700 dark:text-slate-300">
+                <span>PDF attachment (optional, up to 12 MB)</span>
+                <input
+                  ref={attachmentInput}
+                  type="file"
+                  accept=".pdf,application/pdf"
+                  className={inputCls}
+                  disabled={isSubmitting}
+                  onChange={(e) => {
+                    const file = e.target.files?.[0] ?? null;
+                    setAttachmentFile(file);
+                    uploadedAttachment.current = null;
+                    setCreateError('');
+                  }}
+                />
+              </label>
+              {attachmentFile && (
+                <button
+                  type="button"
+                  disabled={isSubmitting}
+                  className="font-semibold underline"
+                  onClick={() => {
+                    if (attachmentInput.current)
+                      attachmentInput.current.value = '';
+                    setAttachmentFile(null);
+                    uploadedAttachment.current = null;
+                    setCreateError('');
+                  }}
+                >
+                  Remove PDF
+                </button>
+              )}
+              {createError && (
+                <p role="alert" className="text-red-700 dark:text-red-300">
+                  {createError}
+                </p>
+              )}
+
               <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-200 dark:border-slate-800">
                 <button
                   type="button"
-                  onClick={() => setShowAddModal(false)}
+                  disabled={isSubmitting}
+                  onClick={closeAddModal}
                   className="px-3 py-1.5 text-xs text-slate-600 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition"
                 >
                   Cancel

@@ -35,7 +35,7 @@ export function AdminConsole() {
     };
   }, []);
   return (
-    <div className="mx-auto max-w-7xl space-y-5 px-3 py-5 sm:px-6">
+    <div className="page-shell space-y-5 py-5">
       <h1 className="text-2xl font-semibold">CS Admin console</h1>
       <p className="text-sm text-slate-600 dark:text-slate-300">
         Administrative changes are audited. Protected text is masked until you

@@ -391,3 +391,68 @@ test('a valid PDF with no readable text is rejected before it is stored', async 
   assert.match(response.body.error, /couldn’t find readable text/);
   assert.equal((await fs.readdir(directory)).length, count);
 });
+
+test('research update PDFs require staff upload and are readable only by their published audience', async () => {
+  const attachmentEndpoint = base + '/api/v1/updates/attachments';
+  const uploadRequest = (headers: Record<string, string>) =>
+    fetch(attachmentEndpoint, {
+      method: 'POST',
+      headers,
+      body: form(pdf, 'research-handout.pdf'),
+    });
+
+  assert.equal((await uploadRequest(careHeaders)).status, 403);
+  const uploaded = await uploadRequest(staffHeaders);
+  assert.equal(uploaded.status, 201);
+  const attachment = await uploaded.json();
+  assert.equal(attachment.fileName, 'research-handout.pdf');
+  assert.equal(attachment.text, undefined);
+  assert.equal(
+    (await fetch(base + attachment.pdfUrl, { headers: careHeaders })).status,
+    404,
+  );
+
+  const result = await fetch(base + '/api/v1/updates', {
+    method: 'POST',
+    headers: { ...staffHeaders, 'content-type': 'application/json' },
+    body: JSON.stringify({
+      title: 'Research study handout',
+      summary: 'Study details and contacts',
+      body: 'Details about participation in the study.',
+      category: 'RESEARCH',
+      section: 'RESEARCH_PARTICIPATION',
+      condition: 'FTD',
+      attachment,
+    }),
+  });
+  assert.equal(result.status, 201);
+  const update = await result.json();
+  try {
+    assert.deepEqual(update.attachment, attachment);
+    assert.equal(update.section, 'RESEARCH_PARTICIPATION');
+    const list = await fetch(base + '/api/v1/updates', {
+      headers: careHeaders,
+    });
+    const items = await list.json();
+    assert.ok(items.some((item: { id: string }) => item.id === update.id));
+    const published = await fetch(base + attachment.pdfUrl, {
+      headers: careHeaders,
+    });
+    assert.equal(published.status, 200);
+    assert.deepEqual(Buffer.from(await published.arrayBuffer()), pdf);
+    await pool.query('UPDATE clinic_updates SET condition=$1 WHERE id=$2', [
+      'AD',
+      update.id,
+    ]);
+    assert.equal(
+      (await fetch(base + attachment.pdfUrl, { headers: careHeaders })).status,
+      404,
+    );
+  } finally {
+    const deleted = await fetch(base + '/api/v1/updates/' + update.id, {
+      method: 'DELETE',
+      headers: staffHeaders,
+    });
+    assert.equal(deleted.status, 200);
+  }
+});

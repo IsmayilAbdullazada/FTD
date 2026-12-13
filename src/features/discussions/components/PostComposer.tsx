@@ -16,7 +16,6 @@ import {
   CheckCircle,
   CheckCircle2,
   Clock,
-  MessageCircleHeart,
   Phone,
   Send,
   ShieldCheck,
@@ -29,6 +28,8 @@ import {
 } from '../lib/discussionSearch';
 import { SimilarDiscussionsBox } from './SimilarDiscussionsBox';
 import { GuidelinesReminder } from '@/features/policies';
+import { isDiscussionTopic } from '../lib/discussionTopics';
+import { QuestionAndTopicFields } from './QuestionAndTopicFields';
 
 interface PostComposerProps {
   currentUser: CurrentUser;
@@ -39,7 +40,6 @@ interface PostComposerProps {
   onCancel: () => void;
   onOpenResource: (resourceId: string) => void;
   onOpenDiscussion: (postId: string) => void;
-  onOpenAssistant: (query: string) => void;
 }
 
 export const PostComposer: React.FC<PostComposerProps> = ({
@@ -51,9 +51,9 @@ export const PostComposer: React.FC<PostComposerProps> = ({
   onCancel,
   onOpenResource: _onOpenResource,
   onOpenDiscussion,
-  onOpenAssistant,
 }) => {
   const [title, setTitle] = useState(initialTitle || '');
+  const [topic, setTopic] = useState('');
   const [content, setContent] = useState(initialContent || '');
   const [selectedCohortId, setSelectedCohortId] = useState(
     cohorts.find((c) => !c.isGeneralBoard)?.id || cohorts[0]?.id || '',
@@ -62,11 +62,13 @@ export const PostComposer: React.FC<PostComposerProps> = ({
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [submittedPostData, setSubmittedPostData] = useState<{
     title: string;
+    topic: string;
     cohortName: string;
   } | null>(null);
 
   useEffect(() => {
     setTitle(initialTitle || '');
+    setTopic('');
     setContent(initialContent || '');
   }, [initialTitle, initialContent]);
 
@@ -93,12 +95,7 @@ export const PostComposer: React.FC<PostComposerProps> = ({
   const [debouncedQuery, setDebouncedQuery] = useState('');
 
   useEffect(() => {
-    const text =
-      title.trim().length >= 4
-        ? title.trim()
-        : content.trim().length >= 4
-          ? content.trim()
-          : '';
+    const text = content.trim().length >= 4 ? content.trim() : title.trim();
     const timer = setTimeout(() => {
       setDebouncedQuery(text);
     }, 300);
@@ -136,7 +133,15 @@ export const PostComposer: React.FC<PostComposerProps> = ({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!title.trim() || !content.trim()) return;
+    if (
+      !title.trim() ||
+      !isDiscussionTopic(topic) ||
+      content.trim().length < 5 ||
+      !selectedCohortId ||
+      isSubmitting
+    ) {
+      return;
+    }
 
     setIsSubmitting(true);
     setSubmitError(null);
@@ -144,6 +149,7 @@ export const PostComposer: React.FC<PostComposerProps> = ({
       const assignedCohort = cohorts.find((c) => c.id === selectedCohortId);
       await discussionApi.createPost({
         title: title.trim(),
+        topic,
         content: content.trim(),
         targetCohortId: selectedCohortId,
         ...(isStaff ? { condition: audience } : {}),
@@ -151,6 +157,7 @@ export const PostComposer: React.FC<PostComposerProps> = ({
 
       setSubmittedPostData({
         title: title.trim(),
+        topic,
         cohortName: assignedCohort
           ? getProperGroupName(assignedCohort)
           : 'General Forum',
@@ -166,6 +173,7 @@ export const PostComposer: React.FC<PostComposerProps> = ({
   const handleDiscardDraft = () => {
     setSolvedByDeflection(true);
     setTitle('');
+    setTopic('');
     setContent('');
     setTimeout(() => {
       onCancel();
@@ -181,7 +189,7 @@ export const PostComposer: React.FC<PostComposerProps> = ({
   );
 
   return (
-    <div className="max-w-2xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+    <div className="page-shell py-6 space-y-6">
       {/* Top Bar with Back Button */}
       <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800 transition-colors">
         <button
@@ -229,14 +237,20 @@ export const PostComposer: React.FC<PostComposerProps> = ({
           <div className="bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl p-4 sm:p-5 text-left max-w-lg mx-auto space-y-3 text-xs sm:text-sm font-sans">
             <div>
               <span className="text-slate-400 dark:text-slate-500 block text-xs">
-                Topic / Question:
+                Question
               </span>
               <span className="font-semibold text-slate-900 dark:text-slate-100 text-sm sm:text-base">
                 {submittedPostData.title}
               </span>
             </div>
             <div className="flex items-center justify-between pt-2 border-t border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">
-              <span>Assigned Group:</span>
+              <span>Topic</span>
+              <span className="font-semibold text-slate-800 dark:text-slate-200">
+                {submittedPostData.topic}
+              </span>
+            </div>
+            <div className="flex items-center justify-between pt-2 border-t border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">
+              <span>Assigned group</span>
               <span className="font-semibold text-slate-800 dark:text-slate-200">
                 {submittedPostData.cohortName}
               </span>
@@ -270,6 +284,7 @@ export const PostComposer: React.FC<PostComposerProps> = ({
               onClick={() => {
                 setSubmittedPostData(null);
                 setTitle('');
+                setTopic('');
                 setContent('');
               }}
               className="w-full sm:w-auto px-5 py-3 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-750 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 rounded-xl text-sm font-semibold transition cursor-pointer"
@@ -304,7 +319,7 @@ export const PostComposer: React.FC<PostComposerProps> = ({
           </div>
 
           {/* Safety notice */}
-          <div className="space-y-3">
+          <div className="grid gap-3 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
             {/* 911: first and most prominent */}
             <div
               role="alert"
@@ -330,15 +345,8 @@ export const PostComposer: React.FC<PostComposerProps> = ({
               </div>
               <p className="text-sm leading-relaxed font-sans">
                 This platform is not intended for urgent messages to your
-                clinician. If you need to reach your clinician, please call your
-                clinic at{' '}
-                <a
-                  href="tel:4109555147"
-                  className="font-bold text-[#002D72] dark:text-sky-400 underline"
-                >
-                  (410) 955-5147, option 2
-                </a>{' '}
-                or send a message through EPIC.
+                clinician. To contact your care team, use your usual clinic
+                contact channel or send a message through the patient portal.
               </p>
               <p className="text-sm leading-relaxed font-sans">
                 Please do not share any confidential information through the
@@ -347,164 +355,126 @@ export const PostComposer: React.FC<PostComposerProps> = ({
             </div>
           </div>
 
-          {/* Question or Topic Input with Debounced Real-Time Matching */}
-          <div className="space-y-1.5">
-            <div className="flex items-center justify-between">
-              <label className="block text-sm font-semibold text-slate-800 dark:text-slate-200">
-                Question or Topic
-              </label>
-              {similarMatches.length > 0 && !suggestionsDismissed && (
-                <span className="text-xs font-medium text-emerald-700 dark:text-emerald-400 flex items-center gap-1 animate-in fade-in">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-                  <span>
-                    {similarMatches.length} similar{' '}
-                    {similarMatches.length === 1 ? 'discussion' : 'discussions'}{' '}
-                    found
-                  </span>
-                </span>
+          <div className="grid gap-5 md:grid-cols-2 md:gap-6 xl:gap-8">
+            <div className="min-w-0 space-y-5">
+              <div className="space-y-4">
+                <QuestionAndTopicFields
+                  question={title}
+                  topic={topic}
+                  onQuestionChange={(value) => {
+                    setTitle(value);
+                    setSuggestionsDismissed(false);
+                  }}
+                  onTopicChange={setTopic}
+                />
+                {/* Single Unified in-flow matching discussions box under Title */}
+                {similarMatches.length > 0 && !suggestionsDismissed && (
+                  <SimilarDiscussionsBox
+                    matches={similarMatches}
+                    onDismiss={() => setSuggestionsDismissed(true)}
+                    onOpenDiscussion={onOpenDiscussion}
+                    onPreview={(id) => setPreviewPostId(id)}
+                  />
+                )}
+              </div>
+
+              {/* Audience selection */}
+              <div className="space-y-1.5">
+                <label className="block text-sm font-semibold text-slate-800 dark:text-slate-200">
+                  Target Group
+                </label>
+                <select
+                  aria-label="Target group"
+                  value={selectedCohortId}
+                  onChange={(e) => setSelectedCohortId(e.target.value)}
+                  className="w-full px-4 py-2.5 text-base min-h-11 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-[#002D72] dark:focus:ring-blue-500 transition cursor-pointer"
+                >
+                  {cohorts.map((c) => (
+                    <option key={c.id} value={c.id}>
+                      {getProperGroupName(c)}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              {isStaff ? (
+                <div className="space-y-1.5">
+                  <label className="block text-sm font-semibold text-slate-800 dark:text-slate-200">
+                    Who can see this post
+                  </label>
+                  <div className="grid grid-cols-3 gap-2">
+                    {(
+                      [
+                        ['FTD', 'FTD only'],
+                        ['AD', 'AD only'],
+                        ['BOTH', 'Both groups'],
+                      ] as [Audience, string][]
+                    ).map(([value, label]) => (
+                      <button
+                        key={value}
+                        type="button"
+                        onClick={() => setAudience(value)}
+                        className={`min-h-11 px-3 py-2.5 rounded-xl text-sm font-semibold border transition cursor-pointer ${
+                          audience === value
+                            ? 'bg-[#002D72] text-white border-[#002D72] dark:bg-blue-600 dark:border-blue-600'
+                            : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-300 dark:border-slate-700 hover:border-slate-400'
+                        }`}
+                      >
+                        {label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <></>
               )}
+
+              {/* Community Guidelines reminder */}
+              <GuidelinesReminder />
             </div>
-            <input
-              type="text"
-              value={title}
-              onChange={(e) => {
-                setTitle(e.target.value);
-                setSuggestionsDismissed(false);
-              }}
-              placeholder="e.g. Managing resistance when bathing"
-              className="w-full px-4 py-2.5 text-base rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-1 focus:ring-[#002D72] dark:focus:ring-blue-500 transition shadow-2xs"
-              required
-            />
+            <div className="min-w-0 space-y-5">
+              {/* Description Textarea */}
+              <div className="space-y-1.5">
+                <label className="block text-sm font-semibold text-slate-800 dark:text-slate-200">
+                  Details
+                </label>
+                <textarea
+                  aria-label="Details"
+                  spellCheck={true}
+                  minLength={5}
+                  maxLength={20000}
+                  rows={7}
+                  value={content}
+                  onChange={(e) => {
+                    setContent(e.target.value);
+                    setSuggestionsDismissed(false);
+                  }}
+                  placeholder="Share what is happening, what strategies you've tried, or what advice would be helpful..."
+                  className="w-full p-4 text-base rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-1 focus:ring-[#002D72] dark:focus:ring-blue-500 leading-relaxed font-sans transition shadow-2xs"
+                  required
+                />
+              </div>
 
-            {/* Single Unified in-flow matching discussions box under Title */}
-            {similarMatches.length > 0 && !suggestionsDismissed && (
-              <SimilarDiscussionsBox
-                matches={similarMatches}
-                onDismiss={() => setSuggestionsDismissed(true)}
-                onOpenDiscussion={onOpenDiscussion}
-                onPreview={(id) => setPreviewPostId(id)}
-              />
-            )}
-          </div>
-
-          {/* Description Textarea */}
-          <div className="space-y-1.5">
-            <label className="block text-sm font-semibold text-slate-800 dark:text-slate-200">
-              Details
-            </label>
-            <textarea
-              aria-label="Details"
-              rows={5}
-              value={content}
-              onChange={(e) => {
-                setContent(e.target.value);
-                setSuggestionsDismissed(false);
-              }}
-              placeholder="Share what is happening, what strategies you've tried, or what advice would be helpful..."
-              className="w-full p-4 text-base rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-1 focus:ring-[#002D72] dark:focus:ring-blue-500 leading-relaxed font-sans transition shadow-2xs"
-              required
-            />
-          </div>
-
-          <aside
-            aria-label="Try Care Companion before posting"
-            className="flex flex-col sm:flex-row sm:items-center gap-4 rounded-xl border border-blue-200 dark:border-blue-900 bg-blue-50/60 dark:bg-blue-950/30 p-4"
-          >
-            <div className="flex items-start gap-3 flex-1 min-w-0">
-              <MessageCircleHeart
-                aria-hidden="true"
-                className="w-6 h-6 shrink-0 text-[#002D72] dark:text-sky-400 mt-0.5"
-              />
-              <div className="space-y-1">
-                <h2 className="text-base font-semibold text-[#002D72] dark:text-sky-300">
-                  Before you post, try Care Companion
-                </h2>
-                <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                  Find guide pages and discussions that may help. Your post
-                  draft will stay here while you look.
-                </p>
+              {/* Clear, well-placed action button */}
+              <div className="pt-1">
+                <button
+                  type="submit"
+                  disabled={
+                    !title.trim() ||
+                    !isDiscussionTopic(topic) ||
+                    content.trim().length < 5 ||
+                    !selectedCohortId ||
+                    isSubmitting
+                  }
+                  className="w-full min-h-12 py-3 bg-[#002D72] hover:bg-blue-900 dark:bg-blue-600 dark:hover:bg-blue-500 disabled:bg-slate-300 dark:disabled:bg-slate-800 text-white rounded-xl text-base font-semibold transition flex items-center justify-center gap-2 shadow-xs cursor-pointer disabled:cursor-not-allowed"
+                >
+                  <Send className="w-4 h-4" />
+                  <span>
+                    {isSubmitting ? 'Submitting...' : 'Submit your question'}
+                  </span>
+                </button>
               </div>
             </div>
-            <button
-              type="button"
-              onClick={() =>
-                onOpenAssistant(
-                  [title.trim(), content.trim()]
-                    .filter(Boolean)
-                    .join(' — ')
-                    .replace(/\s+/g, ' '),
-                )
-              }
-              className="min-h-11 shrink-0 rounded-lg bg-[#002D72] dark:bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-900 dark:hover:bg-blue-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
-            >
-              Try Care Companion
-            </button>
-          </aside>
-
-          {/* Audience selection */}
-          <div className="space-y-1.5">
-            <label className="block text-sm font-semibold text-slate-800 dark:text-slate-200">
-              Target Group
-            </label>
-            <select
-              aria-label="Target group"
-              value={selectedCohortId}
-              onChange={(e) => setSelectedCohortId(e.target.value)}
-              className="w-full px-4 py-2.5 text-base min-h-11 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-[#002D72] dark:focus:ring-blue-500 transition cursor-pointer"
-            >
-              {cohorts.map((c) => (
-                <option key={c.id} value={c.id}>
-                  {getProperGroupName(c)}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          {isStaff ? (
-            <div className="space-y-1.5">
-              <label className="block text-sm font-semibold text-slate-800 dark:text-slate-200">
-                Who can see this post
-              </label>
-              <div className="grid grid-cols-3 gap-2">
-                {(
-                  [
-                    ['FTD', 'FTD only'],
-                    ['AD', 'AD only'],
-                    ['BOTH', 'Both groups'],
-                  ] as [Audience, string][]
-                ).map(([value, label]) => (
-                  <button
-                    key={value}
-                    type="button"
-                    onClick={() => setAudience(value)}
-                    className={`min-h-11 px-3 py-2.5 rounded-xl text-sm font-semibold border transition cursor-pointer ${
-                      audience === value
-                        ? 'bg-[#002D72] text-white border-[#002D72] dark:bg-blue-600 dark:border-blue-600'
-                        : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-300 dark:border-slate-700 hover:border-slate-400'
-                    }`}
-                  >
-                    {label}
-                  </button>
-                ))}
-              </div>
-            </div>
-          ) : (
-            <></>
-          )}
-
-          {/* Community Guidelines reminder */}
-          <GuidelinesReminder />
-
-          {/* Clear, well-placed action button */}
-          <div className="pt-1">
-            <button
-              type="submit"
-              disabled={!title.trim() || !content.trim() || isSubmitting}
-              className="w-full min-h-12 py-3 bg-[#002D72] hover:bg-blue-900 dark:bg-blue-600 dark:hover:bg-blue-500 disabled:bg-slate-300 dark:disabled:bg-slate-800 text-white rounded-xl text-base font-semibold transition flex items-center justify-center gap-2 shadow-xs cursor-pointer disabled:cursor-not-allowed"
-            >
-              <Send className="w-4 h-4" />
-              <span>{isSubmitting ? 'Submitting...' : 'Submit Question'}</span>
-            </button>
           </div>
         </form>
       )}

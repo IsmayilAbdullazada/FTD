@@ -26,3 +26,11 @@ Visual review used individual images and contact sheets under `/workspace/work/u
 - `clearance-check/`: 20 PNGs for account/queue/members/overview and controlled scroll-reset scans, with no findings.
 
 - `admin-preview/`: 4 PNGs and results for populated care-partner preview plus action reason validation.
+
+## Resumed pass
+
+- `integrated/`: 84 PNGs and 231 records after integrating main before PR #23 merge.
+- `pdf/`: 20 PNGs for invalid document, extracted PDF, save failure, approval and deletion; protected PDF retrieval checked separately. Reused existing bundled PDF in the isolated instance; no newly authored clinical content.
+- `replies/`: 32 PNGs for root pending/edit/save/cancel and nested pending/publish/remove confirmation/removal; all latest scans clear.
+
+These directories contain the latest reruns. The first invalid PDF/reply-edit captures were superseded; baseline findings are recorded in TEST_RESULTS rather than represented as retained before-images.

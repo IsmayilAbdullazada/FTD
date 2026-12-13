@@ -84,6 +84,7 @@ export function useGuideManagement({
   );
   const [editingGuideId, setEditingGuideId] = useState<string | null>(null);
   const [isUploadingGuide, setIsUploadingGuide] = useState(false);
+  const [uploadError, setUploadError] = useState<string | null>(null);
   const [isExtractingPdf, setIsExtractingPdf] = useState(false);
   const [extractedPdfStats, setExtractedPdfStats] = useState<{
     pages: number;
@@ -185,6 +186,7 @@ export function useGuideManagement({
   };
 
   const resetUploadModal = () => {
+    setUploadError(null);
     setShowUploadGuideModal(false);
     automaticDescription.current = '';
     setUploadMetadata({
@@ -207,6 +209,7 @@ export function useGuideManagement({
   };
 
   const handleOpenReviewModal = (guide: ChatbotGuideFile) => {
+    setUploadError(null);
     const existingTopic =
       guide.category === 'GUIDE'
         ? guide.topicTag
@@ -291,6 +294,7 @@ export function useGuideManagement({
   };
 
   const handleProcessFile = (file: File) => {
+    setUploadError(null);
     const isPdf =
       file.name.toLowerCase().endsWith('.pdf') ||
       file.type === 'application/pdf';
@@ -358,12 +362,11 @@ export function useGuideManagement({
           setTimeout(() => setActionSuccessNotice(null), 3500);
         } catch (err) {
           reportError('PDF extraction failed:', err);
-          setActionSuccessNotice(
+          setUploadError(
             err instanceof Error
               ? err.message
               : 'Could not upload the PDF. Please try again.',
           );
-          setTimeout(() => setActionSuccessNotice(null), 3500);
         } finally {
           setIsExtractingPdf(false);
         }
@@ -394,11 +397,16 @@ export function useGuideManagement({
           prev && prev.trim() ? prev : suggestGuideTitle(file.name, cleaned),
         );
       };
+      reader.onerror = () =>
+        setUploadError(
+          'Could not read the document. Choose another file and try again.',
+        );
       reader.readAsText(file);
     }
   };
 
   const handleTextChange = (text: string) => {
+    setUploadError(null);
     const words = text.trim().split(/\s+/).filter(Boolean).length;
     setUploadContent(text);
     fillDescriptionSuggestion(text, uploadTitle);
@@ -419,17 +427,17 @@ export function useGuideManagement({
   };
 
   const handleSaveGuide = async (statusToSet: 'DRAFT' | 'APPROVED') => {
+    setUploadError(null);
     if (!isGuideDescriptionValid(uploadMetadata.description)) {
-      setActionSuccessNotice(
+      setUploadError(
         'Add a short description of 20–240 characters before saving.',
       );
       return false;
     }
     if (!uploadCondition) {
-      setActionSuccessNotice(
+      setUploadError(
         'Please select a Target Condition (FTD, AD, or General) before saving.',
       );
-      setTimeout(() => setActionSuccessNotice(null), 3500);
       return;
     }
     if (!uploadTitle.trim() || isUploadingGuide) return;
@@ -495,10 +503,7 @@ export function useGuideManagement({
       return true;
     } catch (err) {
       reportError('Failed to save guide:', err);
-      setActionSuccessNotice(
-        'Could not save guide document. Please try again.',
-      );
-      setTimeout(() => setActionSuccessNotice(null), 4000);
+      setUploadError('Could not save guide document. Please try again.');
     } finally {
       setIsUploadingGuide(false);
     }
@@ -560,6 +565,7 @@ export function useGuideManagement({
     uploadPdfPreviewUrl,
     editingGuideId,
     isUploadingGuide,
+    uploadError,
     isExtractingPdf,
     extractedPdfStats,
     dragActive,

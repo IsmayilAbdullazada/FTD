@@ -40,6 +40,7 @@ export function GuideEditor({
         </p>
       )}
       <GuideUploadDialog
+        errorMessage={g.uploadError}
         textMode={
           textMode ||
           Boolean(

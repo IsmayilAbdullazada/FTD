@@ -7,6 +7,7 @@ import type {
 } from 'react';
 export interface GuideUploadDialogProps {
   isAdmin?: boolean;
+  errorMessage?: string | null;
   textMode?: boolean;
   textContent?: string;
   onTextChange?: (text: string) => void;

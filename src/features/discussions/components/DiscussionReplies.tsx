@@ -259,6 +259,7 @@ export function DiscussionReplies({
           {isEditingThis ? (
             <div className="space-y-2 pt-1">
               <textarea
+                aria-label="Edit reply text"
                 spellCheck={true}
                 rows={3}
                 value={editCommentText}

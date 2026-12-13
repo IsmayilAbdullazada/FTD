@@ -117,3 +117,20 @@ test('guide editing uses the same optional Topic dropdown for moderators and adm
     cleanup();
   }
 });
+
+test.each([false, true])(
+  'guide errors are announced inside the dialog (admin=%s)',
+  (isAdmin) => {
+    render(
+      <GuideUploadDialog
+        {...props}
+        isAdmin={isAdmin}
+        errorMessage="Could not upload the PDF. Choose another file."
+      />,
+    );
+    const dialog = screen.getByRole('dialog');
+    const alert = screen.getByRole('alert');
+    expect(dialog.contains(alert)).toBe(true);
+    expect(alert.textContent).toContain('Choose another file.');
+  },
+);

@@ -47,6 +47,14 @@ function PlainGuideUploadDialog(p: GuideUploadDialogProps) {
           </Button>
         </header>
         <div className="overflow-y-auto p-4 sm:p-6">
+          {p.errorMessage && (
+            <p
+              role="alert"
+              className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-900 dark:border-rose-900 dark:bg-rose-950 dark:text-rose-100"
+            >
+              {p.errorMessage}
+            </p>
+          )}
           <p className="mb-4 text-sm">
             Approved guides are visible to care partners in Guides.
           </p>

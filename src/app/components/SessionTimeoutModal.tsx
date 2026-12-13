@@ -144,7 +144,7 @@ export const SessionTimeoutModal: React.FC<SessionTimeoutModalProps> = ({
       aria-describedby="session-timeout-description"
       className="fixed inset-0 z-50 bg-slate-900/60 dark:bg-black/75 backdrop-blur-2xs flex items-center justify-center p-4 animate-in fade-in"
     >
-      <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 max-w-sm w-full p-6 text-center space-y-4 animate-in zoom-in-95">
+      <div className="max-h-[calc(100dvh-2rem)] overflow-y-auto bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 max-w-sm w-full p-6 text-center space-y-4 animate-in zoom-in-95">
         {/* Animated Warning Icon */}
         <div className="w-12 h-12 rounded-2xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/80 flex items-center justify-center mx-auto text-amber-600 dark:text-amber-400">
           <Clock className="w-6 h-6" />

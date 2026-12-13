@@ -66,7 +66,10 @@ for (const role of ['public', 'care', 'clinician', 'admin']) {
   for (const route of routes) {
     await page.goto(`${base}/?tab=${route}`);
     await page.locator(role === 'public' ? 'main' : 'header').waitFor();
-    await page.waitForTimeout(350);
+    await page.waitForLoadState('networkidle');
+    await page
+      .getByText('Loading...', { exact: true })
+      .waitFor({ state: 'hidden' });
     for (const width of [
       1920, 1440, 1366, 1280, 1024, 768, 430, 390, 360, 320,
     ]) {

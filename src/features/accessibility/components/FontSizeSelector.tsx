@@ -78,7 +78,7 @@ export function FontSizeSelector({
       {isOpen && (
         <div
           className="fixed left-3 right-3 top-28 md:absolute md:left-auto md:right-0 md:top-full z-50
-            mt-2 md:w-[280px] max-w-[calc(100vw-1.5rem)]
+            mt-2 md:w-[280px] max-w-[calc(100vw-1.5rem)] max-h-[calc(100dvh-8.5rem)] overflow-y-auto
             rounded-xl border border-slate-200
             bg-white p-4 shadow-lg
             dark:border-slate-700 dark:bg-slate-900"

@@ -68,6 +68,8 @@ export const UpdatesPage: React.FC<{ currentUser: CurrentUser }> = ({
 
   const [updates, setUpdates] = useState<ClinicUpdate[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
+  const [loadAttempt, setLoadAttempt] = useState(0);
   const [searchQuery, setSearchQuery] = useState('');
   const [categoryFilter, setCategoryFilter] = useState<'ALL' | UpdateCategory>(
     'ALL',
@@ -112,6 +114,8 @@ export const UpdatesPage: React.FC<{ currentUser: CurrentUser }> = ({
 
   useEffect(() => {
     let cancelled = false;
+    setLoading(true);
+    setLoadError(false);
     contentApi
       .getUpdates()
       .then((data) => {
@@ -119,11 +123,7 @@ export const UpdatesPage: React.FC<{ currentUser: CurrentUser }> = ({
       })
       .catch((err) => {
         reportError('Failed to load updates:', err);
-        if (!cancelled)
-          showToast(
-            'Could not load updates. Please refresh the page.',
-            'error',
-          );
+        if (!cancelled) setLoadError(true);
       })
       .finally(() => {
         if (!cancelled) setLoading(false);
@@ -131,7 +131,7 @@ export const UpdatesPage: React.FC<{ currentUser: CurrentUser }> = ({
     return () => {
       cancelled = true;
     };
-  }, [currentUser.id]);
+  }, [currentUser.id, loadAttempt]);
 
   const filtered = updates.filter((u) => {
     const q = searchQuery.toLowerCase();
@@ -285,8 +285,28 @@ export const UpdatesPage: React.FC<{ currentUser: CurrentUser }> = ({
       </div>
 
       {/* List */}
-      {loading ? (
-        <div className="py-20 text-center text-slate-600 dark:text-slate-400 text-sm">
+      {loadError ? (
+        <div
+          role="alert"
+          className="rounded-2xl border border-rose-200 bg-rose-50 p-6 text-rose-900 dark:border-rose-900 dark:bg-rose-950 dark:text-rose-100"
+        >
+          <h2 className="font-semibold">Updates could not be loaded</h2>
+          <p className="mt-1 text-sm">
+            Please try again to see the latest updates.
+          </p>
+          <button
+            type="button"
+            onClick={() => setLoadAttempt((value) => value + 1)}
+            className="mt-3 min-h-11 rounded-xl border border-current px-4 text-sm font-semibold"
+          >
+            Try again
+          </button>
+        </div>
+      ) : loading ? (
+        <div
+          role="status"
+          className="py-20 text-center text-slate-600 dark:text-slate-400 text-sm"
+        >
           Loading updates...
         </div>
       ) : filtered.length === 0 ? (
@@ -309,7 +329,7 @@ export const UpdatesPage: React.FC<{ currentUser: CurrentUser }> = ({
                 className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 space-y-3 hover:border-slate-300 dark:hover:border-slate-700 hover:shadow-xs transition-all cursor-pointer flex flex-col justify-between group text-left"
               >
                 <div className="space-y-2">
-                  <div className="flex items-center gap-2 min-w-0">
+                  <div className="flex flex-wrap items-center gap-2 min-w-0">
                     <span
                       className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md border text-[11px] font-semibold ${meta.badge}`}
                     >
@@ -342,7 +362,16 @@ export const UpdatesPage: React.FC<{ currentUser: CurrentUser }> = ({
                   </div>
 
                   <h3 className="font-serif font-semibold text-lg sm:text-xl text-slate-900 dark:text-white leading-snug group-hover:text-[#002D72] dark:group-hover:text-blue-400 transition">
-                    {u.title}
+                    <button
+                      type="button"
+                      className="text-left rounded-sm cursor-pointer"
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        setActive(u);
+                      }}
+                    >
+                      {u.title}
+                    </button>
                   </h3>
                   <p className="text-sm sm:text-[15px] text-slate-600 dark:text-slate-300 line-clamp-3 leading-relaxed font-sans">
                     {u.summary}

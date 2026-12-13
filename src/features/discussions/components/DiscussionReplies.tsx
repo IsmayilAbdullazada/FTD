@@ -247,7 +247,7 @@ export function DiscussionReplies({
                 </span>
               )}
             </div>
-            <span className="text-xs text-slate-400 dark:text-slate-500">
+            <span className="text-xs text-slate-600 dark:text-slate-400">
               {new Date(comm.createdAt).toLocaleDateString([], {
                 month: 'short',
                 day: 'numeric',
@@ -425,7 +425,7 @@ export function DiscussionReplies({
         )}
 
         {loadingComments ? (
-          <div className="py-10 text-center text-slate-400 dark:text-slate-500 text-sm">
+          <div className="py-10 text-center text-slate-600 dark:text-slate-400 text-sm">
             Loading replies...
           </div>
         ) : comments.length === 0 ? (
@@ -433,7 +433,7 @@ export function DiscussionReplies({
             <p className="font-medium text-slate-700 dark:text-slate-300">
               No replies yet.
             </p>
-            <p className="text-slate-400 dark:text-slate-500 text-xs sm:text-sm">
+            <p className="text-slate-600 dark:text-slate-400 text-xs sm:text-sm">
               Be the first to share your experience or practical advice.
             </p>
           </div>

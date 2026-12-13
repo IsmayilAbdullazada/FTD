@@ -27,7 +27,8 @@
     "release:package": "npm run verify && npm run build && node scripts/package-release.mjs",
     "test:release": "node --test scripts/tests/*.test.mjs",
     "verify": "npm run typecheck && npm run lint && npm run format:check && npm test && npm run test:release",
-    "test:list": "vitest list --filesOnly"
+    "test:list": "vitest list --filesOnly",
+    "test:ui-audit": "node scripts/ui-audit.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.546.0",
@@ -36,6 +37,7 @@
     "react-markdown": "^10.1.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^10.0.1",
     "@tailwindcss/vite": "^4.3.3",
     "@testing-library/dom": "^10.4.2",
@@ -47,6 +49,7 @@
     "eslint": "^10.15.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "jsdom": "^31.0.1",
+    "playwright": "^1.66.0",
     "prettier": "^3.10.1",
     "tailwindcss": "^4.3.3",
     "typescript": "~6.0.0",

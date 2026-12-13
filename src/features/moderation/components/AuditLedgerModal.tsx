@@ -102,7 +102,7 @@ export const AuditLedgerModal: React.FC<AuditLedgerModalProps> = ({
           className="p-5 overflow-y-auto flex-1 divide-y divide-slate-100 dark:divide-slate-800 text-sm"
         >
           {loading ? (
-            <div className="text-center py-12 text-slate-400 dark:text-slate-500">
+            <div className="text-center py-12 text-slate-600 dark:text-slate-400">
               Loading audit records...
             </div>
           ) : error ? (
@@ -123,7 +123,7 @@ export const AuditLedgerModal: React.FC<AuditLedgerModalProps> = ({
               </button>
             </div>
           ) : events.length === 0 ? (
-            <div className="text-center py-12 text-slate-400 dark:text-slate-500">
+            <div className="text-center py-12 text-slate-600 dark:text-slate-400">
               No audit events recorded yet.
             </div>
           ) : (

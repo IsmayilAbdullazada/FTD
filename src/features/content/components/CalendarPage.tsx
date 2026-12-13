@@ -68,6 +68,9 @@ export const CalendarPage: React.FC<{ currentUser: CurrentUser }> = ({
     currentUser.role === 'SYSTEM_ADMIN';
 
   const today = new Date();
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
+  const [loadAttempt, setLoadAttempt] = useState(0);
   const [events, setEvents] = useState<CalendarEvent[]>([]);
   const [viewDate, setViewDate] = useState(
     new Date(today.getFullYear(), today.getMonth(), 1),
@@ -98,17 +101,17 @@ export const CalendarPage: React.FC<{ currentUser: CurrentUser }> = ({
 
   useEffect(() => {
     let cancelled = false;
+    setLoading(true);
+    setLoadError(false);
     const loadEvents = async () => {
       try {
         const data = await contentApi.getEvents();
         if (!cancelled) setEvents(data);
       } catch (err) {
         reportError('Failed to load calendar events:', err);
-        if (!cancelled)
-          showToast(
-            'Could not load calendar events. Please refresh the page.',
-            'error',
-          );
+        if (!cancelled) setLoadError(true);
+      } finally {
+        if (!cancelled) setLoading(false);
       }
     };
     loadEvents();
@@ -116,7 +119,7 @@ export const CalendarPage: React.FC<{ currentUser: CurrentUser }> = ({
     return () => {
       cancelled = true;
     };
-  }, [currentUser.id]);
+  }, [currentUser.id, loadAttempt]);
 
   const eventsByDay = useMemo(() => {
     const map: Record<string, CalendarEvent[]> = {};
@@ -245,6 +248,24 @@ export const CalendarPage: React.FC<{ currentUser: CurrentUser }> = ({
         )}
       </div>
 
+      {loadError && (
+        <div
+          role="alert"
+          className="rounded-2xl border border-rose-200 bg-rose-50 p-5 text-rose-900 dark:border-rose-900 dark:bg-rose-950 dark:text-rose-100"
+        >
+          <h2 className="font-semibold">Events could not be loaded</h2>
+          <p className="mt-1 text-sm">
+            Please try again to see scheduled events.
+          </p>
+          <button
+            type="button"
+            className="mt-3 min-h-11 rounded-xl border border-current px-4 text-sm font-semibold"
+            onClick={() => setLoadAttempt((value) => value + 1)}
+          >
+            Try again
+          </button>
+        </div>
+      )}
       {toast && (
         <div
           role={toastTone === 'error' ? 'alert' : 'status'}
@@ -317,6 +338,9 @@ export const CalendarPage: React.FC<{ currentUser: CurrentUser }> = ({
             return (
               <button
                 key={i}
+                aria-label={`${d.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}, ${dayEvents.length} ${dayEvents.length === 1 ? 'event' : 'events'}`}
+                aria-pressed={isSelected}
+                aria-current={isToday ? 'date' : undefined}
                 onClick={() => setSelectedKey(isSelected ? null : key)}
                 className={`min-h-14 sm:min-h-24 p-1 sm:p-1.5 border-b border-r border-slate-100 dark:border-slate-800/80 text-left flex flex-col gap-1 transition hover:bg-slate-50 dark:hover:bg-slate-800/50 cursor-pointer ${
                   inMonth
@@ -337,7 +361,7 @@ export const CalendarPage: React.FC<{ currentUser: CurrentUser }> = ({
                 </span>
 
                 {/* Desktop: labeled chips */}
-                <div className="hidden sm:flex flex-col gap-0.5">
+                <div className="hidden sm:flex min-w-0 w-full flex-col gap-0.5">
                   {dayEvents.slice(0, 2).map((ev) => (
                     <span
                       key={ev.id}
@@ -400,7 +424,14 @@ export const CalendarPage: React.FC<{ currentUser: CurrentUser }> = ({
           )}
         </div>
 
-        {listEvents.length === 0 ? (
+        {loading ? (
+          <p
+            role="status"
+            className="rounded-xl border border-slate-200 bg-white p-6 text-sm dark:border-slate-800 dark:bg-slate-900"
+          >
+            Loading events…
+          </p>
+        ) : loadError ? null : listEvents.length === 0 ? (
           <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-8 text-center text-sm text-slate-500 dark:text-slate-400">
             No events {selectedKey ? 'on this day' : 'this month'}.
           </div>
@@ -414,7 +445,7 @@ export const CalendarPage: React.FC<{ currentUser: CurrentUser }> = ({
                 className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 sm:p-5 flex gap-4"
               >
                 <div className="text-center w-12 shrink-0">
-                  <div className="text-[11px] font-semibold text-slate-400 dark:text-slate-500 uppercase">
+                  <div className="text-[11px] font-semibold text-slate-600 dark:text-slate-400 uppercase">
                     {d.toLocaleString('en-US', { month: 'short' })}
                   </div>
                   <div className="text-2xl font-bold text-[#002D72] dark:text-blue-400 leading-none mt-0.5">
@@ -536,7 +567,7 @@ export const CalendarPage: React.FC<{ currentUser: CurrentUser }> = ({
                   {Intl.DateTimeFormat().resolvedOptions().timeZone})
                 </label>
                 <input
-                  aria-label="Event Date and Time ( )"
+                  aria-label="Event Date and Time"
                   type="datetime-local"
                   className={inputCls}
                   value={form.startsAt}

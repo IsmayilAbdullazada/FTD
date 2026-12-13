@@ -18,7 +18,7 @@ export function Footer(_props: FooterProps) {
       >
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
           <div className="grid gap-5 lg:grid-cols-2 lg:gap-10">
-            <div className="flex items-start gap-4 sm:gap-5 min-w-0">
+            <div className="flex flex-wrap items-start gap-4 sm:gap-5 min-w-0">
               <img
                 src="/website_logo.png"
                 alt="Hopkins Care Partner Connect logo"
@@ -26,7 +26,7 @@ export function Footer(_props: FooterProps) {
                 height={96}
                 className="h-18 w-18 sm:h-24 sm:w-24 object-contain shrink-0"
               />
-              <div className="space-y-2 min-w-0">
+              <div className="space-y-2 min-w-0 flex-1 basis-48">
                 <p className="text-lg leading-snug font-semibold text-white">
                   Hopkins Care Partner Connect
                 </p>

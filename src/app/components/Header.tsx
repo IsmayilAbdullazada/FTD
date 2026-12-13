@@ -1,5 +1,5 @@
 import { CLINIC_NAME } from '@/shared/lib/siteContent';
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import {
   Shield,
   MessageSquare,
@@ -63,16 +63,9 @@ export const Header: React.FC<HeaderProps> = ({
   const callDialogRef = useDialogFocus(showCallMenu, () =>
     setShowCallMenu(false),
   );
-  useEffect(() => {
-    if (!showPersonaMenu) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        setShowPersonaMenu(false);
-      }
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [showPersonaMenu]);
+  const accountDialogRef = useDialogFocus(showPersonaMenu, () =>
+    setShowPersonaMenu(false),
+  );
   const unreadCount = notifications.filter((n) => !n.read).length;
   const reviewAlertsCount = isClinician ? pendingTriageCount : 0;
   const totalNotificationBadge = unreadCount + reviewAlertsCount;
@@ -81,9 +74,9 @@ export const Header: React.FC<HeaderProps> = ({
     <>
       {/* MODERN MINIMALIST NAVBAR (Responsive on Mobile, Tablet & Desktop) */}
       <header className="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-colors w-full">
-        <div className="w-full px-2 sm:px-3 md:px-4 lg:px-4 xl:px-5 h-16 flex items-center justify-between gap-1.5 sm:gap-2 lg:gap-3 flex-nowrap">
+        <div className="w-full px-2 sm:px-3 md:px-4 lg:px-4 xl:px-5 min-h-16 py-2 md:py-0 flex flex-wrap items-center justify-between gap-2 lg:gap-3">
           {/* LEFT: Institutional Logo + Standard Left-Aligned Navigation */}
-          <div className="flex items-center gap-1.5 sm:gap-2 lg:gap-2.5 xl:gap-3.5 min-w-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 lg:gap-2.5 xl:gap-3.5 min-w-0 max-w-full shrink-0 flex-wrap w-full md:w-auto">
             {/* Branding - Responsive title avoids mobile & tablet overflow */}
             <button
               onClick={() =>
@@ -114,11 +107,15 @@ export const Header: React.FC<HeaderProps> = ({
             <div className="hidden xl:block h-5 w-px bg-slate-200 dark:bg-slate-800 shrink-0" />
 
             {/* Standard Desktop Navigation Links (>= 1280px only; Mobile & Tablet portrait/landscape use bottom bar) */}
-            <nav className="hidden xl:flex items-center gap-1 xl:gap-1.5 shrink-0">
+            <nav
+              aria-label="Primary navigation"
+              className="hidden xl:flex flex-wrap items-center gap-1 xl:gap-1.5 min-w-0 max-w-full"
+            >
               {/* Clinician / CS Admin Dashboard */}
               {(isClinician || isAdmin) && (
                 <button
                   onClick={() => setActiveTab('moderation')}
+                  aria-current={activeTab === 'moderation' ? 'page' : undefined}
                   className={`px-2.5 lg:px-3 py-2 rounded-lg text-sm font-semibold flex items-center gap-1.5 transition whitespace-nowrap shrink-0 cursor-pointer min-h-11 ${
                     activeTab === 'moderation'
                       ? 'bg-blue-50 dark:bg-blue-950/60 text-[#002D72] dark:text-blue-400'
@@ -137,6 +134,7 @@ export const Header: React.FC<HeaderProps> = ({
 
               <button
                 onClick={() => setActiveTab('feed')}
+                aria-current={activeTab === 'feed' ? 'page' : undefined}
                 className={`px-2.5 lg:px-3 py-2 rounded-lg text-sm font-semibold flex items-center gap-1.5 transition whitespace-nowrap shrink-0 cursor-pointer min-h-11 ${
                   activeTab === 'feed'
                     ? 'bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white'
@@ -149,6 +147,7 @@ export const Header: React.FC<HeaderProps> = ({
 
               <button
                 onClick={() => setActiveTab('knowledge')}
+                aria-current={activeTab === 'knowledge' ? 'page' : undefined}
                 className={`px-2.5 lg:px-3 py-2 rounded-lg text-sm font-semibold flex items-center gap-1.5 transition whitespace-nowrap shrink-0 cursor-pointer min-h-11 ${
                   activeTab === 'knowledge'
                     ? 'bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white'
@@ -161,6 +160,7 @@ export const Header: React.FC<HeaderProps> = ({
 
               <button
                 onClick={() => setActiveTab('updates')}
+                aria-current={activeTab === 'updates' ? 'page' : undefined}
                 className={`px-2.5 lg:px-3 py-2 rounded-lg text-sm font-semibold flex items-center gap-1.5 transition whitespace-nowrap shrink-0 cursor-pointer min-h-11 ${
                   activeTab === 'updates'
                     ? 'bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white'
@@ -173,6 +173,7 @@ export const Header: React.FC<HeaderProps> = ({
 
               <button
                 onClick={() => setActiveTab('calendar')}
+                aria-current={activeTab === 'calendar' ? 'page' : undefined}
                 className={`px-2.5 lg:px-3 py-2 rounded-lg text-sm font-semibold flex items-center gap-1.5 transition whitespace-nowrap shrink-0 cursor-pointer min-h-11 ${
                   activeTab === 'calendar'
                     ? 'bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white'
@@ -186,7 +187,7 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
 
           {/* RIGHT: Quick Clinic Contact, Theme Toggle, Notification Center & User Profile */}
-          <div className="flex items-center gap-1 sm:gap-1.5 lg:gap-2 shrink-0 z-10 relative">
+          <div className="flex items-center gap-1 sm:gap-1.5 lg:gap-2 shrink-0 z-10 relative w-full md:w-auto max-w-full flex-wrap justify-between md:justify-end">
             {/* Direct Clinic Phone Contact Button */}
             <div className="relative shrink-0">
               <button
@@ -261,7 +262,7 @@ export const Header: React.FC<HeaderProps> = ({
                 onClick={() => setShowPersonaMenu(!showPersonaMenu)}
                 aria-label="Account menu"
                 aria-expanded={showPersonaMenu}
-                aria-haspopup="menu"
+                aria-haspopup="dialog"
                 className="flex items-center gap-1 sm:gap-1.5 p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition text-sm border border-transparent hover:border-slate-200 dark:hover:border-slate-700 shrink-0 cursor-pointer"
                 title="Account and appearance"
               >
@@ -294,9 +295,24 @@ export const Header: React.FC<HeaderProps> = ({
                     onClick={() => setShowPersonaMenu(false)}
                   />
 
-                  <div className="absolute right-0 mt-2 w-72 sm:w-80 bg-white dark:bg-slate-900 rounded-xl shadow-xl border border-slate-200 dark:border-slate-700 overflow-hidden z-50 text-sm animate-in fade-in zoom-in-95">
+                  <div
+                    ref={accountDialogRef}
+                    role="dialog"
+                    aria-modal="true"
+                    aria-label="Account and appearance"
+                    tabIndex={-1}
+                    className="fixed left-3 right-3 top-28 md:absolute md:left-auto md:top-full md:right-0 mt-2 md:w-80 max-h-[70dvh] overflow-y-auto bg-white dark:bg-slate-900 rounded-xl shadow-xl border border-slate-200 dark:border-slate-700 z-50 text-sm animate-in fade-in zoom-in-95"
+                  >
                     {/* Signed-in User Summary */}
-                    <div className="px-4 py-3">
+                    <div className="px-4 py-3 relative pr-14">
+                      <button
+                        type="button"
+                        aria-label="Close account menu"
+                        onClick={() => setShowPersonaMenu(false)}
+                        className="absolute top-2 right-2 min-h-11 min-w-11 flex items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
+                      >
+                        <X className="w-4 h-4" />
+                      </button>
                       <div className="font-semibold text-slate-900 dark:text-white text-base truncate">
                         {currentUser.firstName} {currentUser.lastName}
                       </div>
@@ -379,7 +395,7 @@ export const Header: React.FC<HeaderProps> = ({
                           className={`px-2.5 py-1 rounded-md text-xs font-medium flex items-center gap-1 transition cursor-pointer ${
                             theme === 'light'
                               ? 'bg-white text-slate-900 shadow-2xs font-semibold'
-                              : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
+                              : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
                           }`}
                           title="Light Mode"
                         >
@@ -394,7 +410,7 @@ export const Header: React.FC<HeaderProps> = ({
                           className={`px-2.5 py-1 rounded-md text-xs font-medium flex items-center gap-1 transition cursor-pointer ${
                             theme === 'dark'
                               ? 'bg-slate-700 text-white shadow-2xs font-semibold'
-                              : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
+                              : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
                           }`}
                           title="Dark Mode"
                         >
@@ -475,7 +491,10 @@ export const Header: React.FC<HeaderProps> = ({
       </header>
 
       {/* MOBILE & TABLET BOTTOM NAVIGATION BAR (Covers Mobile, Portrait Tablet & Landscape Tablet < 1280px) */}
-      <nav className="xl:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/98 dark:bg-slate-900/98 backdrop-blur-md border-t border-slate-200/90 dark:border-slate-800 shadow-[0_-8px_24px_rgba(0,0,0,0.1)] dark:shadow-[0_-8px_24px_rgba(0,0,0,0.5)] safe-bottom transition-colors">
+      <nav
+        aria-label="Primary navigation"
+        className="xl:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/98 dark:bg-slate-900/98 backdrop-blur-md border-t border-slate-200/90 dark:border-slate-800 shadow-[0_-8px_24px_rgba(0,0,0,0.1)] dark:shadow-[0_-8px_24px_rgba(0,0,0,0.5)] safe-bottom transition-colors"
+      >
         <div className="max-w-md sm:max-w-xl md:max-w-2xl lg:max-w-3xl mx-auto flex items-center justify-between h-16 px-1 sm:px-3 lg:px-6 relative">
           {/* Left Navigation Group (Discussions & Guides, plus Dashboard if Clinician) */}
           <div
@@ -485,6 +504,8 @@ export const Header: React.FC<HeaderProps> = ({
               <button
                 type="button"
                 onClick={() => setActiveTab('moderation')}
+                aria-label="Dashboard"
+                aria-current={activeTab === 'moderation' ? 'page' : undefined}
                 className={`flex flex-col items-center justify-center py-1.5 transition relative cursor-pointer min-w-0 flex-1 min-h-12 ${
                   activeTab === 'moderation'
                     ? 'text-[#002D72] dark:text-blue-400 font-semibold'
@@ -500,7 +521,8 @@ export const Header: React.FC<HeaderProps> = ({
                   )}
                 </div>
                 <span className="text-[11px] font-medium mt-0.5 whitespace-nowrap">
-                  Dashboard
+                  <span className="sm:hidden">Review</span>
+                  <span className="hidden sm:inline">Dashboard</span>
                 </span>
               </button>
             )}
@@ -508,6 +530,8 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               type="button"
               onClick={() => setActiveTab('feed')}
+              aria-label="Discussions"
+              aria-current={activeTab === 'feed' ? 'page' : undefined}
               className={`flex flex-col items-center justify-center py-1.5 transition cursor-pointer min-w-0 flex-1 min-h-12 ${
                 activeTab === 'feed'
                   ? 'text-[#002D72] dark:text-blue-400 font-semibold'
@@ -516,13 +540,15 @@ export const Header: React.FC<HeaderProps> = ({
             >
               <MessageSquare className="w-5 h-5" />
               <span className="text-[11px] font-medium mt-0.5 whitespace-nowrap">
-                Discussions
+                <span className="sm:hidden">Posts</span>
+                <span className="hidden sm:inline">Discussions</span>
               </span>
             </button>
 
             <button
               type="button"
               onClick={() => setActiveTab('knowledge')}
+              aria-current={activeTab === 'knowledge' ? 'page' : undefined}
               className={`flex flex-col items-center justify-center py-1.5 transition cursor-pointer min-w-0 flex-1 min-h-12 ${
                 activeTab === 'knowledge'
                   ? 'text-[#002D72] dark:text-blue-400 font-semibold'
@@ -541,6 +567,7 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               type="button"
               onClick={() => setActiveTab('compose')}
+              aria-current={activeTab === 'compose' ? 'page' : undefined}
               aria-label="New Post"
               title="Create New Post"
               className={`-mt-6 w-13 h-13 rounded-full flex items-center justify-center text-white ring-4 ring-white dark:ring-slate-900 shadow-[0_8px_20px_rgba(0,45,114,0.32)] dark:shadow-[0_8px_20px_rgba(0,0,0,0.65)] active:scale-90 hover:scale-105 transition-all duration-200 cursor-pointer ${
@@ -560,6 +587,7 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               type="button"
               onClick={() => setActiveTab('updates')}
+              aria-current={activeTab === 'updates' ? 'page' : undefined}
               className={`flex flex-col items-center justify-center py-1.5 transition cursor-pointer min-w-0 flex-1 min-h-12 ${
                 activeTab === 'updates'
                   ? 'text-[#002D72] dark:text-blue-400 font-semibold'
@@ -575,6 +603,7 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               type="button"
               onClick={() => setActiveTab('calendar')}
+              aria-current={activeTab === 'calendar' ? 'page' : undefined}
               className={`flex flex-col items-center justify-center py-1.5 transition cursor-pointer min-w-0 flex-1 min-h-12 ${
                 activeTab === 'calendar'
                   ? 'text-[#002D72] dark:text-blue-400 font-semibold'
@@ -624,7 +653,7 @@ export const Header: React.FC<HeaderProps> = ({
               <button
                 type="button"
                 onClick={() => setShowCallMenu(false)}
-                className="p-1.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer"
+                className="min-h-11 min-w-11 flex items-center justify-center p-1.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer"
                 aria-label="Close dialog"
               >
                 <X className="w-4 h-4" />

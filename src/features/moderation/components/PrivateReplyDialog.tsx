@@ -95,7 +95,7 @@ export function PrivateReplyDialog({
 
             {/* Post Snippet */}
             <div className="p-3.5 bg-slate-50 dark:bg-slate-850 rounded-xl border border-slate-200 dark:border-slate-750 text-sm space-y-1">
-              <span className="text-xs uppercase font-bold text-slate-400 tracking-wider">
+              <span className="text-xs uppercase font-bold text-slate-600 dark:text-slate-400 tracking-wider">
                 Regarding Post
               </span>
               <div className="font-semibold text-slate-900 dark:text-white line-clamp-1">

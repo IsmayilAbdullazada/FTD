@@ -59,7 +59,7 @@ export function CohortsTab({
           <span className="font-semibold text-slate-700 dark:text-slate-300">
             All Groups ({cohorts.length})
           </span>
-          <span className="text-xs sm:text-sm text-slate-400 dark:text-slate-500">
+          <span className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
             Click a card to filter members
           </span>
         </div>

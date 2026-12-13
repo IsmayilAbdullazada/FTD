@@ -48,3 +48,6 @@ Thumbs.db
 
 # Local migration experiments
 app/src/db/migrations/*_probe_*.sql
+
+# Local browser audit evidence (synthetic sessions; never production assets)
+/work/ui-audit/

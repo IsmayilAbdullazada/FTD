@@ -1,0 +1,2354 @@
+[
+  {
+    "id": "light-1920x1080",
+    "engine": "chromium",
+    "mode": "light",
+    "width": 1920,
+    "height": 1080,
+    "checks": [
+      {
+        "name": "request",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "request-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "request-success",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "context-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "context-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-form",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-success",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "abandoned-return",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "expired",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "intake",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "intake-validation",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      }
+    ],
+    "forgotCalls": 4,
+    "contextCalls": 9,
+    "resetCalls": 4,
+    "abandonedReturn": true,
+    "lateResponseIgnored": true,
+    "lateEmailIgnored": true,
+    "lateResetIgnored": true,
+    "tokenRemoved": true,
+    "profileRequired": true,
+    "validation": true,
+    "success": true
+  },
+  {
+    "id": "light-1440x900",
+    "engine": "chromium",
+    "mode": "light",
+    "width": 1440,
+    "height": 900,
+    "checks": [
+      {
+        "name": "request",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "request-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "request-success",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "context-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "context-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-form",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-success",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "abandoned-return",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "expired",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "intake",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "intake-validation",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      }
+    ],
+    "forgotCalls": 4,
+    "contextCalls": 9,
+    "resetCalls": 4,
+    "abandonedReturn": true,
+    "lateResponseIgnored": true,
+    "lateEmailIgnored": true,
+    "lateResetIgnored": true,
+    "tokenRemoved": true,
+    "profileRequired": true,
+    "validation": true,
+    "success": true
+  },
+  {
+    "id": "light-1366x768",
+    "engine": "chromium",
+    "mode": "light",
+    "width": 1366,
+    "height": 768,
+    "checks": [
+      {
+        "name": "request",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "request-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "request-success",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "context-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "context-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-form",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-success",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "abandoned-return",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "expired",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "intake",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "intake-validation",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      }
+    ],
+    "forgotCalls": 4,
+    "contextCalls": 9,
+    "resetCalls": 4,
+    "abandonedReturn": true,
+    "lateResponseIgnored": true,
+    "lateEmailIgnored": true,
+    "lateResetIgnored": true,
+    "tokenRemoved": true,
+    "profileRequired": true,
+    "validation": true,
+    "success": true
+  },
+  {
+    "id": "light-1280x720",
+    "engine": "chromium",
+    "mode": "light",
+    "width": 1280,
+    "height": 720,
+    "checks": [
+      {
+        "name": "request",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "request-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "request-success",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "context-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "context-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-form",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-success",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "abandoned-return",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "expired",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "intake",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "intake-validation",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      }
+    ],
+    "forgotCalls": 4,
+    "contextCalls": 9,
+    "resetCalls": 4,
+    "abandonedReturn": true,
+    "lateResponseIgnored": true,
+    "lateEmailIgnored": true,
+    "lateResetIgnored": true,
+    "tokenRemoved": true,
+    "profileRequired": true,
+    "validation": true,
+    "success": true
+  },
+  {
+    "id": "light-1024x768",
+    "engine": "chromium",
+    "mode": "light",
+    "width": 1024,
+    "height": 768,
+    "checks": [
+      {
+        "name": "request",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "request-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "request-success",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "context-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "context-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-form",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-success",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "abandoned-return",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "expired",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "intake",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "intake-validation",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      }
+    ],
+    "forgotCalls": 4,
+    "contextCalls": 9,
+    "resetCalls": 4,
+    "abandonedReturn": true,
+    "lateResponseIgnored": true,
+    "lateEmailIgnored": true,
+    "lateResetIgnored": true,
+    "tokenRemoved": true,
+    "profileRequired": true,
+    "validation": true,
+    "success": true
+  },
+  {
+    "id": "light-768x1024",
+    "engine": "chromium",
+    "mode": "light",
+    "width": 768,
+    "height": 1024,
+    "checks": [
+      {
+        "name": "request",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "request-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "request-success",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "context-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "context-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-form",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-success",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "abandoned-return",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "expired",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "intake",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "intake-validation",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      }
+    ],
+    "forgotCalls": 4,
+    "contextCalls": 9,
+    "resetCalls": 4,
+    "abandonedReturn": true,
+    "lateResponseIgnored": true,
+    "lateEmailIgnored": true,
+    "lateResetIgnored": true,
+    "tokenRemoved": true,
+    "profileRequired": true,
+    "validation": true,
+    "success": true
+  },
+  {
+    "id": "light-430x932",
+    "engine": "chromium",
+    "mode": "light",
+    "width": 430,
+    "height": 932,
+    "checks": [
+      {
+        "name": "request",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "request-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "request-success",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "context-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "context-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-form",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-success",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "abandoned-return",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "expired",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "intake",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "intake-validation",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      }
+    ],
+    "forgotCalls": 4,
+    "contextCalls": 9,
+    "resetCalls": 4,
+    "abandonedReturn": true,
+    "lateResponseIgnored": true,
+    "lateEmailIgnored": true,
+    "lateResetIgnored": true,
+    "tokenRemoved": true,
+    "profileRequired": true,
+    "validation": true,
+    "success": true
+  },
+  {
+    "id": "light-390x844",
+    "engine": "chromium",
+    "mode": "light",
+    "width": 390,
+    "height": 844,
+    "checks": [
+      {
+        "name": "request",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "request-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "request-success",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "context-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "context-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-form",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-success",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "abandoned-return",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "expired",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "intake",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "intake-validation",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      }
+    ],
+    "forgotCalls": 4,
+    "contextCalls": 9,
+    "resetCalls": 4,
+    "abandonedReturn": true,
+    "lateResponseIgnored": true,
+    "lateEmailIgnored": true,
+    "lateResetIgnored": true,
+    "tokenRemoved": true,
+    "profileRequired": true,
+    "validation": true,
+    "success": true
+  },
+  {
+    "id": "light-360x800",
+    "engine": "chromium",
+    "mode": "light",
+    "width": 360,
+    "height": 800,
+    "checks": [
+      {
+        "name": "request",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "request-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "request-success",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "context-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "context-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-form",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-success",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "abandoned-return",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "expired",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "intake",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "intake-validation",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      }
+    ],
+    "forgotCalls": 4,
+    "contextCalls": 9,
+    "resetCalls": 4,
+    "abandonedReturn": true,
+    "lateResponseIgnored": true,
+    "lateEmailIgnored": true,
+    "lateResetIgnored": true,
+    "tokenRemoved": true,
+    "profileRequired": true,
+    "validation": true,
+    "success": true
+  },
+  {
+    "id": "light-320x568",
+    "engine": "chromium",
+    "mode": "light",
+    "width": 320,
+    "height": 568,
+    "checks": [
+      {
+        "name": "request",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "request-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "request-success",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "context-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "context-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-form",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-success",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "abandoned-return",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "expired",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "intake",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "intake-validation",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      }
+    ],
+    "forgotCalls": 4,
+    "contextCalls": 9,
+    "resetCalls": 4,
+    "abandonedReturn": true,
+    "lateResponseIgnored": true,
+    "lateEmailIgnored": true,
+    "lateResetIgnored": true,
+    "tokenRemoved": true,
+    "profileRequired": true,
+    "validation": true,
+    "success": true
+  },
+  {
+    "id": "light-844x390",
+    "engine": "chromium",
+    "mode": "light",
+    "width": 844,
+    "height": 390,
+    "checks": [
+      {
+        "name": "request",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "request-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "request-success",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "context-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "context-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-form",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-success",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "abandoned-return",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "expired",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "intake",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "intake-validation",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      }
+    ],
+    "forgotCalls": 4,
+    "contextCalls": 9,
+    "resetCalls": 4,
+    "abandonedReturn": true,
+    "lateResponseIgnored": true,
+    "lateEmailIgnored": true,
+    "lateResetIgnored": true,
+    "tokenRemoved": true,
+    "profileRequired": true,
+    "validation": true,
+    "success": true
+  },
+  {
+    "id": "light-568x320",
+    "engine": "chromium",
+    "mode": "light",
+    "width": 568,
+    "height": 320,
+    "checks": [
+      {
+        "name": "request",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "request-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "request-success",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "context-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "context-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-form",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-success",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "abandoned-return",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "expired",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "intake",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "intake-validation",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      }
+    ],
+    "forgotCalls": 4,
+    "contextCalls": 9,
+    "resetCalls": 4,
+    "abandonedReturn": true,
+    "lateResponseIgnored": true,
+    "lateEmailIgnored": true,
+    "lateResetIgnored": true,
+    "tokenRemoved": true,
+    "profileRequired": true,
+    "validation": true,
+    "success": true
+  },
+  {
+    "id": "dark-large-1920x1080",
+    "engine": "chromium",
+    "mode": "dark-large",
+    "width": 1920,
+    "height": 1080,
+    "checks": [
+      {
+        "name": "request",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "request-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "request-success",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "context-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "context-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-form",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-success",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "abandoned-return",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "expired",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "intake",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "intake-validation",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      }
+    ],
+    "forgotCalls": 4,
+    "contextCalls": 9,
+    "resetCalls": 4,
+    "abandonedReturn": true,
+    "lateResponseIgnored": true,
+    "lateEmailIgnored": true,
+    "lateResetIgnored": true,
+    "tokenRemoved": true,
+    "profileRequired": true,
+    "validation": true,
+    "success": true
+  },
+  {
+    "id": "dark-large-1440x900",
+    "engine": "chromium",
+    "mode": "dark-large",
+    "width": 1440,
+    "height": 900,
+    "checks": [
+      {
+        "name": "request",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "request-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "request-success",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "context-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "context-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-form",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-success",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "abandoned-return",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "expired",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "intake",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "intake-validation",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      }
+    ],
+    "forgotCalls": 4,
+    "contextCalls": 9,
+    "resetCalls": 4,
+    "abandonedReturn": true,
+    "lateResponseIgnored": true,
+    "lateEmailIgnored": true,
+    "lateResetIgnored": true,
+    "tokenRemoved": true,
+    "profileRequired": true,
+    "validation": true,
+    "success": true
+  },
+  {
+    "id": "dark-large-1366x768",
+    "engine": "chromium",
+    "mode": "dark-large",
+    "width": 1366,
+    "height": 768,
+    "checks": [
+      {
+        "name": "request",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "request-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "request-success",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "context-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "context-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-form",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-success",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "abandoned-return",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "expired",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "intake",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "intake-validation",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      }
+    ],
+    "forgotCalls": 4,
+    "contextCalls": 9,
+    "resetCalls": 4,
+    "abandonedReturn": true,
+    "lateResponseIgnored": true,
+    "lateEmailIgnored": true,
+    "lateResetIgnored": true,
+    "tokenRemoved": true,
+    "profileRequired": true,
+    "validation": true,
+    "success": true
+  },
+  {
+    "id": "dark-large-1280x720",
+    "engine": "chromium",
+    "mode": "dark-large",
+    "width": 1280,
+    "height": 720,
+    "checks": [
+      {
+        "name": "request",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "request-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "request-success",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "context-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "context-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-form",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-success",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "abandoned-return",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "expired",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "intake",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "intake-validation",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      }
+    ],
+    "forgotCalls": 4,
+    "contextCalls": 9,
+    "resetCalls": 4,
+    "abandonedReturn": true,
+    "lateResponseIgnored": true,
+    "lateEmailIgnored": true,
+    "lateResetIgnored": true,
+    "tokenRemoved": true,
+    "profileRequired": true,
+    "validation": true,
+    "success": true
+  },
+  {
+    "id": "dark-large-1024x768",
+    "engine": "chromium",
+    "mode": "dark-large",
+    "width": 1024,
+    "height": 768,
+    "checks": [
+      {
+        "name": "request",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "request-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "request-success",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "context-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "context-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-form",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-success",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "abandoned-return",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "expired",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "intake",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "intake-validation",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      }
+    ],
+    "forgotCalls": 4,
+    "contextCalls": 9,
+    "resetCalls": 4,
+    "abandonedReturn": true,
+    "lateResponseIgnored": true,
+    "lateEmailIgnored": true,
+    "lateResetIgnored": true,
+    "tokenRemoved": true,
+    "profileRequired": true,
+    "validation": true,
+    "success": true
+  },
+  {
+    "id": "dark-large-768x1024",
+    "engine": "chromium",
+    "mode": "dark-large",
+    "width": 768,
+    "height": 1024,
+    "checks": [
+      {
+        "name": "request",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "request-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "request-success",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "context-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "context-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-form",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-success",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "abandoned-return",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "expired",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "intake",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "intake-validation",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      }
+    ],
+    "forgotCalls": 4,
+    "contextCalls": 9,
+    "resetCalls": 4,
+    "abandonedReturn": true,
+    "lateResponseIgnored": true,
+    "lateEmailIgnored": true,
+    "lateResetIgnored": true,
+    "tokenRemoved": true,
+    "profileRequired": true,
+    "validation": true,
+    "success": true
+  },
+  {
+    "id": "dark-large-430x932",
+    "engine": "chromium",
+    "mode": "dark-large",
+    "width": 430,
+    "height": 932,
+    "checks": [
+      {
+        "name": "request",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "request-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "request-success",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "context-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "context-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-form",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-success",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "abandoned-return",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "expired",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "intake",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "intake-validation",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      }
+    ],
+    "forgotCalls": 4,
+    "contextCalls": 9,
+    "resetCalls": 4,
+    "abandonedReturn": true,
+    "lateResponseIgnored": true,
+    "lateEmailIgnored": true,
+    "lateResetIgnored": true,
+    "tokenRemoved": true,
+    "profileRequired": true,
+    "validation": true,
+    "success": true
+  },
+  {
+    "id": "dark-large-390x844",
+    "engine": "chromium",
+    "mode": "dark-large",
+    "width": 390,
+    "height": 844,
+    "checks": [
+      {
+        "name": "request",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "request-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "request-success",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "context-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "context-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-form",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-success",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "abandoned-return",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "expired",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "intake",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "intake-validation",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      }
+    ],
+    "forgotCalls": 4,
+    "contextCalls": 9,
+    "resetCalls": 4,
+    "abandonedReturn": true,
+    "lateResponseIgnored": true,
+    "lateEmailIgnored": true,
+    "lateResetIgnored": true,
+    "tokenRemoved": true,
+    "profileRequired": true,
+    "validation": true,
+    "success": true
+  },
+  {
+    "id": "dark-large-360x800",
+    "engine": "chromium",
+    "mode": "dark-large",
+    "width": 360,
+    "height": 800,
+    "checks": [
+      {
+        "name": "request",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "request-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "request-success",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "context-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "context-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-form",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-success",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "abandoned-return",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "expired",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "intake",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "intake-validation",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      }
+    ],
+    "forgotCalls": 4,
+    "contextCalls": 9,
+    "resetCalls": 4,
+    "abandonedReturn": true,
+    "lateResponseIgnored": true,
+    "lateEmailIgnored": true,
+    "lateResetIgnored": true,
+    "tokenRemoved": true,
+    "profileRequired": true,
+    "validation": true,
+    "success": true
+  },
+  {
+    "id": "dark-large-320x568",
+    "engine": "chromium",
+    "mode": "dark-large",
+    "width": 320,
+    "height": 568,
+    "checks": [
+      {
+        "name": "request",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "request-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "request-success",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "context-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "context-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-form",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-success",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "abandoned-return",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "expired",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "intake",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "intake-validation",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      }
+    ],
+    "forgotCalls": 4,
+    "contextCalls": 9,
+    "resetCalls": 4,
+    "abandonedReturn": true,
+    "lateResponseIgnored": true,
+    "lateEmailIgnored": true,
+    "lateResetIgnored": true,
+    "tokenRemoved": true,
+    "profileRequired": true,
+    "validation": true,
+    "success": true
+  },
+  {
+    "id": "dark-large-844x390",
+    "engine": "chromium",
+    "mode": "dark-large",
+    "width": 844,
+    "height": 390,
+    "checks": [
+      {
+        "name": "request",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "request-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "request-success",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "context-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "context-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-form",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-success",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "abandoned-return",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "expired",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "intake",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "intake-validation",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      }
+    ],
+    "forgotCalls": 4,
+    "contextCalls": 9,
+    "resetCalls": 4,
+    "abandonedReturn": true,
+    "lateResponseIgnored": true,
+    "lateEmailIgnored": true,
+    "lateResetIgnored": true,
+    "tokenRemoved": true,
+    "profileRequired": true,
+    "validation": true,
+    "success": true
+  },
+  {
+    "id": "dark-large-568x320",
+    "engine": "chromium",
+    "mode": "dark-large",
+    "width": 568,
+    "height": 320,
+    "checks": [
+      {
+        "name": "request",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "request-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "request-success",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "context-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "context-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-form",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "password-success",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "abandoned-return",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "expired",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "intake",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      },
+      {
+        "name": "intake-validation",
+        "overflow": false,
+        "brokenImages": 0,
+        "axe": []
+      }
+    ],
+    "forgotCalls": 4,
+    "contextCalls": 9,
+    "resetCalls": 4,
+    "abandonedReturn": true,
+    "lateResponseIgnored": true,
+    "lateEmailIgnored": true,
+    "lateResetIgnored": true,
+    "tokenRemoved": true,
+    "profileRequired": true,
+    "validation": true,
+    "success": true
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "requiresProfile": false,
+    "expiredRejected": true,
+    "resetSucceeded": true,
+    "intakeCompleted": false,
+    "normalLogin": true,
+    "reuseRejected": true,
+    "tokenRemoved": true,
+    "axe": []
+  },
+  {
+    "requiresProfile": true,
+    "expiredRejected": true,
+    "resetSucceeded": true,
+    "intakeCompleted": true,
+    "normalLogin": true,
+    "reuseRejected": true,
+    "tokenRemoved": true,
+    "axe": []
+  }
+]

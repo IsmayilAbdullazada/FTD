@@ -4,9 +4,10 @@ import {
 } from '../lib/carePartnerDetails';
 import { invitationToken } from '../lib/invitationToken';
 import { authApi } from '@/features/auth/api/authApi';
+import { ApiError } from '@/shared/api/httpClient';
 import { reportError } from '@/shared/lib/logger';
 import { Condition, CurrentUser } from '@/types';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 export interface AuthScreensProps {
   onLoginSuccess: (user: CurrentUser) => void;
@@ -47,6 +48,15 @@ export function useAuthScreens({
     null,
   );
   const [resetToken, setResetToken] = useState<string | null>(null);
+  const [resetContextAttempt, setResetContextAttempt] = useState(0);
+  const [resetContextRetryable, setResetContextRetryable] = useState(false);
+  const recoveryOperation = useRef(0);
+  useEffect(() => {
+    setIsSendingReset(false);
+    return () => {
+      recoveryOperation.current += 1;
+    };
+  }, [mode, forgotStep, resetToken, resetContextAttempt]);
 
   const [registration, setRegistration] = useState({
     step: 'details' as 'details' | 'password',
@@ -60,6 +70,7 @@ export function useAuthScreens({
     acceptedGuidelines: false,
   });
   useEffect(() => {
+    setResetContextRetryable(false);
     if (!resetToken) {
       setNewPassword('');
       setConfirmPassword('');
@@ -72,6 +83,8 @@ export function useAuthScreens({
       return;
     }
     let cancelled = false;
+    setResetError(null);
+    setResetSuccessMessage(null);
     setNewPassword('');
     setConfirmPassword('');
     setRecovery({
@@ -83,17 +96,30 @@ export function useAuthScreens({
     authApi
       .passwordResetContext(resetToken)
       .then((context) => {
-        if (!cancelled)
+        if (!cancelled) {
           setRecovery((previous) => ({
             ...previous,
             requiresProfile: context.requiresProfile,
             stage: context.requiresProfile ? 'details' : 'password',
           }));
+          setResetSuccessMessage(
+            context.requiresProfile
+              ? 'Complete your care partner details before choosing a new password.'
+              : 'Choose a new password for your account.',
+          );
+        }
       })
       .catch((error: unknown) => {
         if (!cancelled) {
           setRecovery((previous) => ({ ...previous, stage: 'invalid' }));
           setResetSuccessMessage(null);
+          setResetContextRetryable(
+            !(
+              error instanceof ApiError &&
+              error.status < 500 &&
+              error.status !== 429
+            ),
+          );
           setResetError(
             error instanceof Error
               ? error.message
@@ -104,7 +130,7 @@ export function useAuthScreens({
     return () => {
       cancelled = true;
     };
-  }, [resetToken]);
+  }, [resetToken, resetContextAttempt]);
   useEffect(() => {
     if (mode === 'login') {
       setRegistration({
@@ -116,6 +142,7 @@ export function useAuthScreens({
       setNewPassword('');
       setConfirmPassword('');
       setResetToken(null);
+      setForgotStep('request');
       setRecovery({
         stage: 'checking',
         requiresProfile: false,
@@ -149,23 +176,36 @@ export function useAuthScreens({
   }, [initialToken]);
 
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const fragment = new URLSearchParams(window.location.hash.slice(1));
-    const resetTokenParam =
-      fragment.get('resetToken') ?? params.get('resetToken');
-    const resetEmailParam = params.get('email');
-    if (!resetTokenParam) return;
-    setMode('forgot-password');
-    setForgotStep('reset');
-    setForgotEmail(resetEmailParam || '');
-    setResetToken(resetTokenParam);
-    setResetSuccessMessage('Choose a new password for your account.');
-    const cleanUrl = new URL(window.location.href);
-    cleanUrl.searchParams.delete('resetToken');
-    cleanUrl.searchParams.delete('email');
-    fragment.delete('resetToken');
-    cleanUrl.hash = fragment.toString();
-    window.history.replaceState(window.history.state, '', cleanUrl.toString());
+    const consumeResetLink = () => {
+      const params = new URLSearchParams(window.location.search);
+      const fragment = new URLSearchParams(window.location.hash.slice(1));
+      const resetTokenParam =
+        fragment.get('resetToken') ?? params.get('resetToken');
+      const resetEmailParam = params.get('email');
+      if (!resetTokenParam) return;
+      setMode('forgot-password');
+      setForgotStep('reset');
+      setForgotEmail(resetEmailParam || '');
+      setResetToken(resetTokenParam);
+      setResetContextAttempt((attempt) => attempt + 1);
+      const cleanUrl = new URL(window.location.href);
+      cleanUrl.searchParams.delete('resetToken');
+      cleanUrl.searchParams.delete('email');
+      fragment.delete('resetToken');
+      cleanUrl.hash = fragment.toString();
+      window.history.replaceState(
+        window.history.state,
+        '',
+        cleanUrl.toString(),
+      );
+    };
+    consumeResetLink();
+    window.addEventListener('hashchange', consumeResetLink);
+    window.addEventListener('popstate', consumeResetLink);
+    return () => {
+      window.removeEventListener('hashchange', consumeResetLink);
+      window.removeEventListener('popstate', consumeResetLink);
+    };
   }, []);
 
   const loadInvitation = async (token: string) => {
@@ -230,22 +270,26 @@ export function useAuthScreens({
       return;
     }
 
+    const operation = ++recoveryOperation.current;
     setIsSendingReset(true);
     setResetError(null);
+    setResetSuccessMessage(null);
     try {
       await authApi.forgotPassword(forgotEmail.trim());
+      if (operation !== recoveryOperation.current) return;
       setResetToken(null);
       setResetSuccessMessage(
         'If the account exists, open the password reset link sent by email.',
       );
     } catch (err: unknown) {
+      if (operation !== recoveryOperation.current) return;
       reportError('Password reset request failed:', err);
       setResetError(
         (err instanceof Error ? err.message : undefined) ||
           'Could not send recovery email. Please check the address.',
       );
     } finally {
-      setIsSendingReset(false);
+      if (operation === recoveryOperation.current) setIsSendingReset(false);
     }
   };
 
@@ -280,6 +324,7 @@ export function useAuthScreens({
       return;
     }
 
+    const operation = ++recoveryOperation.current;
     setIsSendingReset(true);
     setResetError(null);
     try {
@@ -290,6 +335,7 @@ export function useAuthScreens({
         ...(details ? { carePartnerDetails: details } : {}),
       });
 
+      if (operation !== recoveryOperation.current) return;
       setMode('login');
       setLoginIdentifier(forgotEmail.trim());
       setLoginPassword('');
@@ -312,13 +358,14 @@ export function useAuthScreens({
         cleanUrl.toString(),
       );
     } catch (err: unknown) {
+      if (operation !== recoveryOperation.current) return;
       reportError('Reset confirmation failed:', err);
       setResetError(
         (err instanceof Error ? err.message : undefined) ||
           'Reset link is invalid or expired. Request a new link.',
       );
     } finally {
-      setIsSendingReset(false);
+      if (operation === recoveryOperation.current) setIsSendingReset(false);
     }
   };
 
@@ -407,6 +454,8 @@ export function useAuthScreens({
     setResetSuccessMessage,
     resetToken,
     setResetToken,
+    resetContextRetryable,
+    retryResetContext: () => setResetContextAttempt((attempt) => attempt + 1),
     inviteToken,
     setInviteToken,
     inviteData,

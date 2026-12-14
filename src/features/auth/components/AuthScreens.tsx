@@ -92,7 +92,8 @@ export const AuthScreens: React.FC<AuthScreensProps> = ({
                 <button
                   type="button"
                   onClick={onCancel}
-                  className="text-sm text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 transition font-medium cursor-pointer"
+                  disabled={model.isRegistering}
+                  className="text-sm text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 transition font-medium cursor-pointer disabled:cursor-wait disabled:opacity-60"
                 >
                   ← Return to platform
                 </button>

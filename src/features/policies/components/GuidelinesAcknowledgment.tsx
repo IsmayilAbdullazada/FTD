@@ -3,11 +3,13 @@ import { CommunityGuidelinesModal } from './CommunityGuidelinesModal';
 
 interface GuidelinesAcknowledgmentProps {
   checked: boolean;
+  disabled?: boolean;
   onChange: (checked: boolean) => void;
   onViewGuidelines?: () => void;
 }
 export function GuidelinesAcknowledgment({
   checked,
+  disabled = false,
   onChange,
   onViewGuidelines,
 }: GuidelinesAcknowledgmentProps) {
@@ -25,6 +27,7 @@ export function GuidelinesAcknowledgment({
             type="checkbox"
             required
             checked={checked}
+            disabled={disabled}
             onChange={(event) => onChange(event.target.checked)}
             className="mt-1 h-4 w-4 shrink-0 accent-[#002D72] dark:accent-blue-500"
           />

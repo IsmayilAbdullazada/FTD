@@ -1,5 +1,10 @@
 import type { CarePartnerDetails } from '../lib/carePartnerDetails';
-import { apiFetch, requestJson, safeFetchJson } from '@/shared/api/httpClient';
+import {
+  ApiError,
+  apiFetch,
+  requestJson,
+  safeFetchJson,
+} from '@/shared/api/httpClient';
 import { Condition, CurrentUser } from '@/types';
 
 interface AuthResponse {
@@ -132,7 +137,7 @@ export const authApi = {
     );
   },
 
-  registerWithInvite(payload: {
+  async registerWithInvite(payload: {
     token: string;
     carePartnerDetails: CarePartnerDetails;
     guidelinesAccepted: true;
@@ -141,15 +146,30 @@ export const authApi = {
     lastName?: string;
     phoneNumber?: string;
   }): Promise<AuthResponse> {
-    return requestJson<AuthResponse>(
-      '/api/v1/auth/register',
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      },
-      'Registration failed.',
-    );
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 30_000);
+    try {
+      return await requestJson<AuthResponse>(
+        '/api/v1/auth/register',
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+          signal: controller.signal,
+        },
+        'Registration failed.',
+      );
+    } catch (error) {
+      if (controller.signal.aborted)
+        throw new ApiError(
+          'Account setup is taking longer than expected. Please try signing in with the invited email before using this invitation again.',
+          408,
+          'REGISTRATION_TIMEOUT',
+        );
+      throw error;
+    } finally {
+      clearTimeout(timeout);
+    }
   },
 
   issueInvitation(payload: IssueInvitationPayload): Promise<IssuedInvitation> {

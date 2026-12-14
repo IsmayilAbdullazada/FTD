@@ -316,9 +316,9 @@ export function FeedPostList({
                             event.stopPropagation();
                             handleOpenDiscussion(post);
                           }}
-                          className="line-clamp-3 text-left w-full rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                          className="text-left w-full rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
                         >
-                          {post.title}
+                          <span className="line-clamp-3">{post.title}</span>
                         </button>
                       </h2>
                       {post.topic && (

@@ -11,3 +11,5 @@ Fresh deep checks cover guides/PDF, replies, moderation, membership, registratio
 Final source gates and browser/zoom results are consolidated in TEST_RESULTS. Delivery branch: `feat/independent-ui-review`. No production site interaction occurred during this reassessment and no production deployment was performed.
 
 A final workflow screenshot review found a tenth issue: the resource detail Close button compressed into three lines at 320px. Its intrinsic width and 44px minimum height are now preserved; adjacent links remain flexible. The complete attachment lifecycle was rerun after this final adjustment.
+
+The final cross-engine image review exposed a WebKit exception within REV-09: clamping directly on a button was ineffective despite the computed style. Clamping its inner text span instead yielded 82.5px in all three engines. Delivery route matrices were rerun after this correction.

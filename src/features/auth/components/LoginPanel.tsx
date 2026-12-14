@@ -175,7 +175,7 @@ export function LoginPanel() {
             <button
               type="submit"
               disabled={isLoggingIn}
-              className="w-full flex justify-center items-center gap-2 py-3 px-4 border border-transparent rounded-xl shadow-sm text-sm font-bold text-white bg-[#002D72] hover:bg-blue-900 dark:bg-blue-600 dark:hover:bg-blue-500 focus:outline-none transition cursor-pointer disabled:opacity-60"
+              className="w-full flex justify-center items-center gap-2 py-3 px-4 border border-transparent rounded-xl shadow-sm text-sm font-bold text-white bg-[#002D72] hover:bg-blue-900 dark:bg-blue-600 dark:hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 transition cursor-pointer disabled:opacity-60"
             >
               {isLoggingIn ? (
                 <>

@@ -1,0 +1,74 @@
+[
+  {
+    "theme": "light",
+    "factor": 1.25,
+    "focused": true,
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0 0 0 / 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+    "outline": "none",
+    "overflow": false,
+    "innerWidth": 1024,
+    "dpr": 1.25,
+    "axe": [],
+    "policyFits": true
+  },
+  {
+    "theme": "light",
+    "factor": 1.5,
+    "focused": true,
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0 0 0 / 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+    "outline": "none",
+    "overflow": false,
+    "innerWidth": 853,
+    "dpr": 1.5,
+    "axe": [],
+    "policyFits": true
+  },
+  {
+    "theme": "light",
+    "factor": 2,
+    "focused": true,
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0 0 0 / 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+    "outline": "none",
+    "overflow": false,
+    "innerWidth": 640,
+    "dpr": 2,
+    "axe": [],
+    "policyFits": true
+  },
+  {
+    "theme": "dark",
+    "factor": 1.25,
+    "focused": true,
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0 0 0 / 0) 0px 0px 0px 0px, oklab(0 0 0 / 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+    "outline": "none",
+    "overflow": false,
+    "innerWidth": 1024,
+    "dpr": 1.25,
+    "axe": [],
+    "policyFits": true
+  },
+  {
+    "theme": "dark",
+    "factor": 1.5,
+    "focused": true,
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0 0 0 / 0) 0px 0px 0px 0px, oklab(0 0 0 / 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+    "outline": "none",
+    "overflow": false,
+    "innerWidth": 853,
+    "dpr": 1.5,
+    "axe": [],
+    "policyFits": true
+  },
+  {
+    "theme": "dark",
+    "factor": 2,
+    "focused": true,
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0 0 0 / 0) 0px 0px 0px 0px, oklab(0 0 0 / 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+    "outline": "none",
+    "overflow": false,
+    "innerWidth": 640,
+    "dpr": 2,
+    "axe": [],
+    "policyFits": true
+  }
+]

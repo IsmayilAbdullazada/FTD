@@ -32,7 +32,7 @@ function PlainGuideUploadDialog(p: GuideUploadDialogProps) {
         aria-modal="true"
         aria-labelledby="guide-editor-title"
         onClick={(e) => e.stopPropagation()}
-        className="flex max-h-[94dvh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl bg-white text-slate-900 shadow-xl dark:bg-slate-900 dark:text-white"
+        className="flex max-h-[calc(100dvh-2rem)] w-full max-w-5xl flex-col overflow-hidden rounded-2xl bg-white text-slate-900 shadow-xl dark:bg-slate-900 dark:text-white"
       >
         <header className="flex items-center justify-between gap-3 border-b p-4 dark:border-slate-700">
           <h2 id="guide-editor-title" className="text-lg font-semibold">

@@ -2,6 +2,7 @@ import { assistantAnswer, GUIDE_PAGES_INTRO } from '../lib/assistantAnswer';
 import { useEffectEvent } from 'react';
 import { knowledgeApi } from '@/features/knowledge/api/knowledgeApi';
 import { useFooterClearance } from '@/features/knowledge/hooks/useFooterClearance';
+import { useDialogFocus } from '@/shared/hooks/useDialogFocus';
 import { reportError } from '@/shared/lib/logger';
 import { CurrentUser } from '@/types';
 import {
@@ -159,15 +160,30 @@ export const FloatingChatbotAssistant: React.FC<
   const [loading, setLoading] = useState(false);
   const [showUrgentNotice, setShowUrgentNotice] = useState(false);
   const [showHint, setShowHint] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(
+    () =>
+      window.matchMedia?.('(max-width: 639px), (max-height: 500px)').matches ??
+      false,
+  );
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
-  const windowRef = useRef<HTMLDivElement>(null);
+  const windowRef = useDialogFocus(isOpen && isFullscreen, onClose);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const launcherRef = useRef<HTMLDivElement>(null);
   const footerOffset = useFooterClearance(launcherRef);
   const hintDismissedRef = useRef(false);
   const wasOpenRef = useRef(isOpen);
+
+  useEffect(() => {
+    const media = window.matchMedia?.(
+      '(max-width: 639px), (max-height: 500px)',
+    );
+    if (!media) return;
+    const update = () => setIsFullscreen(media.matches);
+    media.addEventListener('change', update);
+    return () => media.removeEventListener('change', update);
+  }, []);
 
   const [messages, setMessages] = useState<ChatMessage[]>(() => [
     createWelcomeMessage(currentUser),
@@ -264,16 +280,12 @@ export const FloatingChatbotAssistant: React.FC<
     }
   }, [messages, isOpen]);
 
-  // Focus input when opened on non-mobile devices
+  // Keep fullscreen views from opening an on-screen keyboard automatically.
   useEffect(() => {
-    if (isOpen) {
-      if (typeof window !== 'undefined' && window.innerWidth >= 640) {
-        setTimeout(() => {
-          inputRef.current?.focus();
-        }, 150);
-      }
-    }
-  }, [isOpen]);
+    if (!isOpen || isFullscreen) return;
+    const timer = window.setTimeout(() => inputRef.current?.focus(), 150);
+    return () => window.clearTimeout(timer);
+  }, [isOpen, isFullscreen]);
 
   const handleSend = async (queryText?: string) => {
     const q = queryText || inputQuery;
@@ -439,7 +451,7 @@ export const FloatingChatbotAssistant: React.FC<
           ref={windowRef}
           id="care-companion-dialog"
           role="dialog"
-          aria-modal="false"
+          aria-modal={isFullscreen}
           aria-label="Care Companion (Johns Hopkins)"
           className="fixed inset-0 sm:inset-auto sm:bottom-[calc(9rem+env(safe-area-inset-bottom,0px))] xl:bottom-24 sm:right-6 w-full sm:w-[420px] md:w-[440px] h-[100dvh] sm:h-[620px] sm:max-h-[calc(100dvh-10rem)] xl:max-h-[calc(100dvh-7.5rem)] bg-white dark:bg-slate-900 rounded-none sm:rounded-2xl shadow-2xl border-0 sm:border border-slate-200/90 dark:border-slate-800 z-50 flex flex-col overflow-hidden animate-in fade-in duration-200 transition-colors"
         >
@@ -465,7 +477,7 @@ export const FloatingChatbotAssistant: React.FC<
                   </span>
                 </div>
                 <p className="text-xs text-blue-200 dark:text-slate-400 truncate">
-                  24/7 Peer Support · Johns Hopkins
+                  Guides and community search
                 </p>
               </div>
             </div>
@@ -688,8 +700,8 @@ export const FloatingChatbotAssistant: React.FC<
                     <div
                       className={`text-xs pt-1 ${
                         isUser
-                          ? 'text-blue-200 text-right'
-                          : 'text-slate-400 dark:text-slate-500'
+                          ? 'text-white text-right'
+                          : 'text-slate-600 dark:text-slate-300'
                       }`}
                     >
                       {msg.timestamp}
@@ -702,7 +714,7 @@ export const FloatingChatbotAssistant: React.FC<
             {loading && (
               <div className="flex items-center gap-2 p-2.5 sm:p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 max-w-[85%] text-xs sm:text-sm text-slate-600 dark:text-slate-300 shadow-2xs">
                 <div className="w-3.5 h-3.5 border-2 border-blue-600 dark:border-blue-400 border-t-transparent rounded-full animate-spin shrink-0" />
-                <span>Searching care protocols...</span>
+                <span>Searching guides and discussions…</span>
               </div>
             )}
             <div ref={messagesEndRef} />
@@ -723,7 +735,8 @@ export const FloatingChatbotAssistant: React.FC<
                 value={inputQuery}
                 onChange={(e) => setInputQuery(e.target.value)}
                 placeholder="Ask a care partner question…"
-                className="flex-1 h-12 px-3.5 sm:px-4 text-base rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/70 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-1 focus:ring-[#002D72] dark:focus:ring-blue-500 font-sans"
+                aria-label="Your care partner question"
+                className="min-w-0 flex-1 h-12 px-3.5 sm:px-4 text-base rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/70 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-1 focus:ring-[#002D72] dark:focus:ring-blue-500 font-sans"
               />
               <button
                 type="submit"
@@ -735,7 +748,7 @@ export const FloatingChatbotAssistant: React.FC<
               </button>
             </form>
 
-            <div className="flex items-center justify-between text-xs text-slate-400 dark:text-slate-500 pt-1 px-1">
+            <div className="flex items-center justify-between text-xs text-slate-600 dark:text-slate-300 pt-1 px-1">
               <span>Johns Hopkins Care Companion</span>
               <span>
                 Crisis:{' '}

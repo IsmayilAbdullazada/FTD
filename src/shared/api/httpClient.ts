@@ -11,6 +11,7 @@ export function getPreviewSession() {
   return previewSession ? { name: previewSession.name, readOnly: true } : null;
 }
 let authenticatedSession = false;
+let sessionGeneration = 0;
 export class ApiError extends Error {
   constructor(
     message: string,
@@ -26,6 +27,15 @@ export async function apiFetch(
   input: RequestInfo | URL,
   options?: RequestInit,
 ): Promise<Response> {
+  return fetchForSession(input, options, true);
+}
+
+async function fetchForSession(
+  input: RequestInfo | URL,
+  options: RequestInit | undefined,
+  retryAfterRenewal: boolean,
+): Promise<Response> {
+  const requestSession = sessionGeneration;
   const headers = new Headers(options?.headers);
   if (previewSession) {
     if ((options?.method || 'GET').toUpperCase() !== 'GET')
@@ -67,11 +77,42 @@ export async function apiFetch(
   const publicAuth = /\/auth\//.test(url);
   if (
     response.ok &&
-    (/\/users\/me/.test(url) || /\/auth\/(login|register)/.test(url))
-  )
+    /\/auth\/(login|register|change-password)(?:[/?#]|$)/.test(url)
+  ) {
+    // Requests already in flight may still carry the previous session cookie.
+    // Their late 401s must not sign out a successfully renewed session.
+    sessionGeneration++;
     authenticatedSession = true;
-  if (/\/auth\/logout/.test(url)) authenticatedSession = false;
-  if (response.status === 401 && authenticatedSession && !publicAuth) {
+  } else if (
+    response.ok &&
+    /\/users\/me/.test(url) &&
+    requestSession === sessionGeneration
+  ) {
+    authenticatedSession = true;
+  }
+  if (/\/auth\/logout/.test(url)) {
+    sessionGeneration++;
+    authenticatedSession = false;
+  }
+  const method = (
+    options?.method || (input instanceof Request ? input.method : 'GET')
+  ).toUpperCase();
+  if (
+    response.status === 401 &&
+    authenticatedSession &&
+    requestSession !== sessionGeneration &&
+    !publicAuth &&
+    method === 'GET' &&
+    retryAfterRenewal
+  ) {
+    return fetchForSession(input, options, false);
+  }
+  if (
+    response.status === 401 &&
+    authenticatedSession &&
+    requestSession === sessionGeneration &&
+    !publicAuth
+  ) {
     authenticatedSession = false;
     notifyExpiredSession();
   }

@@ -77,7 +77,7 @@ export const Header: React.FC<HeaderProps> = ({
   return (
     <>
       {/* MODERN MINIMALIST NAVBAR (Responsive on Mobile, Tablet & Desktop) */}
-      <header className="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-colors w-full">
+      <header className="sticky top-0 z-[45] bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-colors w-full">
         <div className="w-full px-2 sm:px-3 md:px-4 lg:px-4 xl:px-5 min-h-16 py-2 md:py-0 flex flex-wrap items-center justify-between gap-2 lg:gap-3">
           {/* LEFT: Institutional Logo + Standard Left-Aligned Navigation */}
           <div className="flex items-center gap-1.5 sm:gap-2 lg:gap-2.5 xl:gap-3.5 min-w-0 max-w-full shrink-0 flex-wrap w-full md:w-auto">
@@ -306,7 +306,7 @@ export const Header: React.FC<HeaderProps> = ({
                     aria-modal="true"
                     aria-label="Account and appearance"
                     tabIndex={-1}
-                    className="fixed left-3 right-3 top-28 md:absolute md:left-auto md:top-full md:right-0 mt-2 md:w-80 max-h-[70dvh] overflow-y-auto bg-white dark:bg-slate-900 rounded-xl shadow-xl border border-slate-200 dark:border-slate-700 z-50 text-sm animate-in fade-in zoom-in-95"
+                    className="fixed left-3 right-3 top-28 md:absolute md:left-auto md:top-full md:right-0 mt-2 md:w-80 max-h-[min(70dvh,calc(100dvh-8.5rem))] overflow-y-auto bg-white dark:bg-slate-900 rounded-xl shadow-xl border border-slate-200 dark:border-slate-700 z-50 text-sm animate-in fade-in zoom-in-95"
                   >
                     {/* Signed-in User Summary */}
                     <div className="px-4 py-3 relative pr-14">

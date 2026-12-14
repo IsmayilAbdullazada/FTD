@@ -47,9 +47,9 @@ export function CreateCohortDialog({
             aria-label="Create a group"
             tabIndex={-1}
             onClick={(e) => e.stopPropagation()}
-            className="bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-800 max-w-md w-full overflow-hidden cursor-default transition-colors"
+            className="flex max-h-[calc(100dvh-2rem)] flex-col bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-800 max-w-md w-full overflow-hidden cursor-default transition-colors"
           >
-            <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-white dark:bg-slate-900">
+            <div className="shrink-0 p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-white dark:bg-slate-900">
               <h3 className="font-semibold text-sm text-slate-900 dark:text-white">
                 Create a Group
               </h3>
@@ -65,7 +65,7 @@ export function CreateCohortDialog({
 
             <form
               onSubmit={handleCreateGroup}
-              className="p-4 space-y-3 text-xs"
+              className="min-h-0 overflow-y-auto p-4 space-y-3 text-xs"
             >
               <div>
                 <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">

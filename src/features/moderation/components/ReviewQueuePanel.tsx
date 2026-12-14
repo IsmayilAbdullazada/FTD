@@ -237,7 +237,12 @@ export function ReviewQueuePanel({
               </div>
 
               {activeItem.type === 'COMMENT' && (
-                <div className="space-y-2 p-4 bg-blue-50/70 dark:bg-blue-950/30 rounded-xl border border-blue-200 dark:border-blue-900 text-sm">
+                <div
+                  role="region"
+                  aria-label="Reply context"
+                  tabIndex={0}
+                  className="max-h-72 overflow-y-auto space-y-2 p-4 bg-blue-50/70 dark:bg-blue-950/30 rounded-xl border border-blue-200 dark:border-blue-900 text-sm"
+                >
                   <p className="font-semibold text-[#002D72] dark:text-sky-400">
                     {activeItem.parentCommentId
                       ? 'Review nested reply'
@@ -279,7 +284,12 @@ export function ReviewQueuePanel({
                     ? 'Submitted reply'
                     : 'Original post'}
                 </label>
-                <div className="p-4 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-slate-750 space-y-1.5 text-sm">
+                <div
+                  role="region"
+                  aria-label="Original submission"
+                  tabIndex={0}
+                  className="max-h-72 overflow-y-auto p-4 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-slate-750 space-y-1.5 text-sm"
+                >
                   <div className="font-semibold text-slate-900 dark:text-white text-base">
                     {activeItem.title}
                   </div>

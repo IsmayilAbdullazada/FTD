@@ -28,7 +28,8 @@
     "test:release": "node --test scripts/tests/*.test.mjs",
     "verify": "npm run typecheck && npm run lint && npm run format:check && npm test && npm run test:release",
     "test:list": "vitest list --filesOnly",
-    "test:ui-audit": "node scripts/ui-audit.mjs"
+    "test:ui-audit": "node scripts/ui-audit.mjs",
+    "test:ui-dialog-audit": "node scripts/ui-dialog-audit.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.546.0",

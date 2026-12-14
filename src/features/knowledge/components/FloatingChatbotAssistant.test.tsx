@@ -1,4 +1,10 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import {
+  act,
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+} from '@testing-library/react';
 import { afterAll, afterEach, beforeAll, expect, test, vi } from 'vitest';
 import { FloatingChatbotAssistant } from './FloatingChatbotAssistant';
 import { knowledgeApi } from '../api/knowledgeApi';
@@ -69,3 +75,51 @@ test.each(['', 'Allow extra time and offer familiar choices.'])(
     if (answer) expect(screen.getByText(answer)).toBeTruthy();
   },
 );
+
+test('full-screen companion isolates background focus and adapts when the viewport widens', () => {
+  let mobile = true;
+  const listeners = new Set<() => void>();
+  vi.stubGlobal('matchMedia', () => ({
+    get matches() {
+      return mobile;
+    },
+    addEventListener: (_event: string, listener: () => void) =>
+      listeners.add(listener),
+    removeEventListener: (_event: string, listener: () => void) =>
+      listeners.delete(listener),
+  }));
+  const onClose = vi.fn();
+  try {
+    render(
+      <>
+        <button>Background navigation</button>
+        <FloatingChatbotAssistant
+          isOpen
+          onClose={onClose}
+          onToggle={vi.fn()}
+          onCreateDiscussion={vi.fn()}
+        />
+      </>,
+    );
+    const dialog = screen.getByRole('dialog');
+    const background = screen.getByRole('button', {
+      name: 'Background navigation',
+      hidden: true,
+    });
+    expect(dialog.getAttribute('aria-modal')).toBe('true');
+    expect(background.inert).toBe(true);
+    expect(document.activeElement).toBe(dialog);
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(onClose).toHaveBeenCalledTimes(1);
+
+    act(() => {
+      mobile = false;
+      listeners.forEach((listener) => listener());
+    });
+    expect(dialog.getAttribute('aria-modal')).toBe('false');
+    expect(Boolean(background.inert)).toBe(false);
+  } finally {
+    cleanup();
+    vi.unstubAllGlobals();
+  }
+});

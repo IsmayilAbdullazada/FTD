@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   AlertCircle,
   CheckCircle2,
@@ -28,6 +28,10 @@ export const ChangePasswordModal: React.FC<ChangePasswordModalProps> = ({
   const [showConfirm, setShowConfirm] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const errorRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (error) errorRef.current?.focus();
+  }, [error]);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
 
   const resetAndClose = () => {
@@ -102,9 +106,9 @@ export const ChangePasswordModal: React.FC<ChangePasswordModalProps> = ({
         aria-label="Change Password"
         tabIndex={-1}
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-md bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden animate-in zoom-in-95 duration-150 cursor-default outline-none"
+        className="flex max-h-[calc(100dvh-2rem)] w-full max-w-md flex-col bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden animate-in zoom-in-95 duration-150 cursor-default outline-none"
       >
-        <div className="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
+        <div className="shrink-0 px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 min-w-0">
             <div className="w-9 h-9 rounded-xl bg-blue-50 dark:bg-blue-950/70 text-[#002D72] dark:text-blue-400 flex items-center justify-center shrink-0">
               <KeyRound className="w-4.5 h-4.5" />
@@ -128,7 +132,7 @@ export const ChangePasswordModal: React.FC<ChangePasswordModalProps> = ({
           </button>
         </div>
 
-        <div className="p-5 sm:p-6">
+        <div className="min-h-0 overflow-y-auto p-5 sm:p-6">
           {successMessage ? (
             <div className="space-y-5">
               <div
@@ -159,6 +163,8 @@ export const ChangePasswordModal: React.FC<ChangePasswordModalProps> = ({
             <form onSubmit={handleSubmit} className="space-y-4">
               {error && (
                 <div
+                  ref={errorRef}
+                  tabIndex={-1}
                   role="alert"
                   className="p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/60 text-rose-700 dark:text-rose-300 text-sm flex items-start gap-2.5"
                 >

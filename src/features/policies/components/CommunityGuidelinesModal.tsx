@@ -27,12 +27,12 @@ export function CommunityGuidelinesModal({
         className="relative z-10 flex max-h-[85dvh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-800 dark:bg-slate-900"
       >
         <header className="flex shrink-0 items-center justify-between gap-3 border-b border-slate-200 bg-slate-50 px-5 py-4 dark:border-slate-800 dark:bg-slate-800/80">
-          <div className="flex items-center gap-3">
-            <div className="rounded-lg bg-blue-100 p-2 text-[#002D72] dark:bg-blue-950 dark:text-blue-300">
+          <div className="flex min-w-0 flex-1 items-center gap-3">
+            <div className="hidden shrink-0 rounded-lg bg-blue-100 p-2 text-[#002D72] dark:bg-blue-950 dark:text-blue-300 sm:block">
               <ShieldCheck className="h-5 w-5" />
             </div>
 
-            <div>
+            <div className="min-w-0">
               <p className="text-[11px] font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-300">
                 Community Safety & Guidelines
               </p>
@@ -49,7 +49,7 @@ export function CommunityGuidelinesModal({
             type="button"
             onClick={onClose}
             aria-label="Close Community Guidelines"
-            className="min-h-11 min-w-11 rounded-lg p-2 text-slate-500 hover:bg-slate-200 dark:hover:bg-slate-700"
+            className="min-h-11 min-w-11 shrink-0 rounded-lg p-2 text-slate-500 hover:bg-slate-200 dark:hover:bg-slate-700"
           >
             <X className="h-5 w-5" />
           </button>
@@ -69,7 +69,11 @@ export function CommunityGuidelinesModal({
             Care Partner Connect
           </span>
 
-          <Button variant="primary" onClick={onClose}>
+          <Button
+            variant="primary"
+            className="shrink-0 whitespace-nowrap"
+            onClick={onClose}
+          >
             Close
           </Button>
         </footer>

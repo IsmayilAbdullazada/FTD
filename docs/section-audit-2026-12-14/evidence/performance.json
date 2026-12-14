@@ -1,0 +1,19 @@
+{
+  "method": "Three fresh production Chromium contexts per viewport, cold cache, 4x CPU, 150ms latency, 204800 bytes/s down and 96000 up; local lab, not field telemetry.",
+  "desktop": {
+    "samples": 3,
+    "fcpMedianMs": 1128,
+    "lcpMedianMs": 1456,
+    "clsMax": 0.00070234116291313,
+    "resourceTransferBytes": 247294,
+    "fontTransferBytes": 119968
+  },
+  "mobile": {
+    "samples": 3,
+    "fcpMedianMs": 1156,
+    "lcpMedianMs": 1488,
+    "clsMax": 0.0012252800050710727,
+    "resourceTransferBytes": 247294,
+    "fontTransferBytes": 119968
+  }
+}

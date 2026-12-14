@@ -1,0 +1,70 @@
+[
+  {
+    "file": "chromium-results.json",
+    "sha256": "166307aab761bb3d26ec071ef1edd81ee7e847826b83734fb015036e988fe053"
+  },
+  {
+    "file": "chromium-themes.json",
+    "sha256": "6af1c143c4bebb653e821b4f0e8cf6a087cf5ed255367360d757ca53e162787e"
+  },
+  {
+    "file": "firefox-results.json",
+    "sha256": "79df6421c63a88d264e75b57892a2d484a2d90db76c436f4eb795123cf32fa93"
+  },
+  {
+    "file": "firefox-themes.json",
+    "sha256": "6af1c143c4bebb653e821b4f0e8cf6a087cf5ed255367360d757ca53e162787e"
+  },
+  {
+    "file": "focus-after.png",
+    "sha256": "f56141201cec0618b6348489bb43764e43288a6b917fd676a082cfb0708b63d0"
+  },
+  {
+    "file": "focus-before.png",
+    "sha256": "f56141201cec0618b6348489bb43764e43288a6b917fd676a082cfb0708b63d0"
+  },
+  {
+    "file": "guidelines-after.png",
+    "sha256": "535680bbb84068d3d7b9d075678cf5261d978c495b0e19849b285143c3826cd5"
+  },
+  {
+    "file": "guidelines-before.png",
+    "sha256": "73edeabdf77ff2c28cf5adddeb0d16d7478850ef8b0dad9ec890e4f6f5af8a4f"
+  },
+  {
+    "file": "hover-after.png",
+    "sha256": "97f731d54149f1779817847200a5fd8a679aea6696bab7a63fc5cf50e7c129ad"
+  },
+  {
+    "file": "hover-before.png",
+    "sha256": "be15a571208582311cee4c3a7fd33ee85aea88f370839d20f14a46a9bfa1911b"
+  },
+  {
+    "file": "native-zoom-results.json",
+    "sha256": "5c0334072811d80752c25c903097229f50fff2a6611dc6a69cf8df58e65661f6"
+  },
+  {
+    "file": "performance.json",
+    "sha256": "8a9f1656c6d96c5326bd21b34fa38afdaa43fc9912367397de24c49c604a4cfa"
+  },
+  {
+    "file": "touch-results.json",
+    "sha256": "238e2121b645dedba2c384c33bb976ca827a883bd0296bb7f631b12b51c83c80"
+  },
+  {
+    "file": "webkit-results.json",
+    "sha256": "98a47771f8089d9df2e4f17782b9e1f7c216121996398ad3f76670e0277c9eab"
+  },
+  {
+    "file": "webkit-themes.json",
+    "sha256": "635e4508904aacaaf50197a3c7bb62ab8cff65670a6962e33eba77cb6e49dda9"
+  },
+  {
+    "file": "zoom-200-guidelines.png",
+    "sha256": "38920a306938ba6047d6243274d027d75e37e08592539dcc7b66b33ceeed6508"
+  },
+  {
+    "file": "zoom-200-signin.png",
+    "sha256": "3ab9a6f1130ce9ea069dc12476edcb91e8bd8fe81ed85bd01b84bc88515d4b6a"
+  }
+]

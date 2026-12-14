@@ -82,7 +82,11 @@ export function RecoveryPanel() {
             >
               <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-600 dark:text-emerald-400 mt-0.5" />
               <div className="flex-1">
-                <div>{resetSuccessMessage}</div>
+                <div>
+                  {forgotStep === 'reset' && recovery.stage === 'password'
+                    ? 'Choose a new password for your account.'
+                    : resetSuccessMessage}
+                </div>
               </div>
             </div>
           )}
@@ -185,6 +189,7 @@ export function RecoveryPanel() {
               )}
               {recovery.stage === 'password' && (
                 <form
+                  noValidate
                   onSubmit={handleConfirmPasswordReset}
                   className="space-y-4"
                 >
@@ -213,7 +218,10 @@ export function RecoveryPanel() {
                       autoComplete="new-password"
                       id="reset-new-password"
                       value={newPassword}
-                      onChange={(e) => setNewPassword(e.target.value)}
+                      onChange={(e) => {
+                        setNewPassword(e.target.value);
+                        setResetError(null);
+                      }}
                       placeholder="At least 8 characters"
                       className="block w-full px-3.5 py-2.5 text-base rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#002D72] dark:focus:ring-blue-500"
                     />
@@ -233,7 +241,10 @@ export function RecoveryPanel() {
                       autoComplete="new-password"
                       maxLength={128}
                       value={confirmPassword}
-                      onChange={(e) => setConfirmPassword(e.target.value)}
+                      onChange={(e) => {
+                        setConfirmPassword(e.target.value);
+                        setResetError(null);
+                      }}
                       placeholder="Re-enter your new password"
                       className="block w-full px-3.5 py-2.5 text-base rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#002D72] dark:focus:ring-blue-500"
                     />
@@ -241,9 +252,10 @@ export function RecoveryPanel() {
 
                   <GuidelinesAcknowledgment
                     checked={recovery.acceptedGuidelines}
-                    onChange={(acceptedGuidelines) =>
-                      setRecovery({ ...recovery, acceptedGuidelines })
-                    }
+                    onChange={(acceptedGuidelines) => {
+                      setRecovery({ ...recovery, acceptedGuidelines });
+                      setResetError(null);
+                    }}
                   />
                   <Button
                     type="submit"

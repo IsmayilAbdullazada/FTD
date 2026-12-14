@@ -1,0 +1,526 @@
+[
+  {
+    "id": "light-1920x1080",
+    "engine": "chromium",
+    "mode": "light",
+    "width": 1920,
+    "height": 1080,
+    "focusIndicator": true,
+    "policyFocus": true,
+    "policyContained": true,
+    "policyFits": true,
+    "policyWordsIntact": true,
+    "policyCloseIntact": true,
+    "requests": 4,
+    "errorGeometry": {
+      "overflow": false,
+      "brokenImages": 0
+    },
+    "axe": [],
+    "pageErrors": []
+  },
+  {
+    "id": "light-1440x900",
+    "engine": "chromium",
+    "mode": "light",
+    "width": 1440,
+    "height": 900,
+    "focusIndicator": true,
+    "policyFocus": true,
+    "policyContained": true,
+    "policyFits": true,
+    "policyWordsIntact": true,
+    "policyCloseIntact": true,
+    "requests": 4,
+    "errorGeometry": {
+      "overflow": false,
+      "brokenImages": 0
+    },
+    "axe": [],
+    "pageErrors": []
+  },
+  {
+    "id": "light-1366x768",
+    "engine": "chromium",
+    "mode": "light",
+    "width": 1366,
+    "height": 768,
+    "focusIndicator": true,
+    "policyFocus": true,
+    "policyContained": true,
+    "policyFits": true,
+    "policyWordsIntact": true,
+    "policyCloseIntact": true,
+    "requests": 4,
+    "errorGeometry": {
+      "overflow": false,
+      "brokenImages": 0
+    },
+    "axe": [],
+    "pageErrors": []
+  },
+  {
+    "id": "light-1280x720",
+    "engine": "chromium",
+    "mode": "light",
+    "width": 1280,
+    "height": 720,
+    "focusIndicator": true,
+    "policyFocus": true,
+    "policyContained": true,
+    "policyFits": true,
+    "policyWordsIntact": true,
+    "policyCloseIntact": true,
+    "requests": 4,
+    "errorGeometry": {
+      "overflow": false,
+      "brokenImages": 0
+    },
+    "axe": [],
+    "pageErrors": []
+  },
+  {
+    "id": "light-1024x768",
+    "engine": "chromium",
+    "mode": "light",
+    "width": 1024,
+    "height": 768,
+    "focusIndicator": true,
+    "policyFocus": true,
+    "policyContained": true,
+    "policyFits": true,
+    "policyWordsIntact": true,
+    "policyCloseIntact": true,
+    "requests": 4,
+    "errorGeometry": {
+      "overflow": false,
+      "brokenImages": 0
+    },
+    "axe": [],
+    "pageErrors": []
+  },
+  {
+    "id": "light-768x1024",
+    "engine": "chromium",
+    "mode": "light",
+    "width": 768,
+    "height": 1024,
+    "focusIndicator": true,
+    "policyFocus": true,
+    "policyContained": true,
+    "policyFits": true,
+    "policyWordsIntact": true,
+    "policyCloseIntact": true,
+    "requests": 4,
+    "errorGeometry": {
+      "overflow": false,
+      "brokenImages": 0
+    },
+    "axe": [],
+    "pageErrors": []
+  },
+  {
+    "id": "light-430x932",
+    "engine": "chromium",
+    "mode": "light",
+    "width": 430,
+    "height": 932,
+    "focusIndicator": true,
+    "policyFocus": true,
+    "policyContained": true,
+    "policyFits": true,
+    "policyWordsIntact": true,
+    "policyCloseIntact": true,
+    "requests": 4,
+    "errorGeometry": {
+      "overflow": false,
+      "brokenImages": 0
+    },
+    "axe": [],
+    "pageErrors": []
+  },
+  {
+    "id": "light-390x844",
+    "engine": "chromium",
+    "mode": "light",
+    "width": 390,
+    "height": 844,
+    "focusIndicator": true,
+    "policyFocus": true,
+    "policyContained": true,
+    "policyFits": true,
+    "policyWordsIntact": true,
+    "policyCloseIntact": true,
+    "requests": 4,
+    "errorGeometry": {
+      "overflow": false,
+      "brokenImages": 0
+    },
+    "axe": [],
+    "pageErrors": []
+  },
+  {
+    "id": "light-360x800",
+    "engine": "chromium",
+    "mode": "light",
+    "width": 360,
+    "height": 800,
+    "focusIndicator": true,
+    "policyFocus": true,
+    "policyContained": true,
+    "policyFits": true,
+    "policyWordsIntact": true,
+    "policyCloseIntact": true,
+    "requests": 4,
+    "errorGeometry": {
+      "overflow": false,
+      "brokenImages": 0
+    },
+    "axe": [],
+    "pageErrors": []
+  },
+  {
+    "id": "light-320x568",
+    "engine": "chromium",
+    "mode": "light",
+    "width": 320,
+    "height": 568,
+    "focusIndicator": true,
+    "policyFocus": true,
+    "policyContained": true,
+    "policyFits": true,
+    "policyWordsIntact": true,
+    "policyCloseIntact": true,
+    "requests": 4,
+    "errorGeometry": {
+      "overflow": false,
+      "brokenImages": 0
+    },
+    "axe": [],
+    "pageErrors": []
+  },
+  {
+    "id": "light-844x390",
+    "engine": "chromium",
+    "mode": "light",
+    "width": 844,
+    "height": 390,
+    "focusIndicator": true,
+    "policyFocus": true,
+    "policyContained": true,
+    "policyFits": true,
+    "policyWordsIntact": true,
+    "policyCloseIntact": true,
+    "requests": 4,
+    "errorGeometry": {
+      "overflow": false,
+      "brokenImages": 0
+    },
+    "axe": [],
+    "pageErrors": []
+  },
+  {
+    "id": "light-568x320",
+    "engine": "chromium",
+    "mode": "light",
+    "width": 568,
+    "height": 320,
+    "focusIndicator": true,
+    "policyFocus": true,
+    "policyContained": true,
+    "policyFits": true,
+    "policyWordsIntact": true,
+    "policyCloseIntact": true,
+    "requests": 4,
+    "errorGeometry": {
+      "overflow": false,
+      "brokenImages": 0
+    },
+    "axe": [],
+    "pageErrors": []
+  },
+  {
+    "id": "dark-large-1920x1080",
+    "engine": "chromium",
+    "mode": "dark-large",
+    "width": 1920,
+    "height": 1080,
+    "focusIndicator": true,
+    "policyFocus": true,
+    "policyContained": true,
+    "policyFits": true,
+    "policyWordsIntact": true,
+    "policyCloseIntact": true,
+    "requests": 4,
+    "errorGeometry": {
+      "overflow": false,
+      "brokenImages": 0
+    },
+    "axe": [],
+    "pageErrors": []
+  },
+  {
+    "id": "dark-large-1440x900",
+    "engine": "chromium",
+    "mode": "dark-large",
+    "width": 1440,
+    "height": 900,
+    "focusIndicator": true,
+    "policyFocus": true,
+    "policyContained": true,
+    "policyFits": true,
+    "policyWordsIntact": true,
+    "policyCloseIntact": true,
+    "requests": 4,
+    "errorGeometry": {
+      "overflow": false,
+      "brokenImages": 0
+    },
+    "axe": [],
+    "pageErrors": []
+  },
+  {
+    "id": "dark-large-1366x768",
+    "engine": "chromium",
+    "mode": "dark-large",
+    "width": 1366,
+    "height": 768,
+    "focusIndicator": true,
+    "policyFocus": true,
+    "policyContained": true,
+    "policyFits": true,
+    "policyWordsIntact": true,
+    "policyCloseIntact": true,
+    "requests": 4,
+    "errorGeometry": {
+      "overflow": false,
+      "brokenImages": 0
+    },
+    "axe": [],
+    "pageErrors": []
+  },
+  {
+    "id": "dark-large-1280x720",
+    "engine": "chromium",
+    "mode": "dark-large",
+    "width": 1280,
+    "height": 720,
+    "focusIndicator": true,
+    "policyFocus": true,
+    "policyContained": true,
+    "policyFits": true,
+    "policyWordsIntact": true,
+    "policyCloseIntact": true,
+    "requests": 4,
+    "errorGeometry": {
+      "overflow": false,
+      "brokenImages": 0
+    },
+    "axe": [],
+    "pageErrors": []
+  },
+  {
+    "id": "dark-large-1024x768",
+    "engine": "chromium",
+    "mode": "dark-large",
+    "width": 1024,
+    "height": 768,
+    "focusIndicator": true,
+    "policyFocus": true,
+    "policyContained": true,
+    "policyFits": true,
+    "policyWordsIntact": true,
+    "policyCloseIntact": true,
+    "requests": 4,
+    "errorGeometry": {
+      "overflow": false,
+      "brokenImages": 0
+    },
+    "axe": [],
+    "pageErrors": []
+  },
+  {
+    "id": "dark-large-768x1024",
+    "engine": "chromium",
+    "mode": "dark-large",
+    "width": 768,
+    "height": 1024,
+    "focusIndicator": true,
+    "policyFocus": true,
+    "policyContained": true,
+    "policyFits": true,
+    "policyWordsIntact": true,
+    "policyCloseIntact": true,
+    "requests": 4,
+    "errorGeometry": {
+      "overflow": false,
+      "brokenImages": 0
+    },
+    "axe": [],
+    "pageErrors": []
+  },
+  {
+    "id": "dark-large-430x932",
+    "engine": "chromium",
+    "mode": "dark-large",
+    "width": 430,
+    "height": 932,
+    "focusIndicator": true,
+    "policyFocus": true,
+    "policyContained": true,
+    "policyFits": true,
+    "policyWordsIntact": true,
+    "policyCloseIntact": true,
+    "requests": 4,
+    "errorGeometry": {
+      "overflow": false,
+      "brokenImages": 0
+    },
+    "axe": [],
+    "pageErrors": []
+  },
+  {
+    "id": "dark-large-390x844",
+    "engine": "chromium",
+    "mode": "dark-large",
+    "width": 390,
+    "height": 844,
+    "focusIndicator": true,
+    "policyFocus": true,
+    "policyContained": true,
+    "policyFits": true,
+    "policyWordsIntact": true,
+    "policyCloseIntact": true,
+    "requests": 4,
+    "errorGeometry": {
+      "overflow": false,
+      "brokenImages": 0
+    },
+    "axe": [],
+    "pageErrors": []
+  },
+  {
+    "id": "dark-large-360x800",
+    "engine": "chromium",
+    "mode": "dark-large",
+    "width": 360,
+    "height": 800,
+    "focusIndicator": true,
+    "policyFocus": true,
+    "policyContained": true,
+    "policyFits": true,
+    "policyWordsIntact": true,
+    "policyCloseIntact": true,
+    "requests": 4,
+    "errorGeometry": {
+      "overflow": false,
+      "brokenImages": 0
+    },
+    "axe": [],
+    "pageErrors": []
+  },
+  {
+    "id": "dark-large-320x568",
+    "engine": "chromium",
+    "mode": "dark-large",
+    "width": 320,
+    "height": 568,
+    "focusIndicator": true,
+    "policyFocus": true,
+    "policyContained": true,
+    "policyFits": true,
+    "policyWordsIntact": true,
+    "policyCloseIntact": true,
+    "requests": 4,
+    "errorGeometry": {
+      "overflow": false,
+      "brokenImages": 0
+    },
+    "axe": [],
+    "pageErrors": []
+  },
+  {
+    "id": "dark-large-844x390",
+    "engine": "chromium",
+    "mode": "dark-large",
+    "width": 844,
+    "height": 390,
+    "focusIndicator": true,
+    "policyFocus": true,
+    "policyContained": true,
+    "policyFits": true,
+    "policyWordsIntact": true,
+    "policyCloseIntact": true,
+    "requests": 4,
+    "errorGeometry": {
+      "overflow": false,
+      "brokenImages": 0
+    },
+    "axe": [],
+    "pageErrors": []
+  },
+  {
+    "id": "dark-large-568x320",
+    "engine": "chromium",
+    "mode": "dark-large",
+    "width": 568,
+    "height": 320,
+    "focusIndicator": true,
+    "policyFocus": true,
+    "policyContained": true,
+    "policyFits": true,
+    "policyWordsIntact": true,
+    "policyCloseIntact": true,
+    "requests": 4,
+    "errorGeometry": {
+      "overflow": false,
+      "brokenImages": 0
+    },
+    "axe": [],
+    "pageErrors": []
+  },
+  {
+    "role": "care",
+    "width": 320,
+    "height": 568,
+    "remember": false,
+    "patientId": true,
+    "realLogin": true,
+    "httpOnly": true,
+    "persistenceCorrect": true,
+    "reloadAuthenticated": true
+  },
+  {
+    "role": "care",
+    "width": 1440,
+    "height": 900,
+    "remember": true,
+    "patientId": false,
+    "realLogin": true,
+    "httpOnly": true,
+    "persistenceCorrect": true,
+    "reloadAuthenticated": true
+  },
+  {
+    "role": "clinician",
+    "width": 768,
+    "height": 1024,
+    "remember": false,
+    "patientId": false,
+    "realLogin": true,
+    "httpOnly": true,
+    "persistenceCorrect": true,
+    "reloadAuthenticated": true
+  },
+  {
+    "role": "admin",
+    "width": 390,
+    "height": 844,
+    "remember": true,
+    "patientId": false,
+    "realLogin": true,
+    "httpOnly": true,
+    "persistenceCorrect": true,
+    "reloadAuthenticated": true
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "command": "npm run verify",
+    "exitCode": 0
+  },
+  {
+    "command": "npm run test:app-loading",
+    "exitCode": 0
+  },
+  {
+    "command": "npm run build",
+    "exitCode": 0
+  }
+]

@@ -402,8 +402,9 @@ test('registration lets the server assign the stored short tag without a client-
   expect(screen.queryByLabelText('Password')).toBeNull();
   fireEvent.click(screen.getByRole('button', { name: 'Continue to password' }));
   expect(
-    await screen.findByText('You will receive a tag such as User-123'),
+    await screen.findByText(/You will receive a tag such as/),
   ).toBeTruthy();
+  expect(screen.getByText('User-123')).toBeTruthy();
   expect(screen.queryByLabelText('Community handle')).toBeNull();
   fireEvent.change(screen.getByPlaceholderText('At least 8 characters'), {
     target: { value: 'Registration-fixture-password!' },

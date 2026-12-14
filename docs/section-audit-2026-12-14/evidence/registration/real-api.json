@@ -1,0 +1,46 @@
+[
+  {
+    "kind": "expired",
+    "rejected": true
+  },
+  {
+    "kind": "revoked",
+    "rejected": true
+  },
+  {
+    "kind": "new",
+    "condition": "FTD",
+    "registered": true,
+    "normalPersistentCookie": true,
+    "identityVerified": true,
+    "serverAssignedTag": true,
+    "guidelinesAcknowledged": true,
+    "reload": true,
+    "reuseRejected": true,
+    "tokenRemoved": true,
+    "passwordNotStored": true,
+    "axe": []
+  },
+  {
+    "kind": "new",
+    "condition": "AD",
+    "registered": true,
+    "normalPersistentCookie": true,
+    "identityVerified": true,
+    "serverAssignedTag": true,
+    "guidelinesAcknowledged": true,
+    "reload": true,
+    "reuseRejected": true,
+    "tokenRemoved": true,
+    "passwordNotStored": true,
+    "axe": []
+  },
+  {
+    "kind": "duplicate",
+    "rejected": true,
+    "signInGuidance": true,
+    "emailPrefilled": true,
+    "existingPasswordUnchanged": true,
+    "normalLogin": true
+  }
+]

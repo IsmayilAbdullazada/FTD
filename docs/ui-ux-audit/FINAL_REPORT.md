@@ -1,5 +1,7 @@
 # FTD UI/UX audit — final report
 
+> Historical audit record: completion statements below apply to the earlier audit scope. The current sequential re-audit remains in progress; see [current coverage](../section-audit-2026-12-14/COVERAGE.md).
+
 ## Outcome
 
 The isolated application was audited and refined across all **12 discovered route families**, **three authenticated roles plus public access**, and **30 enumerated workflow groups**. **15 grouped UI findings were implemented and verified: 7 P1 and 8 P2; no P0 was observed.** No known actionable high-priority finding remains in the tested scope.

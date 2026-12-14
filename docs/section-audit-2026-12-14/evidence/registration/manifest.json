@@ -1,0 +1,185 @@
+{
+  "baseline": "60743f5ebaa48cc3eb5d75f59c2ae77ebd9826aa",
+  "sourceFiles": {
+    "scripts/ui-recovery-audit.mjs": "849b36eaccd74c2d67a1ff1eea701f32a454a4ff7abe9117b1b8a31a2e164833",
+    "scripts/ui-registration-audit.mjs": "39ac92229d2519ebd78d5e07c7770dcb3b82d0a889b8e804dbb10a4f63e7a040",
+    "src/app/hooks/useAppController.ts": "39a774fb6afac3021be0ef4b5242b212892e148c330cf4c5e3dca75e8ca7f588",
+    "src/features/auth/api/authApi.test.ts": "33046922f56e4746e5c31a72c09429e52831f2389ccbf024fd140be1e101854a",
+    "src/features/auth/api/authApi.ts": "381c4cf4e3cad0cd8bc7989c6872d2479aea00925b4f53877a86eb91482dd2cc",
+    "src/features/auth/components/AuthScreens.test.tsx": "2f6ed1aa7b6811f50e83429bc59c5eb9b63b88e0a5221768049ae9633db80279",
+    "src/features/auth/components/AuthScreens.tsx": "d0b83395ede2f65dd7a18e5e6db629212dc3e29b6fdc51c9ce2236f2f02ae80b",
+    "src/features/auth/components/RecoveryPanel.tsx": "7ed94b2443f0239174b117299bee8695074f0a02ee68ae8f53b2411d87bdc096",
+    "src/features/auth/components/RecoveryValidation.test.tsx": "20119aca40889b0b5acf08a91c922ecb85129d611d7cc3c8ad6b160f3ed5563a",
+    "src/features/auth/components/RegistrationFlow.test.tsx": "fd8251676f9b5f7ec59647e7184bf1fe2d45da399633b2922ffcccc228b860c4",
+    "src/features/auth/components/RegistrationPanel.tsx": "168861d76ab2358060941a2f527a54829564b5678d3ab0db4eca18502a2b9163",
+    "src/features/auth/hooks/useAuthScreens.ts": "0a6a3bf8c593ad08cd57a8645ee96c24605e0ccc32192e1dd67dd6118a92dacb",
+    "src/features/policies/components/GuidelinesAcknowledgment.tsx": "daa5f922ca39e753f30867e8e735816a53f510f7a0da6d65357b2fcc037249d1"
+  },
+  "files": [
+    {
+      "path": "SCANS.md",
+      "bytes": 848,
+      "sha256": "f3152831f07877afc7e848608aa53f6166c882be55555b6997804ef6cb04e5bd"
+    },
+    {
+      "path": "acceptance-summary.json",
+      "bytes": 1475,
+      "sha256": "c5460758e8c544c10e8ff29d4310aabb4b6613002c4059ef5861271827af3a83"
+    },
+    {
+      "path": "baseline-reproductions.json",
+      "bytes": 4379,
+      "sha256": "027691a1e984b3f1f6e88ab4a08d50bbbe19674eb1f61fc68a63f306427364a7"
+    },
+    {
+      "path": "core-chromium.json",
+      "bytes": 103591,
+      "sha256": "d573c71b71871a6f188f0d5c3c2e0f6ef985347419a25c90c54ebbada75f6354"
+    },
+    {
+      "path": "core-firefox.json",
+      "bytes": 103567,
+      "sha256": "c686bcdc6d76280fa6d46edff449df9e0f6f233dd1d23a1f4bfc6d78d6960089"
+    },
+    {
+      "path": "core-webkit.json",
+      "bytes": 104803,
+      "sha256": "34fabeb722906edb6c3b37c4f39d72f6bade8af4e07580dc29fc737183889be0"
+    },
+    {
+      "path": "excluded-touch-scan.json",
+      "bytes": 2216,
+      "sha256": "c34869364b27c4d95b4487505735032e2fd26865e6c08ceabc7c3ebefeda2006"
+    },
+    {
+      "path": "firefox-policy-after-validation.png",
+      "bytes": 150807,
+      "sha256": "a28dad0b1abdeb7d76200660cc9c55a19d625d211a2ffa09c1928990e078f3c4"
+    },
+    {
+      "path": "gates.json",
+      "bytes": 192,
+      "sha256": "a2a19d0e5bf60431a84da9ac4f471cba355436f7fee868e25cde3fff924449f9"
+    },
+    {
+      "path": "landing-after-chromium.png",
+      "bytes": 39193,
+      "sha256": "4ae49c49e909275a546ef2e6e55a56e010f72b9e418a1ecfb415aaf5586139cd"
+    },
+    {
+      "path": "landing-after-firefox.png",
+      "bytes": 46120,
+      "sha256": "dcb6b16ea2f4b649c7087f88ef19776f176ad2fc20c011f62fb3b42311060250"
+    },
+    {
+      "path": "landing-after-webkit.png",
+      "bytes": 44445,
+      "sha256": "604bf5145f683072bca30b65d23e36826f00a65708343a1fb5de1736fa99dd6f"
+    },
+    {
+      "path": "landing-before.json",
+      "bytes": 587,
+      "sha256": "db6677ea90a69386c3209e4541e7cc4dcb838bf9abcca58e285cb073fbc15403"
+    },
+    {
+      "path": "landing-before.png",
+      "bytes": 43487,
+      "sha256": "8712aaf42331c660297007d435bfeb6657137529f0646b0920d7ea4aa9e23a19"
+    },
+    {
+      "path": "landing-chromium.json",
+      "bytes": 6954,
+      "sha256": "18d35a63af211e5ccb4f465052d13bdef31c829a261b27c75b7113749ba889e4"
+    },
+    {
+      "path": "landing-firefox.json",
+      "bytes": 7095,
+      "sha256": "45fdc6e86fe148920e7816632156dda4bd064361ea26be4f6eea13444878cc01"
+    },
+    {
+      "path": "landing-webkit.json",
+      "bytes": 6902,
+      "sha256": "1b9a4fffc2abd5bceb9ffab7a399f307f8e615fe73a0227221e37721ede9b887"
+    },
+    {
+      "path": "long-invitation.png",
+      "bytes": 119176,
+      "sha256": "3125aff6fc4049cb74b0897b27eb1d7f7b9e2184704aa13e4197e4ffcaf7f766"
+    },
+    {
+      "path": "lookup-after.png",
+      "bytes": 67602,
+      "sha256": "b1603e8c74d5f5916330bdef5a6b1940ae648ed42de3b2a5a0d6d5f4ecfce0da"
+    },
+    {
+      "path": "lookup-before.png",
+      "bytes": 74075,
+      "sha256": "aa0eb7a1ed83a1338ce32613e67399ff404fd808f19e53183814c98f79641c82"
+    },
+    {
+      "path": "narrow-password-after.png",
+      "bytes": 109780,
+      "sha256": "e5b682ac845d4789587525a0209e6fce68ec46f31d8e8d208326bbeab37ac78f"
+    },
+    {
+      "path": "narrow-password-before.png",
+      "bytes": 103303,
+      "sha256": "b5786e889f9c5f7ead4ec69c39eafde9c9ddbbb7cadc3c040a1ed0da3f9ff61d"
+    },
+    {
+      "path": "native-zoom.json",
+      "bytes": 4526,
+      "sha256": "f80b9b435ee1ec9ce6d50b3e4fbc7bd1a59453717a88db96dbab4ab1ea18da22"
+    },
+    {
+      "path": "pending-contrast-probe.json",
+      "bytes": 269,
+      "sha256": "bd885aaf0798d8eafedaf148eb221c313bdce8a4f190c35026181ea66168d162"
+    },
+    {
+      "path": "real-AD-password.png",
+      "bytes": 114160,
+      "sha256": "4076c913381c065c5489a12a000192295782e068f985ab5d20ed3ac334437377"
+    },
+    {
+      "path": "real-api.json",
+      "bytes": 937,
+      "sha256": "63bd6dcf7f32b03640d61fb3ce9511212c96fc270a8abb72ad4e8d0f19c7963c"
+    },
+    {
+      "path": "real-duplicate-conflict.png",
+      "bytes": 91326,
+      "sha256": "3598e15bf10baf48685395fb5e661936167da3f0016d86132a32666d4bb4f619"
+    },
+    {
+      "path": "signin-regression.json",
+      "bytes": 11172,
+      "sha256": "166307aab761bb3d26ec071ef1edd81ee7e847826b83734fb015036e988fe053"
+    },
+    {
+      "path": "timeout-guidance.png",
+      "bytes": 123649,
+      "sha256": "e21d16663192d70c806ca750b6c4bebc70becd3c6201ae6d4afc73ece7b3da81"
+    },
+    {
+      "path": "touch-policy-after-validation.png",
+      "bytes": 83499,
+      "sha256": "916cf1965ec2865d0f4ae18098b362813d46c535ae8fe97b2976e264c4de87b1"
+    },
+    {
+      "path": "touch-registration-retry.png",
+      "bytes": 215203,
+      "sha256": "683eec002b79b0e60a0eb8737959f0ffd0977e755c7d3d9ed6c491af39b4b4d8"
+    },
+    {
+      "path": "touch.json",
+      "bytes": 5212,
+      "sha256": "6cf3d6f1d5b9c7ff1d3c889e5f5a43ea4b27d09191a1c599f627af0395afd67a"
+    },
+    {
+      "path": "zoom-200-focus.png",
+      "bytes": 68143,
+      "sha256": "b7ef08a77591064e3c3f310f326f495b77e837c382495347921e9825ed5fe542"
+    }
+  ]
+}

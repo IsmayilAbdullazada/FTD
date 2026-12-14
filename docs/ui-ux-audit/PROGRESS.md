@@ -1,5 +1,7 @@
 # Audit progress and delivery log
 
+> Historical audit record: completion statements below apply to the earlier audit scope. The current sequential re-audit remains in progress; see [current coverage](../section-audit-2026-12-14/COVERAGE.md).
+
 ## Completed audit
 
 The defined local audit matrix is complete: 12 route families, public plus three authenticated roles, 30 workflow groups, ten sizes in Chromium/Firefox/WebKit, actual 125/150/200% Chromium zoom, root-text resizing and targeted accessibility/recovery/mutation states. Fifteen grouped findings are resolved (7 P1, 8 P2). External physical-device, real AT and production-only checks remain explicitly blocked in MASTER_CHECKLIST.

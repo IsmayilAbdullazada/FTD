@@ -1,0 +1,29 @@
+[
+  {
+    "profile": false,
+    "mode": "light",
+    "width": 1920,
+    "height": 1080,
+    "pointerOpened": true,
+    "clicks": 1,
+    "writes": 0
+  },
+  {
+    "profile": false,
+    "mode": "light",
+    "width": 1440,
+    "height": 900,
+    "pointerOpened": true,
+    "clicks": 1,
+    "writes": 0
+  },
+  {
+    "profile": false,
+    "mode": "light",
+    "width": 1366,
+    "height": 768,
+    "pointerOpened": false,
+    "clicks": 0,
+    "writes": 0
+  }
+]

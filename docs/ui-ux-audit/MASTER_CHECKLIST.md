@@ -1,5 +1,7 @@
 # Master audit checklist
 
+> Historical audit record: completion statements below apply to the earlier audit scope. The current sequential re-audit remains in progress; see [current coverage](../section-audit-2026-12-14/COVERAGE.md).
+
 Status: local audit and final verification complete; delivery branch `feat/audit-completion`. Scope is the actual isolated FTD application with public, care-partner, clinician and system-admin access. No production data or credentials were used. Evidence paths are relative to `/workspace/work/ui-audit/evidence/`.
 
 ## Implemented findings

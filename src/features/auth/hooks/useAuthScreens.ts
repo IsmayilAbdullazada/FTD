@@ -153,7 +153,7 @@ export function useAuthScreens({
   }, [mode]);
 
   // Invite / Register State
-  const [inviteToken, setInviteToken] = useState(initialToken || '');
+  const [inviteToken, setInviteTokenValue] = useState(initialToken || '');
   const [inviteData, setInviteData] = useState<{
     email: string;
     firstName: string;
@@ -165,12 +165,60 @@ export function useAuthScreens({
   const [registerPassword, setRegisterPassword] = useState('');
   const [registerError, setRegisterError] = useState<string | null>(null);
   const [isRegistering, setIsRegistering] = useState(false);
+  const invitationOperation = useRef(0);
+  const registrationOperation = useRef(0);
+
+  useEffect(() => {
+    if (mode !== 'register') {
+      invitationOperation.current += 1;
+      registrationOperation.current += 1;
+      setInviteTokenValue('');
+      setInviteData(null);
+      setLoadingInvite(false);
+      setIsRegistering(false);
+      setRegisterError(null);
+      setRegisterPassword('');
+      setRegistration({
+        step: 'details',
+        details: { ...emptyCarePartnerDetails },
+        acceptedGuidelines: false,
+      });
+    }
+  }, [mode]);
+  useEffect(
+    () => () => {
+      invitationOperation.current += 1;
+      registrationOperation.current += 1;
+    },
+    [],
+  );
+
+  const setInviteToken = (value: string) => {
+    invitationOperation.current += 1;
+    setLoadingInvite(false);
+    setRegisterError(null);
+    setInviteTokenValue(value);
+  };
+  const resetInvitation = () => {
+    invitationOperation.current += 1;
+    registrationOperation.current += 1;
+    setInviteTokenValue('');
+    setInviteData(null);
+    setLoadingInvite(false);
+    setRegisterPassword('');
+    setRegisterError(null);
+    setRegistration({
+      step: 'details',
+      details: { ...emptyCarePartnerDetails },
+      acceptedGuidelines: false,
+    });
+  };
 
   // If initialToken was provided, switch to register mode and load invitation
   useEffect(() => {
     if (initialToken) {
       setMode('register');
-      setInviteToken(initialToken);
+      setInviteTokenValue(initialToken);
       loadInvitation(initialToken);
     }
   }, [initialToken]);
@@ -209,14 +257,25 @@ export function useAuthScreens({
   }, []);
 
   const loadInvitation = async (token: string) => {
+    const operation = ++invitationOperation.current;
+    registrationOperation.current += 1;
+    setIsRegistering(false);
     setLoadingInvite(true);
     setRegisterError(null);
+    setInviteData(null);
+    setRegisterPassword('');
+    setRegistration({
+      step: 'details',
+      details: { ...emptyCarePartnerDetails },
+      acceptedGuidelines: false,
+    });
     try {
       const normalized = invitationToken(token);
       if (!normalized)
         throw new Error('Enter a valid invitation code or link.');
+      setInviteTokenValue(normalized);
       const res = await authApi.getInvitation(normalized);
-      setInviteToken(normalized);
+      if (operation !== invitationOperation.current) return;
       setInviteData(res.invitation);
       setRegisterPassword('');
       setRegistration({
@@ -225,13 +284,17 @@ export function useAuthScreens({
         acceptedGuidelines: false,
       });
     } catch (err: unknown) {
+      if (operation !== invitationOperation.current) return;
       reportError('Failed to load invitation:', err);
       setRegisterError(
-        (err instanceof Error ? err.message : undefined) ||
-          'Invitation not found or expired.',
+        (err instanceof TypeError || err instanceof SyntaxError
+          ? 'Could not check this invitation. Check your connection and try again.'
+          : err instanceof Error
+            ? err.message
+            : undefined) || 'Invitation not found or expired.',
       );
     } finally {
-      setLoadingInvite(false);
+      if (operation === invitationOperation.current) setLoadingInvite(false);
     }
   };
 
@@ -295,6 +358,7 @@ export function useAuthScreens({
 
   const handleConfirmPasswordReset = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isSendingReset) return;
     if (!resetToken) {
       setResetError('Reset link is missing. Request a new link.');
       return;
@@ -311,16 +375,20 @@ export function useAuthScreens({
       );
       return;
     }
-    if (!recovery.acceptedGuidelines) {
-      setResetError('Please read and agree to the Community Guidelines.');
+    if (!newPassword || newPassword.length < 8 || newPassword.length > 128) {
+      setResetError('Please choose a new password with 8 to 128 characters.');
       return;
     }
-    if (!newPassword || newPassword.length < 8) {
-      setResetError('Password must be at least 8 characters long.');
+    if (!confirmPassword) {
+      setResetError('Please confirm your new password.');
       return;
     }
     if (newPassword !== confirmPassword) {
       setResetError('Passwords do not match. Please re-enter.');
+      return;
+    }
+    if (!recovery.acceptedGuidelines) {
+      setResetError('Please read and agree to the Community Guidelines.');
       return;
     }
 
@@ -371,6 +439,7 @@ export function useAuthScreens({
 
   const handleCompleteRegistration = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isRegistering) return;
     if (!inviteToken.trim()) {
       setRegisterError('Invitation token is required.');
       return;
@@ -382,15 +451,20 @@ export function useAuthScreens({
       );
       return;
     }
+    if (
+      !registerPassword ||
+      registerPassword.length < 8 ||
+      registerPassword.length > 128
+    ) {
+      setRegisterError('Please choose a password with 8 to 128 characters.');
+      return;
+    }
     if (!registration.acceptedGuidelines) {
       setRegisterError('Please read and agree to the Community Guidelines.');
       return;
     }
-    if (!registerPassword || registerPassword.length < 8) {
-      setRegisterError('Please choose a password with at least 8 characters.');
-      return;
-    }
 
+    const operation = ++registrationOperation.current;
     setIsRegistering(true);
     setRegisterError(null);
     try {
@@ -403,18 +477,26 @@ export function useAuthScreens({
         lastName: inviteData?.lastName,
       });
 
+      if (operation !== registrationOperation.current) return;
       setInviteData(null);
-      setInviteToken('');
+      setInviteTokenValue('');
       setRegisterError(null);
       onLoginSuccess(res.user);
     } catch (err: unknown) {
+      if (operation !== registrationOperation.current) return;
       reportError('Registration failed:', err);
       setRegisterError(
-        (err instanceof Error ? err.message : undefined) ||
+        (err instanceof ApiError && err.status === 409
+          ? 'An account with these details already exists. Try signing in, or contact your care team for help.'
+          : err instanceof TypeError || err instanceof SyntaxError
+            ? 'Could not complete account setup. Check your connection, then try signing in with the invited email.'
+            : err instanceof Error
+              ? err.message
+              : undefined) ||
           'Could not complete registration. Token may be invalid.',
       );
     } finally {
-      setIsRegistering(false);
+      if (operation === registrationOperation.current) setIsRegistering(false);
     }
   };
 
@@ -458,6 +540,7 @@ export function useAuthScreens({
     retryResetContext: () => setResetContextAttempt((attempt) => attempt + 1),
     inviteToken,
     setInviteToken,
+    resetInvitation,
     inviteData,
     setInviteData,
     loadingInvite,

@@ -1,5 +1,7 @@
 # Audit handoff and reproducibility
 
+> Historical audit record: completion statements below apply to the earlier audit scope. The current sequential re-audit remains in progress; see [current coverage](../section-audit-2026-12-14/COVERAGE.md).
+
 The defined local audit is complete. Read FINAL_REPORT for scope, PAGE_INVENTORY for the 12 routes/30 workflows, MASTER_CHECKLIST for 15 resolved findings and three external blockers, and SCREENSHOT_INDEX for evidence. Do not restart the completed audit merely because historical directories contain superseded findings.
 
 ## Current repository and delivery

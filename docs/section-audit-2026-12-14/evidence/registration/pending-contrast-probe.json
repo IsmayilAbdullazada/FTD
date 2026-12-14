@@ -1,0 +1,14 @@
+{
+  "before": {
+    "disabled": true,
+    "opacity": "1",
+    "color": "oklch(0.554 0.046 257.416992)"
+  },
+  "pendingViolations": [],
+  "after": {
+    "disabled": false,
+    "opacity": "1",
+    "color": "oklch(0.554 0.046 257.416992)"
+  },
+  "settledViolations": []
+}

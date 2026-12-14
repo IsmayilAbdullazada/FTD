@@ -1,0 +1,4802 @@
+[
+  {
+    "id": "light-1920x1080",
+    "engine": "webkit",
+    "mode": "light",
+    "width": 1920,
+    "height": 1080,
+    "condition": "FTD",
+    "checks": [
+      {
+        "name": "lookup-empty",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "lookup-invalid",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "lookup-focus",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "lookup-hover",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "lookup-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "lookup-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "lookup-expired",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "newer-invitation",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "abandoned-lookup",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "initial-expired-link",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "long-invitation",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "initial-valid-link",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "intake",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "intake-validation",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "password-form",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "guidelines",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "register-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "register-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "register-conflict",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "register-timeout",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "registration-success",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      }
+    ],
+    "keyboardLookup": true,
+    "invalidInvitations": true,
+    "staleLookupIgnored": true,
+    "abandonedLookupIgnored": true,
+    "identityShown": true,
+    "replacementCleared": true,
+    "intakeValidation": true,
+    "intactWords": true,
+    "policyKeyboard": true,
+    "agreementRequired": true,
+    "pendingLocked": true,
+    "timeoutRecovered": true,
+    "conflictGuidance": true,
+    "initialLinksValidated": true,
+    "longEmailWrapped": true,
+    "writeNotAutoRetried": true,
+    "normalizedPayload": true,
+    "success": true,
+    "reload": true,
+    "tokenRemoved": true,
+    "lookupCalls": 16,
+    "registrationCalls": 5
+  },
+  {
+    "id": "light-1440x900",
+    "engine": "webkit",
+    "mode": "light",
+    "width": 1440,
+    "height": 900,
+    "condition": "AD",
+    "checks": [
+      {
+        "name": "lookup-empty",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "lookup-invalid",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "lookup-focus",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "lookup-hover",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "lookup-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "lookup-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "lookup-expired",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "newer-invitation",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "abandoned-lookup",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "initial-expired-link",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "long-invitation",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "initial-valid-link",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "intake",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "intake-validation",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "password-form",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "guidelines",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "register-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "register-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "register-conflict",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "register-timeout",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "registration-success",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      }
+    ],
+    "keyboardLookup": true,
+    "invalidInvitations": true,
+    "staleLookupIgnored": true,
+    "abandonedLookupIgnored": true,
+    "identityShown": true,
+    "replacementCleared": true,
+    "intakeValidation": true,
+    "intactWords": true,
+    "policyKeyboard": true,
+    "agreementRequired": true,
+    "pendingLocked": true,
+    "timeoutRecovered": true,
+    "conflictGuidance": true,
+    "initialLinksValidated": true,
+    "longEmailWrapped": true,
+    "writeNotAutoRetried": true,
+    "normalizedPayload": true,
+    "success": true,
+    "reload": true,
+    "tokenRemoved": true,
+    "lookupCalls": 16,
+    "registrationCalls": 5
+  },
+  {
+    "id": "light-1366x768",
+    "engine": "webkit",
+    "mode": "light",
+    "width": 1366,
+    "height": 768,
+    "condition": "FTD",
+    "checks": [
+      {
+        "name": "lookup-empty",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "lookup-invalid",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "lookup-focus",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "lookup-hover",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "lookup-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "lookup-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "lookup-expired",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "newer-invitation",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "abandoned-lookup",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "initial-expired-link",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "long-invitation",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "initial-valid-link",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "intake",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "intake-validation",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "password-form",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "guidelines",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "register-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "register-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "register-conflict",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "register-timeout",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "registration-success",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      }
+    ],
+    "keyboardLookup": true,
+    "invalidInvitations": true,
+    "staleLookupIgnored": true,
+    "abandonedLookupIgnored": true,
+    "identityShown": true,
+    "replacementCleared": true,
+    "intakeValidation": true,
+    "intactWords": true,
+    "policyKeyboard": true,
+    "agreementRequired": true,
+    "pendingLocked": true,
+    "timeoutRecovered": true,
+    "conflictGuidance": true,
+    "initialLinksValidated": true,
+    "longEmailWrapped": true,
+    "writeNotAutoRetried": true,
+    "normalizedPayload": true,
+    "success": true,
+    "reload": true,
+    "tokenRemoved": true,
+    "lookupCalls": 16,
+    "registrationCalls": 5
+  },
+  {
+    "id": "light-1280x720",
+    "engine": "webkit",
+    "mode": "light",
+    "width": 1280,
+    "height": 720,
+    "condition": "AD",
+    "checks": [
+      {
+        "name": "lookup-empty",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "lookup-invalid",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "lookup-focus",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "lookup-hover",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "lookup-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "lookup-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "lookup-expired",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "newer-invitation",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "abandoned-lookup",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "initial-expired-link",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "long-invitation",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "initial-valid-link",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "intake",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "intake-validation",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "password-form",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "guidelines",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "register-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "register-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "register-conflict",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "register-timeout",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "registration-success",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      }
+    ],
+    "keyboardLookup": true,
+    "invalidInvitations": true,
+    "staleLookupIgnored": true,
+    "abandonedLookupIgnored": true,
+    "identityShown": true,
+    "replacementCleared": true,
+    "intakeValidation": true,
+    "intactWords": true,
+    "policyKeyboard": true,
+    "agreementRequired": true,
+    "pendingLocked": true,
+    "timeoutRecovered": true,
+    "conflictGuidance": true,
+    "initialLinksValidated": true,
+    "longEmailWrapped": true,
+    "writeNotAutoRetried": true,
+    "normalizedPayload": true,
+    "success": true,
+    "reload": true,
+    "tokenRemoved": true,
+    "lookupCalls": 16,
+    "registrationCalls": 5
+  },
+  {
+    "id": "light-1024x768",
+    "engine": "webkit",
+    "mode": "light",
+    "width": 1024,
+    "height": 768,
+    "condition": "FTD",
+    "checks": [
+      {
+        "name": "lookup-empty",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "lookup-invalid",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "lookup-focus",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "lookup-hover",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "lookup-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "lookup-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "lookup-expired",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "newer-invitation",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "abandoned-lookup",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "initial-expired-link",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "long-invitation",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "initial-valid-link",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "intake",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "intake-validation",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "password-form",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "guidelines",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "register-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "register-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "register-conflict",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "register-timeout",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "registration-success",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      }
+    ],
+    "keyboardLookup": true,
+    "invalidInvitations": true,
+    "staleLookupIgnored": true,
+    "abandonedLookupIgnored": true,
+    "identityShown": true,
+    "replacementCleared": true,
+    "intakeValidation": true,
+    "intactWords": true,
+    "policyKeyboard": true,
+    "agreementRequired": true,
+    "pendingLocked": true,
+    "timeoutRecovered": true,
+    "conflictGuidance": true,
+    "initialLinksValidated": true,
+    "longEmailWrapped": true,
+    "writeNotAutoRetried": true,
+    "normalizedPayload": true,
+    "success": true,
+    "reload": true,
+    "tokenRemoved": true,
+    "lookupCalls": 16,
+    "registrationCalls": 5
+  },
+  {
+    "id": "light-768x1024",
+    "engine": "webkit",
+    "mode": "light",
+    "width": 768,
+    "height": 1024,
+    "condition": "AD",
+    "checks": [
+      {
+        "name": "lookup-empty",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "lookup-invalid",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "lookup-focus",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "lookup-hover",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "lookup-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "lookup-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "lookup-expired",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "newer-invitation",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "abandoned-lookup",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "initial-expired-link",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "long-invitation",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "initial-valid-link",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "intake",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "intake-validation",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "password-form",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "guidelines",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "register-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "register-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "register-conflict",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "register-timeout",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "registration-success",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      }
+    ],
+    "keyboardLookup": true,
+    "invalidInvitations": true,
+    "staleLookupIgnored": true,
+    "abandonedLookupIgnored": true,
+    "identityShown": true,
+    "replacementCleared": true,
+    "intakeValidation": true,
+    "intactWords": true,
+    "policyKeyboard": true,
+    "agreementRequired": true,
+    "pendingLocked": true,
+    "timeoutRecovered": true,
+    "conflictGuidance": true,
+    "initialLinksValidated": true,
+    "longEmailWrapped": true,
+    "writeNotAutoRetried": true,
+    "normalizedPayload": true,
+    "success": true,
+    "reload": true,
+    "tokenRemoved": true,
+    "lookupCalls": 16,
+    "registrationCalls": 5
+  },
+  {
+    "id": "light-430x932",
+    "engine": "webkit",
+    "mode": "light",
+    "width": 430,
+    "height": 932,
+    "condition": "FTD",
+    "checks": [
+      {
+        "name": "lookup-empty",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "lookup-invalid",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "lookup-focus",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "lookup-hover",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "lookup-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "lookup-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "lookup-expired",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "newer-invitation",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "abandoned-lookup",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "initial-expired-link",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "long-invitation",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "initial-valid-link",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "intake",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "intake-validation",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "password-form",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "guidelines",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "register-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "register-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "register-conflict",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "register-timeout",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "registration-success",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      }
+    ],
+    "keyboardLookup": true,
+    "invalidInvitations": true,
+    "staleLookupIgnored": true,
+    "abandonedLookupIgnored": true,
+    "identityShown": true,
+    "replacementCleared": true,
+    "intakeValidation": true,
+    "intactWords": true,
+    "policyKeyboard": true,
+    "agreementRequired": true,
+    "pendingLocked": true,
+    "timeoutRecovered": true,
+    "conflictGuidance": true,
+    "initialLinksValidated": true,
+    "longEmailWrapped": true,
+    "writeNotAutoRetried": true,
+    "normalizedPayload": true,
+    "success": true,
+    "reload": true,
+    "tokenRemoved": true,
+    "lookupCalls": 16,
+    "registrationCalls": 5
+  },
+  {
+    "id": "light-390x844",
+    "engine": "webkit",
+    "mode": "light",
+    "width": 390,
+    "height": 844,
+    "condition": "AD",
+    "checks": [
+      {
+        "name": "lookup-empty",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "lookup-invalid",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "lookup-focus",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "lookup-hover",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "lookup-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "lookup-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "lookup-expired",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "newer-invitation",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "abandoned-lookup",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "initial-expired-link",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "long-invitation",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "initial-valid-link",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "intake",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "intake-validation",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "password-form",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "guidelines",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "register-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "register-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "register-conflict",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "register-timeout",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "registration-success",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      }
+    ],
+    "keyboardLookup": true,
+    "invalidInvitations": true,
+    "staleLookupIgnored": true,
+    "abandonedLookupIgnored": true,
+    "identityShown": true,
+    "replacementCleared": true,
+    "intakeValidation": true,
+    "intactWords": true,
+    "policyKeyboard": true,
+    "agreementRequired": true,
+    "pendingLocked": true,
+    "timeoutRecovered": true,
+    "conflictGuidance": true,
+    "initialLinksValidated": true,
+    "longEmailWrapped": true,
+    "writeNotAutoRetried": true,
+    "normalizedPayload": true,
+    "success": true,
+    "reload": true,
+    "tokenRemoved": true,
+    "lookupCalls": 16,
+    "registrationCalls": 5
+  },
+  {
+    "id": "light-360x800",
+    "engine": "webkit",
+    "mode": "light",
+    "width": 360,
+    "height": 800,
+    "condition": "FTD",
+    "checks": [
+      {
+        "name": "lookup-empty",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "lookup-invalid",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "lookup-focus",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "lookup-hover",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "lookup-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "lookup-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "lookup-expired",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "newer-invitation",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "abandoned-lookup",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "initial-expired-link",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "long-invitation",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "initial-valid-link",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "intake",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "intake-validation",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "password-form",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "guidelines",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "register-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "register-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "register-conflict",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "register-timeout",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "registration-success",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      }
+    ],
+    "keyboardLookup": true,
+    "invalidInvitations": true,
+    "staleLookupIgnored": true,
+    "abandonedLookupIgnored": true,
+    "identityShown": true,
+    "replacementCleared": true,
+    "intakeValidation": true,
+    "intactWords": true,
+    "policyKeyboard": true,
+    "agreementRequired": true,
+    "pendingLocked": true,
+    "timeoutRecovered": true,
+    "conflictGuidance": true,
+    "initialLinksValidated": true,
+    "longEmailWrapped": true,
+    "writeNotAutoRetried": true,
+    "normalizedPayload": true,
+    "success": true,
+    "reload": true,
+    "tokenRemoved": true,
+    "lookupCalls": 16,
+    "registrationCalls": 5
+  },
+  {
+    "id": "light-320x568",
+    "engine": "webkit",
+    "mode": "light",
+    "width": 320,
+    "height": 568,
+    "condition": "AD",
+    "checks": [
+      {
+        "name": "lookup-empty",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "lookup-invalid",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "lookup-focus",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "lookup-hover",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "lookup-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "lookup-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "lookup-expired",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "newer-invitation",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "abandoned-lookup",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "initial-expired-link",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "long-invitation",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "initial-valid-link",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "intake",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "intake-validation",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "password-form",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "guidelines",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "register-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "register-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "register-conflict",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "register-timeout",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "registration-success",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      }
+    ],
+    "keyboardLookup": true,
+    "invalidInvitations": true,
+    "staleLookupIgnored": true,
+    "abandonedLookupIgnored": true,
+    "identityShown": true,
+    "replacementCleared": true,
+    "intakeValidation": true,
+    "intactWords": true,
+    "policyKeyboard": true,
+    "agreementRequired": true,
+    "pendingLocked": true,
+    "timeoutRecovered": true,
+    "conflictGuidance": true,
+    "initialLinksValidated": true,
+    "longEmailWrapped": true,
+    "writeNotAutoRetried": true,
+    "normalizedPayload": true,
+    "success": true,
+    "reload": true,
+    "tokenRemoved": true,
+    "lookupCalls": 16,
+    "registrationCalls": 5
+  },
+  {
+    "id": "light-844x390",
+    "engine": "webkit",
+    "mode": "light",
+    "width": 844,
+    "height": 390,
+    "condition": "FTD",
+    "checks": [
+      {
+        "name": "lookup-empty",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "lookup-invalid",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "lookup-focus",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "lookup-hover",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "lookup-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "lookup-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "lookup-expired",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "newer-invitation",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "abandoned-lookup",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "initial-expired-link",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "long-invitation",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "initial-valid-link",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "intake",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "intake-validation",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "password-form",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "guidelines",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "register-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "register-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "register-conflict",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "register-timeout",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "registration-success",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      }
+    ],
+    "keyboardLookup": true,
+    "invalidInvitations": true,
+    "staleLookupIgnored": true,
+    "abandonedLookupIgnored": true,
+    "identityShown": true,
+    "replacementCleared": true,
+    "intakeValidation": true,
+    "intactWords": true,
+    "policyKeyboard": true,
+    "agreementRequired": true,
+    "pendingLocked": true,
+    "timeoutRecovered": true,
+    "conflictGuidance": true,
+    "initialLinksValidated": true,
+    "longEmailWrapped": true,
+    "writeNotAutoRetried": true,
+    "normalizedPayload": true,
+    "success": true,
+    "reload": true,
+    "tokenRemoved": true,
+    "lookupCalls": 16,
+    "registrationCalls": 5
+  },
+  {
+    "id": "light-568x320",
+    "engine": "webkit",
+    "mode": "light",
+    "width": 568,
+    "height": 320,
+    "condition": "AD",
+    "checks": [
+      {
+        "name": "lookup-empty",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "lookup-invalid",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "lookup-focus",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "lookup-hover",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "lookup-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "lookup-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "lookup-expired",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "newer-invitation",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "abandoned-lookup",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "initial-expired-link",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "long-invitation",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "initial-valid-link",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "intake",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "intake-validation",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "password-form",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "guidelines",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "register-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "register-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "register-conflict",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "register-timeout",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      },
+      {
+        "name": "registration-success",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 16,
+        "dark": false,
+        "axe": []
+      }
+    ],
+    "keyboardLookup": true,
+    "invalidInvitations": true,
+    "staleLookupIgnored": true,
+    "abandonedLookupIgnored": true,
+    "identityShown": true,
+    "replacementCleared": true,
+    "intakeValidation": true,
+    "intactWords": true,
+    "policyKeyboard": true,
+    "agreementRequired": true,
+    "pendingLocked": true,
+    "timeoutRecovered": true,
+    "conflictGuidance": true,
+    "initialLinksValidated": true,
+    "longEmailWrapped": true,
+    "writeNotAutoRetried": true,
+    "normalizedPayload": true,
+    "success": true,
+    "reload": true,
+    "tokenRemoved": true,
+    "lookupCalls": 16,
+    "registrationCalls": 5
+  },
+  {
+    "id": "dark-large-1920x1080",
+    "engine": "webkit",
+    "mode": "dark-large",
+    "width": 1920,
+    "height": 1080,
+    "condition": "FTD",
+    "checks": [
+      {
+        "name": "lookup-empty",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "lookup-invalid",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "lookup-focus",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "lookup-hover",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "lookup-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "lookup-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "lookup-expired",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "newer-invitation",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "abandoned-lookup",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "initial-expired-link",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "long-invitation",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "initial-valid-link",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "intake",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "intake-validation",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "password-form",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "guidelines",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "register-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "register-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "register-conflict",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "register-timeout",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "registration-success",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      }
+    ],
+    "keyboardLookup": true,
+    "invalidInvitations": true,
+    "staleLookupIgnored": true,
+    "abandonedLookupIgnored": true,
+    "identityShown": true,
+    "replacementCleared": true,
+    "intakeValidation": true,
+    "intactWords": true,
+    "policyKeyboard": true,
+    "agreementRequired": true,
+    "pendingLocked": true,
+    "timeoutRecovered": true,
+    "conflictGuidance": true,
+    "initialLinksValidated": true,
+    "longEmailWrapped": true,
+    "writeNotAutoRetried": true,
+    "normalizedPayload": true,
+    "success": true,
+    "reload": true,
+    "tokenRemoved": true,
+    "lookupCalls": 16,
+    "registrationCalls": 5
+  },
+  {
+    "id": "dark-large-1440x900",
+    "engine": "webkit",
+    "mode": "dark-large",
+    "width": 1440,
+    "height": 900,
+    "condition": "AD",
+    "checks": [
+      {
+        "name": "lookup-empty",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "lookup-invalid",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "lookup-focus",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "lookup-hover",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "lookup-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "lookup-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "lookup-expired",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "newer-invitation",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "abandoned-lookup",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "initial-expired-link",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "long-invitation",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "initial-valid-link",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "intake",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "intake-validation",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "password-form",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "guidelines",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "register-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "register-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "register-conflict",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "register-timeout",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "registration-success",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      }
+    ],
+    "keyboardLookup": true,
+    "invalidInvitations": true,
+    "staleLookupIgnored": true,
+    "abandonedLookupIgnored": true,
+    "identityShown": true,
+    "replacementCleared": true,
+    "intakeValidation": true,
+    "intactWords": true,
+    "policyKeyboard": true,
+    "agreementRequired": true,
+    "pendingLocked": true,
+    "timeoutRecovered": true,
+    "conflictGuidance": true,
+    "initialLinksValidated": true,
+    "longEmailWrapped": true,
+    "writeNotAutoRetried": true,
+    "normalizedPayload": true,
+    "success": true,
+    "reload": true,
+    "tokenRemoved": true,
+    "lookupCalls": 16,
+    "registrationCalls": 5
+  },
+  {
+    "id": "dark-large-1366x768",
+    "engine": "webkit",
+    "mode": "dark-large",
+    "width": 1366,
+    "height": 768,
+    "condition": "FTD",
+    "checks": [
+      {
+        "name": "lookup-empty",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "lookup-invalid",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "lookup-focus",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "lookup-hover",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "lookup-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "lookup-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "lookup-expired",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "newer-invitation",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "abandoned-lookup",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "initial-expired-link",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "long-invitation",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "initial-valid-link",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "intake",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "intake-validation",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "password-form",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "guidelines",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "register-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "register-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "register-conflict",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "register-timeout",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "registration-success",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      }
+    ],
+    "keyboardLookup": true,
+    "invalidInvitations": true,
+    "staleLookupIgnored": true,
+    "abandonedLookupIgnored": true,
+    "identityShown": true,
+    "replacementCleared": true,
+    "intakeValidation": true,
+    "intactWords": true,
+    "policyKeyboard": true,
+    "agreementRequired": true,
+    "pendingLocked": true,
+    "timeoutRecovered": true,
+    "conflictGuidance": true,
+    "initialLinksValidated": true,
+    "longEmailWrapped": true,
+    "writeNotAutoRetried": true,
+    "normalizedPayload": true,
+    "success": true,
+    "reload": true,
+    "tokenRemoved": true,
+    "lookupCalls": 16,
+    "registrationCalls": 5
+  },
+  {
+    "id": "dark-large-1280x720",
+    "engine": "webkit",
+    "mode": "dark-large",
+    "width": 1280,
+    "height": 720,
+    "condition": "AD",
+    "checks": [
+      {
+        "name": "lookup-empty",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "lookup-invalid",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "lookup-focus",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "lookup-hover",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "lookup-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "lookup-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "lookup-expired",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "newer-invitation",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "abandoned-lookup",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "initial-expired-link",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "long-invitation",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "initial-valid-link",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "intake",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "intake-validation",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "password-form",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "guidelines",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "register-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "register-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "register-conflict",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "register-timeout",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "registration-success",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      }
+    ],
+    "keyboardLookup": true,
+    "invalidInvitations": true,
+    "staleLookupIgnored": true,
+    "abandonedLookupIgnored": true,
+    "identityShown": true,
+    "replacementCleared": true,
+    "intakeValidation": true,
+    "intactWords": true,
+    "policyKeyboard": true,
+    "agreementRequired": true,
+    "pendingLocked": true,
+    "timeoutRecovered": true,
+    "conflictGuidance": true,
+    "initialLinksValidated": true,
+    "longEmailWrapped": true,
+    "writeNotAutoRetried": true,
+    "normalizedPayload": true,
+    "success": true,
+    "reload": true,
+    "tokenRemoved": true,
+    "lookupCalls": 16,
+    "registrationCalls": 5
+  },
+  {
+    "id": "dark-large-1024x768",
+    "engine": "webkit",
+    "mode": "dark-large",
+    "width": 1024,
+    "height": 768,
+    "condition": "FTD",
+    "checks": [
+      {
+        "name": "lookup-empty",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "lookup-invalid",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "lookup-focus",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "lookup-hover",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "lookup-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "lookup-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "lookup-expired",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "newer-invitation",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "abandoned-lookup",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "initial-expired-link",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "long-invitation",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "initial-valid-link",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "intake",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "intake-validation",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "password-form",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "guidelines",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "register-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "register-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "register-conflict",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "register-timeout",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "registration-success",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      }
+    ],
+    "keyboardLookup": true,
+    "invalidInvitations": true,
+    "staleLookupIgnored": true,
+    "abandonedLookupIgnored": true,
+    "identityShown": true,
+    "replacementCleared": true,
+    "intakeValidation": true,
+    "intactWords": true,
+    "policyKeyboard": true,
+    "agreementRequired": true,
+    "pendingLocked": true,
+    "timeoutRecovered": true,
+    "conflictGuidance": true,
+    "initialLinksValidated": true,
+    "longEmailWrapped": true,
+    "writeNotAutoRetried": true,
+    "normalizedPayload": true,
+    "success": true,
+    "reload": true,
+    "tokenRemoved": true,
+    "lookupCalls": 16,
+    "registrationCalls": 5
+  },
+  {
+    "id": "dark-large-768x1024",
+    "engine": "webkit",
+    "mode": "dark-large",
+    "width": 768,
+    "height": 1024,
+    "condition": "AD",
+    "checks": [
+      {
+        "name": "lookup-empty",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "lookup-invalid",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "lookup-focus",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "lookup-hover",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "lookup-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "lookup-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "lookup-expired",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "newer-invitation",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "abandoned-lookup",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "initial-expired-link",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "long-invitation",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "initial-valid-link",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "intake",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "intake-validation",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "password-form",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "guidelines",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "register-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "register-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "register-conflict",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "register-timeout",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "registration-success",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      }
+    ],
+    "keyboardLookup": true,
+    "invalidInvitations": true,
+    "staleLookupIgnored": true,
+    "abandonedLookupIgnored": true,
+    "identityShown": true,
+    "replacementCleared": true,
+    "intakeValidation": true,
+    "intactWords": true,
+    "policyKeyboard": true,
+    "agreementRequired": true,
+    "pendingLocked": true,
+    "timeoutRecovered": true,
+    "conflictGuidance": true,
+    "initialLinksValidated": true,
+    "longEmailWrapped": true,
+    "writeNotAutoRetried": true,
+    "normalizedPayload": true,
+    "success": true,
+    "reload": true,
+    "tokenRemoved": true,
+    "lookupCalls": 16,
+    "registrationCalls": 5
+  },
+  {
+    "id": "dark-large-430x932",
+    "engine": "webkit",
+    "mode": "dark-large",
+    "width": 430,
+    "height": 932,
+    "condition": "FTD",
+    "checks": [
+      {
+        "name": "lookup-empty",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "lookup-invalid",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "lookup-focus",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "lookup-hover",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "lookup-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "lookup-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "lookup-expired",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "newer-invitation",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "abandoned-lookup",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "initial-expired-link",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "long-invitation",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "initial-valid-link",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "intake",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "intake-validation",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "password-form",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "guidelines",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "register-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "register-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "register-conflict",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "register-timeout",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "registration-success",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      }
+    ],
+    "keyboardLookup": true,
+    "invalidInvitations": true,
+    "staleLookupIgnored": true,
+    "abandonedLookupIgnored": true,
+    "identityShown": true,
+    "replacementCleared": true,
+    "intakeValidation": true,
+    "intactWords": true,
+    "policyKeyboard": true,
+    "agreementRequired": true,
+    "pendingLocked": true,
+    "timeoutRecovered": true,
+    "conflictGuidance": true,
+    "initialLinksValidated": true,
+    "longEmailWrapped": true,
+    "writeNotAutoRetried": true,
+    "normalizedPayload": true,
+    "success": true,
+    "reload": true,
+    "tokenRemoved": true,
+    "lookupCalls": 16,
+    "registrationCalls": 5
+  },
+  {
+    "id": "dark-large-390x844",
+    "engine": "webkit",
+    "mode": "dark-large",
+    "width": 390,
+    "height": 844,
+    "condition": "AD",
+    "checks": [
+      {
+        "name": "lookup-empty",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "lookup-invalid",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "lookup-focus",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "lookup-hover",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "lookup-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "lookup-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "lookup-expired",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "newer-invitation",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "abandoned-lookup",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "initial-expired-link",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "long-invitation",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "initial-valid-link",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "intake",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "intake-validation",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "password-form",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "guidelines",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "register-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "register-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "register-conflict",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "register-timeout",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "registration-success",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      }
+    ],
+    "keyboardLookup": true,
+    "invalidInvitations": true,
+    "staleLookupIgnored": true,
+    "abandonedLookupIgnored": true,
+    "identityShown": true,
+    "replacementCleared": true,
+    "intakeValidation": true,
+    "intactWords": true,
+    "policyKeyboard": true,
+    "agreementRequired": true,
+    "pendingLocked": true,
+    "timeoutRecovered": true,
+    "conflictGuidance": true,
+    "initialLinksValidated": true,
+    "longEmailWrapped": true,
+    "writeNotAutoRetried": true,
+    "normalizedPayload": true,
+    "success": true,
+    "reload": true,
+    "tokenRemoved": true,
+    "lookupCalls": 16,
+    "registrationCalls": 5
+  },
+  {
+    "id": "dark-large-360x800",
+    "engine": "webkit",
+    "mode": "dark-large",
+    "width": 360,
+    "height": 800,
+    "condition": "FTD",
+    "checks": [
+      {
+        "name": "lookup-empty",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "lookup-invalid",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "lookup-focus",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "lookup-hover",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "lookup-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "lookup-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "lookup-expired",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "newer-invitation",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "abandoned-lookup",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "initial-expired-link",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "long-invitation",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "initial-valid-link",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "intake",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "intake-validation",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "password-form",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "guidelines",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "register-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "register-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "register-conflict",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "register-timeout",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "registration-success",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      }
+    ],
+    "keyboardLookup": true,
+    "invalidInvitations": true,
+    "staleLookupIgnored": true,
+    "abandonedLookupIgnored": true,
+    "identityShown": true,
+    "replacementCleared": true,
+    "intakeValidation": true,
+    "intactWords": true,
+    "policyKeyboard": true,
+    "agreementRequired": true,
+    "pendingLocked": true,
+    "timeoutRecovered": true,
+    "conflictGuidance": true,
+    "initialLinksValidated": true,
+    "longEmailWrapped": true,
+    "writeNotAutoRetried": true,
+    "normalizedPayload": true,
+    "success": true,
+    "reload": true,
+    "tokenRemoved": true,
+    "lookupCalls": 16,
+    "registrationCalls": 5
+  },
+  {
+    "id": "dark-large-320x568",
+    "engine": "webkit",
+    "mode": "dark-large",
+    "width": 320,
+    "height": 568,
+    "condition": "AD",
+    "checks": [
+      {
+        "name": "lookup-empty",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "lookup-invalid",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "lookup-focus",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "lookup-hover",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "lookup-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "lookup-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "lookup-expired",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "newer-invitation",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "abandoned-lookup",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "initial-expired-link",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "long-invitation",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "initial-valid-link",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "intake",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "intake-validation",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "password-form",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "guidelines",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "register-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "register-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "register-conflict",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "register-timeout",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "registration-success",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      }
+    ],
+    "keyboardLookup": true,
+    "invalidInvitations": true,
+    "staleLookupIgnored": true,
+    "abandonedLookupIgnored": true,
+    "identityShown": true,
+    "replacementCleared": true,
+    "intakeValidation": true,
+    "intactWords": true,
+    "policyKeyboard": true,
+    "agreementRequired": true,
+    "pendingLocked": true,
+    "timeoutRecovered": true,
+    "conflictGuidance": true,
+    "initialLinksValidated": true,
+    "longEmailWrapped": true,
+    "writeNotAutoRetried": true,
+    "normalizedPayload": true,
+    "success": true,
+    "reload": true,
+    "tokenRemoved": true,
+    "lookupCalls": 16,
+    "registrationCalls": 5
+  },
+  {
+    "id": "dark-large-844x390",
+    "engine": "webkit",
+    "mode": "dark-large",
+    "width": 844,
+    "height": 390,
+    "condition": "FTD",
+    "checks": [
+      {
+        "name": "lookup-empty",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "lookup-invalid",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "lookup-focus",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "lookup-hover",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "lookup-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "lookup-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "lookup-expired",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "newer-invitation",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "abandoned-lookup",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "initial-expired-link",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "long-invitation",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "initial-valid-link",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "intake",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "intake-validation",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "password-form",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "guidelines",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "register-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "register-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "register-conflict",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "register-timeout",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "registration-success",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      }
+    ],
+    "keyboardLookup": true,
+    "invalidInvitations": true,
+    "staleLookupIgnored": true,
+    "abandonedLookupIgnored": true,
+    "identityShown": true,
+    "replacementCleared": true,
+    "intakeValidation": true,
+    "intactWords": true,
+    "policyKeyboard": true,
+    "agreementRequired": true,
+    "pendingLocked": true,
+    "timeoutRecovered": true,
+    "conflictGuidance": true,
+    "initialLinksValidated": true,
+    "longEmailWrapped": true,
+    "writeNotAutoRetried": true,
+    "normalizedPayload": true,
+    "success": true,
+    "reload": true,
+    "tokenRemoved": true,
+    "lookupCalls": 16,
+    "registrationCalls": 5
+  },
+  {
+    "id": "dark-large-568x320",
+    "engine": "webkit",
+    "mode": "dark-large",
+    "width": 568,
+    "height": 320,
+    "condition": "AD",
+    "checks": [
+      {
+        "name": "lookup-empty",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "lookup-invalid",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "lookup-focus",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "lookup-hover",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "lookup-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "lookup-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "lookup-expired",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "newer-invitation",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "abandoned-lookup",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "initial-expired-link",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "long-invitation",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "initial-valid-link",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "intake",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "intake-validation",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "password-form",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "guidelines",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "register-pending",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "register-failure",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "register-conflict",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "register-timeout",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      },
+      {
+        "name": "registration-success",
+        "overflow": false,
+        "brokenImages": 0,
+        "font": 20.799999,
+        "dark": true,
+        "axe": []
+      }
+    ],
+    "keyboardLookup": true,
+    "invalidInvitations": true,
+    "staleLookupIgnored": true,
+    "abandonedLookupIgnored": true,
+    "identityShown": true,
+    "replacementCleared": true,
+    "intakeValidation": true,
+    "intactWords": true,
+    "policyKeyboard": true,
+    "agreementRequired": true,
+    "pendingLocked": true,
+    "timeoutRecovered": true,
+    "conflictGuidance": true,
+    "initialLinksValidated": true,
+    "longEmailWrapped": true,
+    "writeNotAutoRetried": true,
+    "normalizedPayload": true,
+    "success": true,
+    "reload": true,
+    "tokenRemoved": true,
+    "lookupCalls": 16,
+    "registrationCalls": 5
+  }
+]

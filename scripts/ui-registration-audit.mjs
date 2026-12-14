@@ -282,7 +282,7 @@ try {
           path: path.join(dir, id + '-' + name + '.png'),
           fullPage: true,
         });
-        checks.push({ name, ...geometry, axe: issues });
+        checks.push({ name, ...geometry, axeScanned: axe, axe: issues });
       }
       const input = p.getByLabel('Invite code or link', { exact: true }),
         next = p.getByRole('button', { name: 'Continue', exact: true });
@@ -676,6 +676,10 @@ try {
       assert(
         !s.unexpected.length,
         'Unexpected UI fixture endpoints ' + JSON.stringify(s.unexpected),
+      );
+      assert(
+        (await p.evaluate(() => window.scrollY)) <= 1,
+        'Successful registration retained the form scroll position',
       );
       await snap('registration-success');
       await p.reload();

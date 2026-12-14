@@ -1,0 +1,194 @@
+[
+  {
+    "mode": "light",
+    "width": 1440,
+    "height": 900,
+    "enterLookups": 0,
+    "hover": [],
+    "firstTab": {
+      "label": "_r_0_-patientAge",
+      "tag": "INPUT"
+    },
+    "geometry": {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "offscreen": []
+    },
+    "newInviteInput": 0,
+    "retainedIntake": 1
+  },
+  {
+    "mode": "light",
+    "width": 768,
+    "height": 1024,
+    "enterLookups": 0,
+    "hover": [],
+    "firstTab": {
+      "label": "_r_0_-patientAge",
+      "tag": "INPUT"
+    },
+    "geometry": {
+      "width": 768,
+      "scrollWidth": 768,
+      "overflow": false,
+      "offscreen": []
+    },
+    "newInviteInput": 0,
+    "retainedIntake": 1
+  },
+  {
+    "mode": "light",
+    "width": 390,
+    "height": 844,
+    "enterLookups": 0,
+    "hover": [],
+    "firstTab": {
+      "label": "_r_0_-patientAge",
+      "tag": "INPUT"
+    },
+    "geometry": {
+      "width": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "offscreen": []
+    },
+    "newInviteInput": 0,
+    "retainedIntake": 1
+  },
+  {
+    "mode": "light",
+    "width": 320,
+    "height": 568,
+    "enterLookups": 0,
+    "hover": [],
+    "firstTab": {
+      "label": "_r_0_-patientAge",
+      "tag": "INPUT"
+    },
+    "geometry": {
+      "width": 320,
+      "scrollWidth": 320,
+      "overflow": false,
+      "offscreen": []
+    },
+    "newInviteInput": 0,
+    "retainedIntake": 1
+  },
+  {
+    "mode": "dark-large",
+    "width": 1440,
+    "height": 900,
+    "enterLookups": 0,
+    "hover": [
+      {
+        "id": "color-contrast",
+        "nodes": [
+          {
+            "target": [".px-4"],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.76 (foreground color: #ffffff, background color: #2b7fff, font size: 13.6pt (18.2px), font weight: bold). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ],
+    "firstTab": {
+      "label": "_r_0_-patientAge",
+      "tag": "INPUT"
+    },
+    "geometry": {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "offscreen": []
+    },
+    "newInviteInput": 0,
+    "retainedIntake": 1
+  },
+  {
+    "mode": "dark-large",
+    "width": 768,
+    "height": 1024,
+    "enterLookups": 0,
+    "hover": [
+      {
+        "id": "color-contrast",
+        "nodes": [
+          {
+            "target": [".px-4"],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.76 (foreground color: #ffffff, background color: #2b7fff, font size: 13.6pt (18.2px), font weight: bold). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ],
+    "firstTab": {
+      "label": "_r_0_-patientAge",
+      "tag": "INPUT"
+    },
+    "geometry": {
+      "width": 768,
+      "scrollWidth": 768,
+      "overflow": false,
+      "offscreen": []
+    },
+    "newInviteInput": 0,
+    "retainedIntake": 1
+  },
+  {
+    "mode": "dark-large",
+    "width": 390,
+    "height": 844,
+    "enterLookups": 0,
+    "hover": [
+      {
+        "id": "color-contrast",
+        "nodes": [
+          {
+            "target": [".px-4"],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.76 (foreground color: #ffffff, background color: #2b7fff, font size: 13.6pt (18.2px), font weight: bold). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ],
+    "firstTab": {
+      "label": "_r_0_-patientAge",
+      "tag": "INPUT"
+    },
+    "geometry": {
+      "width": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "offscreen": []
+    },
+    "newInviteInput": 0,
+    "retainedIntake": 1
+  },
+  {
+    "mode": "dark-large",
+    "width": 320,
+    "height": 568,
+    "enterLookups": 0,
+    "hover": [
+      {
+        "id": "color-contrast",
+        "nodes": [
+          {
+            "target": [".px-4"],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.76 (foreground color: #ffffff, background color: #2b7fff, font size: 13.6pt (18.2px), font weight: bold). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ],
+    "firstTab": {
+      "label": "_r_0_-patientAge",
+      "tag": "INPUT"
+    },
+    "geometry": {
+      "width": 320,
+      "scrollWidth": 320,
+      "overflow": false,
+      "offscreen": []
+    },
+    "newInviteInput": 0,
+    "retainedIntake": 1
+  }
+]

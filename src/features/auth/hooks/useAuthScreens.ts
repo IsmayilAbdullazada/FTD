@@ -358,6 +358,7 @@ export function useAuthScreens({
 
   const handleConfirmPasswordReset = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isSendingReset) return;
     if (!resetToken) {
       setResetError('Reset link is missing. Request a new link.');
       return;
@@ -374,16 +375,20 @@ export function useAuthScreens({
       );
       return;
     }
-    if (!recovery.acceptedGuidelines) {
-      setResetError('Please read and agree to the Community Guidelines.');
+    if (!newPassword || newPassword.length < 8 || newPassword.length > 128) {
+      setResetError('Please choose a new password with 8 to 128 characters.');
       return;
     }
-    if (!newPassword || newPassword.length < 8) {
-      setResetError('Password must be at least 8 characters long.');
+    if (!confirmPassword) {
+      setResetError('Please confirm your new password.');
       return;
     }
     if (newPassword !== confirmPassword) {
       setResetError('Passwords do not match. Please re-enter.');
+      return;
+    }
+    if (!recovery.acceptedGuidelines) {
+      setResetError('Please read and agree to the Community Guidelines.');
       return;
     }
 

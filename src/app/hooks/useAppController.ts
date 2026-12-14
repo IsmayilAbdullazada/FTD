@@ -198,6 +198,7 @@ export function useAppController() {
     setSessionNotice(null);
     setAuthInviteToken(undefined);
     setIsAuthOpen(false);
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     data.actions.setCurrentUser(user);
     setActiveTab(nextTab);
     await data.actions.loadUserAndData(user.id);

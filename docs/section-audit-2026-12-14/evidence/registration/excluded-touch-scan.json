@@ -1,0 +1,64 @@
+{
+  "engine": "webkit",
+  "mode": "light",
+  "width": 768,
+  "height": 1024,
+  "metrics": {
+    "touchEvents": 15,
+    "overflow": false,
+    "font": 16
+  },
+  "violations": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "tags": [
+        "cat.color",
+        "wcag2aa",
+        "wcag143",
+        "TTv5",
+        "TT13.c",
+        "EN-301-549",
+        "EN-9.1.4.3",
+        "ACT",
+        "RGAAv4",
+        "RGAA-3.2.1"
+      ],
+      "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+      "nodes": [
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fgColor": "#a1acbb",
+                "bgColor": "#ffffff",
+                "contrastRatio": 2.29,
+                "fontSize": "10.5pt (14px)",
+                "fontWeight": "normal",
+                "messageKey": null,
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"bg-white dark:bg-slate-900 py-6 px-5 shadow-xl border border-slate-200 dark:border-slate-800 rounded-2xl sm:px-8 transition-colors\">",
+                  "target": [".py-6"]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element has insufficient color contrast of 2.29 (foreground color: #a1acbb, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span>Back to sign in</span>",
+          "target": [".hover\\:text-slate-900 > span"],
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.29 (foreground color: #a1acbb, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+        }
+      ]
+    }
+  ]
+}

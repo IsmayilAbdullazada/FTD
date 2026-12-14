@@ -1,0 +1,85 @@
+[
+  {
+    "workflow": "registration",
+    "engine": "chromium",
+    "cases": 24,
+    "captures": 504,
+    "configuredAxeScans": 168
+  },
+  {
+    "workflow": "registration",
+    "engine": "firefox",
+    "cases": 24,
+    "captures": 504,
+    "configuredAxeScans": 168
+  },
+  {
+    "workflow": "registration",
+    "engine": "webkit",
+    "cases": 24,
+    "captures": 504,
+    "configuredAxeScans": 168
+  },
+  {
+    "workflow": "recovery",
+    "engine": "chromium",
+    "cases": 24,
+    "captures": 360,
+    "configuredAxeScans": 96
+  },
+  {
+    "workflow": "recovery",
+    "engine": "firefox",
+    "cases": 24,
+    "captures": 360,
+    "configuredAxeScans": 96
+  },
+  {
+    "workflow": "recovery",
+    "engine": "webkit",
+    "cases": 24,
+    "captures": 360,
+    "configuredAxeScans": 96
+  },
+  {
+    "workflow": "landing",
+    "engine": "chromium",
+    "cases": 24,
+    "captures": 4,
+    "configuredAxeScans": 0
+  },
+  {
+    "workflow": "landing",
+    "engine": "firefox",
+    "cases": 24,
+    "captures": 4,
+    "configuredAxeScans": 0
+  },
+  {
+    "workflow": "landing",
+    "engine": "webkit",
+    "cases": 24,
+    "captures": 4,
+    "configuredAxeScans": 0
+  },
+  {
+    "workflow": "touch",
+    "cases": 12,
+    "captures": 24
+  },
+  {
+    "workflow": "recovery-touch",
+    "cases": 24,
+    "captures": 48
+  },
+  {
+    "workflow": "native-zoom",
+    "cases": 6,
+    "captures": 12
+  },
+  {
+    "workflow": "recovery-native-zoom",
+    "cases": 6,
+    "captures": 12
+  }
+]

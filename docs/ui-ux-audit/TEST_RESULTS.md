@@ -1,5 +1,7 @@
 # Test results
 
+> Historical audit record: completion statements below apply to the earlier audit scope. The current sequential re-audit remains in progress; see [current coverage](../section-audit-2026-12-14/COVERAGE.md).
+
 Scope: actual local application, isolated PGlite database, normal authentication, synthetic accounts/content. Production was neither accessed nor modified. Browser checks supplement the real PostgreSQL CI suite.
 
 ## Repository gates

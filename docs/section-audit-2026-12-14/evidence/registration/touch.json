@@ -1,0 +1,242 @@
+[
+  {
+    "engine": "chromium",
+    "mode": "light",
+    "width": 320,
+    "height": 568,
+    "touchEvents": 15,
+    "overflow": false,
+    "font": 16,
+    "settled": {
+      "opacity": "1",
+      "color": "oklch(0.554 0.046 257.417)"
+    },
+    "policyFits": true,
+    "policyAfterValidation": true,
+    "replacementCleared": true,
+    "lookupRetry": true,
+    "registrationRetry": true,
+    "successUI": true,
+    "axe": []
+  },
+  {
+    "engine": "chromium",
+    "mode": "light",
+    "width": 390,
+    "height": 844,
+    "touchEvents": 15,
+    "overflow": false,
+    "font": 16,
+    "settled": {
+      "opacity": "1",
+      "color": "oklch(0.554 0.046 257.417)"
+    },
+    "policyFits": true,
+    "policyAfterValidation": true,
+    "replacementCleared": true,
+    "lookupRetry": true,
+    "registrationRetry": true,
+    "successUI": true,
+    "axe": []
+  },
+  {
+    "engine": "chromium",
+    "mode": "light",
+    "width": 768,
+    "height": 1024,
+    "touchEvents": 15,
+    "overflow": false,
+    "font": 16,
+    "settled": {
+      "opacity": "1",
+      "color": "oklch(0.554 0.046 257.417)"
+    },
+    "policyFits": true,
+    "policyAfterValidation": true,
+    "replacementCleared": true,
+    "lookupRetry": true,
+    "registrationRetry": true,
+    "successUI": true,
+    "axe": []
+  },
+  {
+    "engine": "chromium",
+    "mode": "dark-large",
+    "width": 320,
+    "height": 568,
+    "touchEvents": 15,
+    "overflow": false,
+    "font": 20.8,
+    "settled": {
+      "opacity": "1",
+      "color": "oklch(0.704 0.04 256.788)"
+    },
+    "policyFits": true,
+    "policyAfterValidation": true,
+    "replacementCleared": true,
+    "lookupRetry": true,
+    "registrationRetry": true,
+    "successUI": true,
+    "axe": []
+  },
+  {
+    "engine": "chromium",
+    "mode": "dark-large",
+    "width": 390,
+    "height": 844,
+    "touchEvents": 15,
+    "overflow": false,
+    "font": 20.8,
+    "settled": {
+      "opacity": "1",
+      "color": "oklch(0.704 0.04 256.788)"
+    },
+    "policyFits": true,
+    "policyAfterValidation": true,
+    "replacementCleared": true,
+    "lookupRetry": true,
+    "registrationRetry": true,
+    "successUI": true,
+    "axe": []
+  },
+  {
+    "engine": "chromium",
+    "mode": "dark-large",
+    "width": 768,
+    "height": 1024,
+    "touchEvents": 15,
+    "overflow": false,
+    "font": 20.8,
+    "settled": {
+      "opacity": "1",
+      "color": "oklch(0.704 0.04 256.788)"
+    },
+    "policyFits": true,
+    "policyAfterValidation": true,
+    "replacementCleared": true,
+    "lookupRetry": true,
+    "registrationRetry": true,
+    "successUI": true,
+    "axe": []
+  },
+  {
+    "engine": "webkit",
+    "mode": "light",
+    "width": 320,
+    "height": 568,
+    "touchEvents": 15,
+    "overflow": false,
+    "font": 16,
+    "settled": {
+      "opacity": "1",
+      "color": "oklch(0.554 0.046 257.416992)"
+    },
+    "policyFits": true,
+    "policyAfterValidation": true,
+    "replacementCleared": true,
+    "lookupRetry": true,
+    "registrationRetry": true,
+    "successUI": true,
+    "axe": []
+  },
+  {
+    "engine": "webkit",
+    "mode": "light",
+    "width": 390,
+    "height": 844,
+    "touchEvents": 15,
+    "overflow": false,
+    "font": 16,
+    "settled": {
+      "opacity": "1",
+      "color": "oklch(0.554 0.046 257.416992)"
+    },
+    "policyFits": true,
+    "policyAfterValidation": true,
+    "replacementCleared": true,
+    "lookupRetry": true,
+    "registrationRetry": true,
+    "successUI": true,
+    "axe": []
+  },
+  {
+    "engine": "webkit",
+    "mode": "light",
+    "width": 768,
+    "height": 1024,
+    "touchEvents": 15,
+    "overflow": false,
+    "font": 16,
+    "settled": {
+      "opacity": "1",
+      "color": "oklch(0.554 0.046 257.416992)"
+    },
+    "policyFits": true,
+    "policyAfterValidation": true,
+    "replacementCleared": true,
+    "lookupRetry": true,
+    "registrationRetry": true,
+    "successUI": true,
+    "axe": []
+  },
+  {
+    "engine": "webkit",
+    "mode": "dark-large",
+    "width": 320,
+    "height": 568,
+    "touchEvents": 15,
+    "overflow": false,
+    "font": 20.799999,
+    "settled": {
+      "opacity": "1",
+      "color": "oklch(0.704 0.04 256.787994)"
+    },
+    "policyFits": true,
+    "policyAfterValidation": true,
+    "replacementCleared": true,
+    "lookupRetry": true,
+    "registrationRetry": true,
+    "successUI": true,
+    "axe": []
+  },
+  {
+    "engine": "webkit",
+    "mode": "dark-large",
+    "width": 390,
+    "height": 844,
+    "touchEvents": 15,
+    "overflow": false,
+    "font": 20.799999,
+    "settled": {
+      "opacity": "1",
+      "color": "oklch(0.704 0.04 256.787994)"
+    },
+    "policyFits": true,
+    "policyAfterValidation": true,
+    "replacementCleared": true,
+    "lookupRetry": true,
+    "registrationRetry": true,
+    "successUI": true,
+    "axe": []
+  },
+  {
+    "engine": "webkit",
+    "mode": "dark-large",
+    "width": 768,
+    "height": 1024,
+    "touchEvents": 15,
+    "overflow": false,
+    "font": 20.799999,
+    "settled": {
+      "opacity": "1",
+      "color": "oklch(0.704 0.04 256.787994)"
+    },
+    "policyFits": true,
+    "policyAfterValidation": true,
+    "replacementCleared": true,
+    "lookupRetry": true,
+    "registrationRetry": true,
+    "successUI": true,
+    "axe": []
+  }
+]

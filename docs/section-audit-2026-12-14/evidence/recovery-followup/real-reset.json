@@ -1,0 +1,26 @@
+[
+  {
+    "requiresProfile": false,
+    "expiredRejected": true,
+    "resetSucceeded": true,
+    "intakeCompleted": false,
+    "normalLogin": true,
+    "normalCookie": true,
+    "identityVerified": true,
+    "reuseRejected": true,
+    "tokenRemoved": true,
+    "axe": []
+  },
+  {
+    "requiresProfile": true,
+    "expiredRejected": true,
+    "resetSucceeded": true,
+    "intakeCompleted": true,
+    "normalLogin": true,
+    "normalCookie": true,
+    "identityVerified": true,
+    "reuseRejected": true,
+    "tokenRemoved": true,
+    "axe": []
+  }
+]

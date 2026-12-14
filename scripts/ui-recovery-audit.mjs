@@ -183,7 +183,7 @@ try {
           path: path.join(dir, id + '-' + name + '.png'),
           fullPage: true,
         });
-        checks.push({ name, ...geometry, axe: violations });
+        checks.push({ name, ...geometry, axeScanned: axe, axe: violations });
       }
       async function openReset(query = false) {
         await p.goto(
@@ -306,6 +306,22 @@ try {
       await agree.uncheck();
       await reset.click();
       assert(s.resetCalls === 0, 'Missing agreement submitted');
+      await p
+        .getByRole('alert')
+        .filter({
+          hasText: 'Please read and agree to the Community Guidelines.',
+        })
+        .waitFor();
+      await snap('password-agreement-error', true);
+      await p
+        .getByRole('button', { name: 'Read Community Guidelines', exact: true })
+        .click();
+      await p.getByRole('dialog', { name: 'Community Guidelines' }).waitFor();
+      await p.keyboard.press('Escape');
+      assert(
+        !(await agree.isChecked()),
+        'Policy reading accepted missing agreement',
+      );
       await agree.check();
       await reset.click();
       await p
@@ -432,6 +448,27 @@ try {
       await next.click();
       await password.waitFor();
       assert(!(await agree.isChecked()), 'Agreement preaccepted');
+      assert(
+        (await p.getByRole('status').allTextContents()).some((text) =>
+          text.includes('Choose a new password'),
+        ),
+        'Password step retained intake instructions',
+      );
+      await password.fill(secret);
+      await confirm.fill(secret);
+      const beforeIntakeAgreement = s.resetCalls;
+      await reset.click();
+      await p
+        .getByRole('alert')
+        .filter({
+          hasText: 'Please read and agree to the Community Guidelines.',
+        })
+        .waitFor();
+      assert(
+        s.resetCalls === beforeIntakeAgreement,
+        'Intake reset bypassed agreement',
+      );
+      await snap('intake-agreement-error');
       await p
         .getByRole('button', { name: 'Read Community Guidelines', exact: true })
         .click();
@@ -567,6 +604,8 @@ try {
         lateResetIgnored: true,
         tokenRemoved: true,
         profileRequired: true,
+        policyAfterValidation: true,
+        activeStageInstructions: true,
         validation: true,
         success: true,
       });

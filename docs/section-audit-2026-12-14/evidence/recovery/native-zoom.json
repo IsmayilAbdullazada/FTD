@@ -1,0 +1,134 @@
+[
+  {
+    "mode": "light",
+    "factor": 1.25,
+    "focused": true,
+    "top": 437.20001220703125,
+    "bottom": 481.20001220703125,
+    "innerHeight": 576,
+    "scrollY": 316.79998779296875,
+    "innerWidth": 1024,
+    "dpr": 1.25,
+    "font": 16,
+    "overflow": false,
+    "capture": {
+      "focused": true,
+      "top": 403.6000061035156,
+      "bottom": 447.6000061035156,
+      "innerHeight": 576,
+      "scrollY": 350.3999938964844
+    },
+    "policyFits": true,
+    "axe": []
+  },
+  {
+    "mode": "light",
+    "factor": 1.5,
+    "focused": true,
+    "top": 339.5,
+    "bottom": 383.5,
+    "innerHeight": 480,
+    "scrollY": 433.3333435058594,
+    "innerWidth": 853,
+    "dpr": 1.5,
+    "font": 16,
+    "overflow": false,
+    "capture": {
+      "focused": true,
+      "top": 307.5,
+      "bottom": 351.5,
+      "innerHeight": 480,
+      "scrollY": 465.3333435058594
+    },
+    "policyFits": true,
+    "axe": []
+  },
+  {
+    "mode": "light",
+    "factor": 2,
+    "focused": true,
+    "top": 190.828125,
+    "bottom": 234.828125,
+    "innerHeight": 360,
+    "scrollY": 754,
+    "innerWidth": 640,
+    "dpr": 2,
+    "font": 16,
+    "overflow": false,
+    "capture": {
+      "focused": true,
+      "top": 200.828125,
+      "bottom": 244.828125,
+      "innerHeight": 360,
+      "scrollY": 744
+    },
+    "policyFits": true,
+    "axe": []
+  },
+  {
+    "mode": "dark-large",
+    "factor": 1.25,
+    "focused": true,
+    "top": 439.3500061035156,
+    "bottom": 496.5500068664551,
+    "innerHeight": 576,
+    "scrollY": 566.4000244140625,
+    "innerWidth": 1024,
+    "dpr": 1.25,
+    "font": 20.8,
+    "overflow": false,
+    "capture": {
+      "focused": true,
+      "top": 352.1499938964844,
+      "bottom": 409.3499946594238,
+      "innerHeight": 576,
+      "scrollY": 653.5999755859375
+    },
+    "policyFits": true,
+    "axe": []
+  },
+  {
+    "mode": "dark-large",
+    "factor": 1.5,
+    "focused": true,
+    "top": 365.6770935058594,
+    "bottom": 422.8750114440918,
+    "innerHeight": 480,
+    "scrollY": 688.6666870117188,
+    "innerWidth": 853,
+    "dpr": 1.5,
+    "font": 20.8,
+    "overflow": false,
+    "capture": {
+      "focused": true,
+      "top": 253.0104217529297,
+      "bottom": 310.2083396911621,
+      "innerHeight": 480,
+      "scrollY": 801.3333129882812
+    },
+    "policyFits": true,
+    "axe": []
+  },
+  {
+    "mode": "dark-large",
+    "factor": 2,
+    "focused": true,
+    "top": 249.5546875,
+    "bottom": 306.75,
+    "innerHeight": 360,
+    "scrollY": 1003,
+    "innerWidth": 640,
+    "dpr": 2,
+    "font": 20.8,
+    "overflow": false,
+    "capture": {
+      "focused": true,
+      "top": 193.0546875,
+      "bottom": 250.25,
+      "innerHeight": 360,
+      "scrollY": 1059.5
+    },
+    "policyFits": true,
+    "axe": []
+  }
+]

@@ -1,0 +1,119 @@
+{
+  "files": [
+    {
+      "file": "abandoned-after.png",
+      "bytes": 43634,
+      "sha256": "ab39f0589b109780ecdabbb9b38e510aee405dfd195bfb7e6b7ea33f0a99e276"
+    },
+    {
+      "file": "abandoned-before.png",
+      "bytes": 41690,
+      "sha256": "4e552907143f4d30a7c0cf33d5d3a5b6a02254c92fdb7d564a63fcb468a27b76"
+    },
+    {
+      "file": "baseline-reproductions.json",
+      "bytes": 250,
+      "sha256": "6e2fa1b9c6dd1521fca4c7c1dafd2473339a638cddaba6797ff8e4dc35d03e11"
+    },
+    {
+      "file": "core-chromium.json",
+      "bytes": 48631,
+      "sha256": "913d4833e42b1b1bf31c980120e0275fefa531b5cc1de3639c733e0b807605da"
+    },
+    {
+      "file": "core-firefox.json",
+      "bytes": 48607,
+      "sha256": "49314826cb4a633856115003beaf0d3c301d57a52a98bd37e5187a99e155b1bf"
+    },
+    {
+      "file": "core-webkit.json",
+      "bytes": 48583,
+      "sha256": "f1240608656324e453b05a66ecc614cc32cfb2e3b7940f125442dd8c6e4d730d"
+    },
+    {
+      "file": "intake-validation.png",
+      "bytes": 118959,
+      "sha256": "778372a8638ca6b73f08c56006d8c2531791488d4ee664362e5fc6871c0891d9"
+    },
+    {
+      "file": "link-failure-after.png",
+      "bytes": 45826,
+      "sha256": "50374d2d7f01d2c68e8d901455af58dcbfb9783edafe2239fa039ea707e06ae4"
+    },
+    {
+      "file": "link-failure-before.png",
+      "bytes": 43517,
+      "sha256": "16bfce19dedeeb45c7c34fea4ab2267aac8012f3c4e6b38e00c238b96b088ecf"
+    },
+    {
+      "file": "native-zoom.json",
+      "bytes": 2755,
+      "sha256": "615aef64ccbf6783e0e193343d3408eab6014f3a3e62f41011c4656fe984a32b"
+    },
+    {
+      "file": "real-intake-success.png",
+      "bytes": 62277,
+      "sha256": "bafbc4678b20451fb68c6374490779ad1ad1dc1c5bc25ee7c7a7d9edfa39b4cf"
+    },
+    {
+      "file": "real-reset.json",
+      "bytes": 437,
+      "sha256": "08bfbd97ec4f37eaa643e2d56809281294585bb0f6842537536f38aa36e0fe54"
+    },
+    {
+      "file": "resend-after.png",
+      "bytes": 67359,
+      "sha256": "1a987039f78cbf939d8339f38c0f062025e6612ff44f6e539c3cd4dff5c8449c"
+    },
+    {
+      "file": "resend-before.png",
+      "bytes": 75782,
+      "sha256": "71b036dd93a03da2654b32efbf6f563615399c741d6bc1d6b2e50dfab8bf9348"
+    },
+    {
+      "file": "same-tab-after.png",
+      "bytes": 65383,
+      "sha256": "9d1f1461b09304d27c2af0c900797ba6d30e605781a52cb09937a22ac15d239c"
+    },
+    {
+      "file": "same-tab-before.png",
+      "bytes": 43634,
+      "sha256": "ab39f0589b109780ecdabbb9b38e510aee405dfd195bfb7e6b7ea33f0a99e276"
+    },
+    {
+      "file": "signin-regression.json",
+      "bytes": 11172,
+      "sha256": "166307aab761bb3d26ec071ef1edd81ee7e847826b83734fb015036e988fe053"
+    },
+    {
+      "file": "touch.json",
+      "bytes": 2860,
+      "sha256": "b23aef7a28da4f4f72e0b2eb6aa73edba92fcd0de85c3309660d4f616a62a76a"
+    },
+    {
+      "file": "transitions-chromium.json",
+      "bytes": 9391,
+      "sha256": "9a99c5babf5b10870b3f38eaf94ecdd5ba793efd21286e03b71e27e0f55d66e2"
+    },
+    {
+      "file": "transitions-firefox.json",
+      "bytes": 9367,
+      "sha256": "c0759125cfc01216156e1ded044f83aff48278f1f4e133401db08c24377ed3bb"
+    },
+    {
+      "file": "transitions-webkit.json",
+      "bytes": 9343,
+      "sha256": "c38ed99c9ab5f90de12fb5e1404879c065136c19bbc0361d7b534b5d354811b1"
+    },
+    {
+      "file": "zoom-200-focus.png",
+      "bytes": 69813,
+      "sha256": "bb56b5d11d520ffe0a42adf3186c8d9c71e86b26e1179667523544d4de85b2dc"
+    },
+    {
+      "file": "zoom-200-guidelines.png",
+      "bytes": 66978,
+      "sha256": "1e0f5d39ed2f4e8e51b68606e47feb0cad6fab3d68d071a1e5a498e52bdbb117"
+    }
+  ]
+}

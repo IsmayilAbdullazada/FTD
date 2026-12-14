@@ -5,7 +5,7 @@ Baseline: main `866c8cf`. This cycle uses one page or workflow as the unit of co
 | Order | Part                                                                        | Status           |
 | ----- | --------------------------------------------------------------------------- | ---------------- |
 | 1     | Sign in, role entry, Remember me, policy/navigation entry points            | Verified locally |
-| 2     | Forgot/reset password, valid/invalid/expired links and required intake      | Pending          |
+| 2     | Forgot/reset password, valid/invalid/expired links and required intake      | Verified locally |
 | 3     | Invitation lookup, registration/intake/agreement, invalid/reused invitation | Pending          |
 | 4     | Shared signed-in navigation/account/accessibility controls                  | Pending          |
 | 5     | Session lifecycle, expiry, stay signed in, password change                  | Pending          |
@@ -32,4 +32,8 @@ Controls: identifier, password, show/hide, Remember me, submit, theme, forgot pa
 
 Finding LOGIN-01: Sign in receives keyboard focus but `focus:outline-none` removes the shared outline and no ring replaces it. The before browser check confirms `:focus-visible` with outline style none and the same ordinary shadow. Acceptance: visible focus differs from unfocused appearance in both themes, every tested viewport and all three engines; Enter still submits once and normal login/cookies are preserved.
 
-Evidence/runners: `scripts/ui-signin-audit.mjs`; `/workspace/work/section-audit-2026-12-14`. Part 1 is locally verified: LOGIN-01 focus, LOGIN-02 dark hover contrast and LOGIN-03 narrow large-text policy labels are fixed. All three engine matrices, touch/zoom checks, visual review, production build and aggregate source gates passed. See PART_01_SIGN_IN.md. Exact next part: password recovery; other parts remain pending.
+Evidence/runners: `scripts/ui-signin-audit.mjs`; `/workspace/work/section-audit-2026-12-14`. Part 1 is locally verified: LOGIN-01 focus, LOGIN-02 dark hover contrast and LOGIN-03 narrow large-text policy labels are fixed. All three engine matrices, touch/zoom checks, visual review, production build and aggregate source gates passed. See PART_01_SIGN_IN.md. Part 2 is also verified locally; see PART_02_RECOVERY.md. Exact next part: invitation lookup and registration; parts 3–19 remain pending.
+
+## Part 2 — locally verified
+
+Forgot-password requests, link checks/retries, password reset, required intake, agreement and navigation are verified. Six findings are fixed: stale re-entry step, missing status semantics, missing transient-link retry, ignored same-tab links, stale asynchronous operations and stale confirmations/instructions. Three-engine core and repeated-request matrices passed across all 12 sizes/configurations, as did touch, native zoom, real isolated one-use resets and the sign-in regression. Final source gates and production build passed. See PART_02_RECOVERY.md for precise coverage, evidence and external limitations. Parts 3–19 are pending.

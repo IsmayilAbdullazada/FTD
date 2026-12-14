@@ -1,0 +1,15 @@
+{
+  "abandonedReturn": {
+    "requestButton": 0,
+    "stuckChecking": 1
+  },
+  "sameTabLink": {
+    "linkChecks": 1,
+    "newPassword": 0,
+    "tokenRemoved": false
+  },
+  "resend": {
+    "oldConfirmationVisible": 1,
+    "newFailureVisible": 1
+  }
+}

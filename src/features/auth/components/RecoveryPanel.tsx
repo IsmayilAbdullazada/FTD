@@ -22,6 +22,8 @@ export function RecoveryPanel() {
     forgotStep,
     setForgotStep,
     setResetToken,
+    resetContextRetryable,
+    retryResetContext,
     newPassword,
     setNewPassword,
     confirmPassword,
@@ -74,7 +76,10 @@ export function RecoveryPanel() {
           )}
 
           {resetSuccessMessage && (
-            <div className="p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900/60 text-emerald-800 dark:text-emerald-200 text-sm flex items-start gap-2 animate-in fade-in">
+            <div
+              role="status"
+              className="p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900/60 text-emerald-800 dark:text-emerald-200 text-sm flex items-start gap-2 animate-in fade-in"
+            >
               <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-600 dark:text-emerald-400 mt-0.5" />
               <div className="flex-1">
                 <div>{resetSuccessMessage}</div>
@@ -148,6 +153,9 @@ export function RecoveryPanel() {
                 >
                   Checking your reset link…
                 </p>
+              )}
+              {recovery.stage === 'invalid' && resetContextRetryable && (
+                <Button onClick={retryResetContext}>Retry checking link</Button>
               )}
               {recovery.stage === 'details' && (
                 <form

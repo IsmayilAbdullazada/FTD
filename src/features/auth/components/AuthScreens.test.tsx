@@ -1,4 +1,5 @@
 import {
+  act,
   cleanup,
   fireEvent,
   render,
@@ -10,6 +11,7 @@ import { ThemeProvider } from '@/app/providers/ThemeProvider';
 import { AuthScreens } from './AuthScreens';
 import { authApi } from '../api/authApi';
 import { reportError } from '@/shared/lib/logger';
+import { ApiError } from '@/shared/api/httpClient';
 vi.mock('@/shared/lib/logger', () => ({ reportError: vi.fn() }));
 vi.mock('../api/authApi', () => ({
   authApi: {
@@ -81,7 +83,202 @@ test('password recovery requests one link and keeps the response generic', async
     ),
   ).toBeTruthy();
   expect(authApi.forgotPassword).toHaveBeenCalledWith('care@example.test');
+  expect(screen.getByRole('status').textContent).toContain(
+    'If the account exists',
+  );
   expect(screen.queryByText(/6-digit/i)).toBeNull();
+});
+
+test('a new email request clears the previous confirmation while pending and after failure', async () => {
+  vi.mocked(authApi.forgotPassword).mockResolvedValueOnce({
+    success: true,
+    requiresEmailLink: true,
+    message: 'Generic response',
+  });
+  let failRequest!: (reason: Error) => void;
+  vi.mocked(authApi.forgotPassword).mockImplementationOnce(
+    () =>
+      new Promise((_resolve, reject) => {
+        failRequest = reject;
+      }),
+  );
+  render(
+    <AuthScreens initialMode="forgot-password" onLoginSuccess={vi.fn()} />,
+  );
+  fireEvent.change(screen.getByLabelText('Email address'), {
+    target: { value: 'care@example.test' },
+  });
+  fireEvent.click(screen.getByRole('button', { name: 'Send reset link' }));
+  await screen.findByText(
+    'If the account exists, open the password reset link sent by email.',
+  );
+  fireEvent.click(screen.getByRole('button', { name: 'Send reset link' }));
+  expect(
+    screen.queryByText(
+      'If the account exists, open the password reset link sent by email.',
+    ),
+  ).toBeNull();
+  await act(async () => {
+    failRequest(new Error('Recovery temporarily unavailable'));
+  });
+  expect(screen.getByRole('alert').textContent).toContain(
+    'Recovery temporarily unavailable',
+  );
+  expect(screen.queryByRole('status')).toBeNull();
+});
+
+test('returning to recovery after leaving a reset link starts a fresh request instead of checking a cleared token', async () => {
+  window.history.replaceState({}, '', '/#resetToken=abandoned-fixture-token');
+  render(<AuthScreens onLoginSuccess={vi.fn()} />);
+  await screen.findByLabelText('New password');
+  fireEvent.click(screen.getByRole('button', { name: 'Back to sign in' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Forgot password?' }));
+  expect(screen.getByRole('button', { name: 'Send reset link' })).toBeTruthy();
+  expect(screen.queryByText('Checking your reset link…')).toBeNull();
+  expect(screen.queryByLabelText('New password')).toBeNull();
+});
+
+test('a temporary reset-link check failure retries the same private link without requesting another email', async () => {
+  window.history.replaceState({}, '', '/#resetToken=retry-fixture-token');
+  vi.mocked(authApi.passwordResetContext)
+    .mockRejectedValueOnce(
+      new ApiError('Recovery service temporarily unavailable', 503),
+    )
+    .mockResolvedValueOnce({ requiresProfile: false });
+  render(<AuthScreens onLoginSuccess={vi.fn()} />);
+  await screen.findByText('Recovery service temporarily unavailable');
+  fireEvent.click(screen.getByRole('button', { name: 'Retry checking link' }));
+  expect(await screen.findByLabelText('New password')).toBeTruthy();
+  expect(authApi.passwordResetContext).toHaveBeenCalledTimes(2);
+  expect(authApi.passwordResetContext).toHaveBeenLastCalledWith(
+    'retry-fixture-token',
+  );
+  expect(authApi.forgotPassword).not.toHaveBeenCalled();
+  expect(
+    screen.queryByText('Recovery service temporarily unavailable'),
+  ).toBeNull();
+  expect(window.location.hash).not.toContain('resetToken');
+});
+
+test('a reset link opened in the same tab is consumed and checked after abandoning an earlier link', async () => {
+  window.history.replaceState(
+    {},
+    '',
+    '/?tab=reset-password#resetToken=first-fixture-token',
+  );
+  render(<AuthScreens onLoginSuccess={vi.fn()} />);
+  await screen.findByLabelText('New password');
+  fireEvent.click(screen.getByRole('button', { name: 'Back to sign in' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Forgot password?' }));
+  window.history.replaceState(
+    {},
+    '',
+    '/?tab=reset-password#resetToken=second-fixture-token',
+  );
+  fireEvent(window, new HashChangeEvent('hashchange'));
+  expect(await screen.findByLabelText('New password')).toBeTruthy();
+  expect(authApi.passwordResetContext).toHaveBeenLastCalledWith(
+    'second-fixture-token',
+  );
+  expect(window.location.href).not.toContain('resetToken');
+});
+
+test('a late email request cannot clear a newer reset link', async () => {
+  let finishRequest!: (
+    value: Awaited<ReturnType<typeof authApi.forgotPassword>>,
+  ) => void;
+  vi.mocked(authApi.forgotPassword).mockImplementationOnce(
+    () =>
+      new Promise((resolve) => {
+        finishRequest = resolve;
+      }),
+  );
+  render(
+    <AuthScreens initialMode="forgot-password" onLoginSuccess={vi.fn()} />,
+  );
+  fireEvent.change(screen.getByLabelText('Email address'), {
+    target: { value: 'care@example.test' },
+  });
+  fireEvent.click(screen.getByRole('button', { name: 'Send reset link' }));
+  await waitFor(() => expect(authApi.forgotPassword).toHaveBeenCalledTimes(1));
+  window.history.replaceState({}, '', '/#resetToken=newer-fixture-token');
+  fireEvent(window, new HashChangeEvent('hashchange'));
+  await screen.findByLabelText('New password');
+  await act(async () => {
+    finishRequest({
+      success: true,
+      requiresEmailLink: true,
+      message: 'Generic response',
+    });
+  });
+  await waitFor(() =>
+    expect(screen.queryByText('Checking your reset link…')).toBeNull(),
+  );
+  expect(screen.getByLabelText('New password')).toBeTruthy();
+  expect(
+    screen.queryByText(
+      'If the account exists, open the password reset link sent by email.',
+    ),
+  ).toBeNull();
+});
+
+test('a late reset completion does not navigate away from a newer recovery request', async () => {
+  window.history.replaceState({}, '', '/#resetToken=pending-fixture-token');
+  let finishReset!: (
+    value: Awaited<ReturnType<typeof authApi.resetPassword>>,
+  ) => void;
+  vi.mocked(authApi.resetPassword).mockImplementationOnce(
+    () =>
+      new Promise((resolve) => {
+        finishReset = resolve;
+      }),
+  );
+  render(<AuthScreens onLoginSuccess={vi.fn()} />);
+  fireEvent.change(await screen.findByLabelText('New password'), {
+    target: { value: 'New-fixture-password!' },
+  });
+  fireEvent.change(screen.getByLabelText('Confirm new password'), {
+    target: { value: 'New-fixture-password!' },
+  });
+  fireEvent.click(
+    screen.getByRole('checkbox', { name: /I have read and agree/ }),
+  );
+  fireEvent.click(screen.getByRole('button', { name: 'Reset password' }));
+  await waitFor(() => expect(authApi.resetPassword).toHaveBeenCalledTimes(1));
+  fireEvent.click(screen.getByRole('button', { name: 'Request a new link' }));
+  expect(
+    (
+      screen.getByRole('button', {
+        name: 'Send reset link',
+      }) as HTMLButtonElement
+    ).disabled,
+  ).toBe(false);
+  await act(async () => {
+    finishReset({ success: true, message: 'Password updated' });
+  });
+  await waitFor(() =>
+    expect(
+      screen.getByRole('button', { name: 'Send reset link' }),
+    ).toBeTruthy(),
+  );
+  expect(
+    screen.queryByRole('heading', { name: 'Sign in to your account' }),
+  ).toBeNull();
+});
+
+test('checking a new same-tab link clears instructions from the earlier valid link', async () => {
+  window.history.replaceState({}, '', '/#resetToken=first-context-fixture');
+  vi.mocked(authApi.passwordResetContext)
+    .mockResolvedValueOnce({ requiresProfile: false })
+    .mockImplementationOnce(() => new Promise(() => {}));
+  render(<AuthScreens onLoginSuccess={vi.fn()} />);
+  await screen.findByLabelText('New password');
+  window.history.replaceState({}, '', '/#resetToken=next-context-fixture');
+  fireEvent(window, new HashChangeEvent('hashchange'));
+  await screen.findByText('Checking your reset link…');
+  expect(
+    screen.queryByText('Choose a new password for your account.'),
+  ).toBeNull();
 });
 
 test('a reset link needs only a new password and returns to sign-in without retaining it', async () => {
@@ -314,7 +511,7 @@ test('care partners missing intake must complete details before password reset a
 test('an invalid reset context offers recovery without displaying a password form', async () => {
   window.history.replaceState({}, '', '/#resetToken=expired-context-token');
   vi.mocked(authApi.passwordResetContext).mockRejectedValue(
-    new Error('Reset link is invalid or expired. Request a new link.'),
+    new ApiError('Reset link is invalid or expired. Request a new link.', 400),
   );
   render(<AuthScreens onLoginSuccess={vi.fn()} />);
   expect(
@@ -323,6 +520,9 @@ test('an invalid reset context offers recovery without displaying a password for
     ),
   ).toBeTruthy();
   expect(screen.queryByLabelText('New password')).toBeNull();
+  expect(
+    screen.queryByRole('button', { name: 'Retry checking link' }),
+  ).toBeNull();
   fireEvent.click(screen.getByRole('button', { name: 'Request a new link' }));
   expect(screen.getByRole('button', { name: 'Send reset link' })).toBeTruthy();
 });

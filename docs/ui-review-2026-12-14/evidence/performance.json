@@ -1,0 +1,39 @@
+{
+  "before": {
+    "desktop": {
+      "samples": 3,
+      "fcpMedianMs": 1140,
+      "lcpMedianMs": 1488,
+      "clsMax": 0.00070234116291313,
+      "resourceTransferBytes": 447102,
+      "fontTransferBytes": 319940
+    },
+    "mobile": {
+      "samples": 3,
+      "fcpMedianMs": 1100,
+      "lcpMedianMs": 1416,
+      "clsMax": 0.0012252800050710727,
+      "resourceTransferBytes": 447102,
+      "fontTransferBytes": 319940
+    }
+  },
+  "after": {
+    "desktop": {
+      "samples": 3,
+      "fcpMedianMs": 1176,
+      "lcpMedianMs": 1504,
+      "clsMax": 0.00070234116291313,
+      "resourceTransferBytes": 247223,
+      "fontTransferBytes": 119968
+    },
+    "mobile": {
+      "samples": 3,
+      "fcpMedianMs": 1200,
+      "lcpMedianMs": 1520,
+      "clsMax": 0.0012252800050710727,
+      "resourceTransferBytes": 247223,
+      "fontTransferBytes": 119968
+    }
+  },
+  "method": "Local production cold login; three fresh Chromium contexts per viewport, cache disabled, 4x CPU, 150ms latency, 204800 bytes/s down, 96000 bytes/s up. Timings are lab samples, not field results."
+}

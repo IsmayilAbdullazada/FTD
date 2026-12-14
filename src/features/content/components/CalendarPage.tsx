@@ -359,31 +359,31 @@ export const CalendarPage: React.FC<{ currentUser: CurrentUser }> = ({
 
       {/* Month grid */}
       <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 overflow-hidden">
-        <div className="flex items-center justify-between px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800">
+        <div className="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800">
           <h2 className="font-serif text-lg sm:text-xl font-semibold text-slate-900 dark:text-white">
             {viewDate.toLocaleString('en-US', {
               month: 'long',
               year: 'numeric',
             })}
           </h2>
-          <div className="flex items-center gap-1.5">
+          <div className="flex shrink-0 items-center gap-1.5">
             <button
               onClick={goToday}
-              className="px-3 py-1.5 text-xs font-semibold text-[#002D72] dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/60 rounded-lg transition cursor-pointer"
+              className="min-h-11 whitespace-nowrap px-3 py-1.5 text-xs font-semibold text-[#002D72] dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/60 rounded-lg transition cursor-pointer"
             >
               Today
             </button>
             <button
               onClick={() => changeMonth(-1)}
               aria-label="Previous month"
-              className="p-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition cursor-pointer"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center p-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition cursor-pointer"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
             <button
               onClick={() => changeMonth(1)}
               aria-label="Next month"
-              className="p-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition cursor-pointer"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center p-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition cursor-pointer"
             >
               <ChevronRight className="w-4 h-4" />
             </button>

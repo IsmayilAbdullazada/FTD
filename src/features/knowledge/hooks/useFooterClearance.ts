@@ -14,6 +14,10 @@ export function useFooterClearance(
       frame = 0;
       const element = anchor.current;
       if (!element) return;
+      if (getComputedStyle(element).position !== 'fixed') {
+        setOffset(0);
+        return;
+      }
       const baseline = parseFloat(getComputedStyle(element).bottom) || 0;
       const bounds = footer.getBoundingClientRect();
       // Clamp only at the actual boundary, never when the footer first enters view.

@@ -1,3 +1,4 @@
+import React from 'react';
 import {
   act,
   cleanup,
@@ -118,6 +119,58 @@ test('full-screen companion isolates background focus and adapts when the viewpo
     });
     expect(dialog.getAttribute('aria-modal')).toBe('false');
     expect(Boolean(background.inert)).toBe(false);
+  } finally {
+    cleanup();
+    vi.unstubAllGlobals();
+  }
+});
+
+test('short-screen launcher moves into the header and restores focus there after closing', () => {
+  let short = true;
+  const listeners = new Set<() => void>();
+  vi.stubGlobal('matchMedia', () => ({
+    get matches() {
+      return short;
+    },
+    addEventListener: (_event: string, listener: () => void) =>
+      listeners.add(listener),
+    removeEventListener: (_event: string, listener: () => void) =>
+      listeners.delete(listener),
+  }));
+  function Example() {
+    const [open, setOpen] = React.useState(false);
+    return (
+      <>
+        <div id="care-companion-header-slot" />
+        <FloatingChatbotAssistant
+          isOpen={open}
+          onToggle={() => setOpen((value) => !value)}
+          onClose={() => setOpen(false)}
+          onCreateDiscussion={vi.fn()}
+        />
+      </>
+    );
+  }
+  try {
+    render(<Example />);
+    const trigger = screen.getByRole('button', {
+      name: 'Open Care Companion',
+    });
+    expect(trigger.closest('#care-companion-header-slot')).toBeTruthy();
+    trigger.focus();
+    fireEvent.click(trigger);
+    expect(screen.getByRole('dialog').getAttribute('aria-modal')).toBe('true');
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(document.activeElement).toBe(trigger);
+    act(() => {
+      short = false;
+      listeners.forEach((listener) => listener());
+    });
+    expect(
+      screen
+        .getByRole('button', { name: 'Open Care Companion' })
+        .closest('#care-companion-header-slot'),
+    ).toBeNull();
   } finally {
     cleanup();
     vi.unstubAllGlobals();

@@ -78,3 +78,58 @@ test('private text remains disabled until an explicitly reasoned reveal succeeds
     (screen.getByLabelText('content *') as HTMLTextAreaElement).value,
   ).toBe('Revealed fixture message');
 });
+
+test('changed filters hide stale rows and selection while loading, then offer retry and an explicit empty result', async () => {
+  const table: AdminTable = {
+    name: 'users',
+    readOnly: false,
+    primaryKey: ['id'],
+    foreignKeys: [],
+    columns: [
+      {
+        name: 'id',
+        type: 'text',
+        nullable: false,
+        defaultValue: null,
+        readOnly: true,
+        sensitive: false,
+      },
+    ],
+  };
+  let rejectPending!: (error: Error) => void;
+  const rows = vi
+    .spyOn(adminApi, 'rows')
+    .mockResolvedValueOnce({
+      items: [{ id: 'old-row', _key: { id: 'old-row' } }],
+      total: 1,
+      page: 1,
+      pageSize: 50,
+    })
+    .mockImplementationOnce(
+      () =>
+        new Promise((_resolve, reject) => {
+          rejectPending = reject;
+        }),
+    )
+    .mockResolvedValueOnce({ items: [], total: 0, page: 1, pageSize: 50 });
+  render(<AdminDataPanel tables={[table]} />);
+  await screen.findByRole('button', { name: 'View / edit' });
+  fireEvent.click(screen.getByRole('checkbox', { name: 'Select row 1' }));
+  expect(screen.getByRole('button', { name: 'Edit selected' })).toBeTruthy();
+  fireEvent.change(screen.getByLabelText('Search'), {
+    target: { value: 'missing' },
+  });
+  await waitFor(() => expect(rows).toHaveBeenCalledTimes(2));
+  expect(screen.queryByRole('button', { name: 'View / edit' })).toBeNull();
+  expect(screen.queryByRole('button', { name: 'Edit selected' })).toBeNull();
+  expect(
+    screen
+      .getByRole('button', { name: 'Export masked CSV page' })
+      .hasAttribute('disabled'),
+  ).toBe(true);
+  rejectPending(new Error('Unable to load rows'));
+  await screen.findByText('Unable to load rows');
+  fireEvent.click(screen.getByRole('button', { name: 'Retry loading rows' }));
+  await screen.findByText('No rows match these filters.');
+  expect(rows).toHaveBeenCalledTimes(3);
+});

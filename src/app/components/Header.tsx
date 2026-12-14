@@ -77,7 +77,10 @@ export const Header: React.FC<HeaderProps> = ({
   return (
     <>
       {/* MODERN MINIMALIST NAVBAR (Responsive on Mobile, Tablet & Desktop) */}
-      <header className="sticky top-0 z-[45] bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-colors w-full">
+      <header
+        data-app-header
+        className="sticky top-0 z-[45] bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-colors w-full"
+      >
         <div className="w-full px-2 sm:px-3 md:px-4 lg:px-4 xl:px-5 min-h-16 py-2 md:py-0 flex flex-wrap items-center justify-between gap-2 lg:gap-3">
           {/* LEFT: Institutional Logo + Standard Left-Aligned Navigation */}
           <div className="flex items-center gap-1.5 sm:gap-2 lg:gap-2.5 xl:gap-3.5 min-w-0 max-w-full shrink-0 flex-wrap w-full md:w-auto">
@@ -206,6 +209,8 @@ export const Header: React.FC<HeaderProps> = ({
                 <span className="hidden sm:inline">Call support</span>
               </button>
             </div>
+
+            <div id="care-companion-header-slot" className="shrink-0" />
 
             {/* Font Size Change Selector */}
             <FontSizeSelector

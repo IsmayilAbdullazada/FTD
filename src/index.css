@@ -13,6 +13,27 @@
   }
 }
 
+/* Short screens need their vertical space for content and focused controls. */
+#care-companion-header-slot {
+  display: none;
+}
+@media (max-height: 500px) {
+  [data-app-header] {
+    position: static;
+  }
+  #care-companion-header-slot {
+    display: block;
+  }
+  [data-companion-launcher] {
+    position: static;
+  }
+  [data-companion-launcher] > button {
+    width: 2.75rem;
+    min-height: 2.75rem;
+    border-radius: 0.75rem;
+  }
+}
+
 /* -------------------------------------------------------------------------- */
 /* Clean Un-Slashed Zero (U+0030) - All Weights and Styles                     */
 /* Explicitly defined for 200, 300, 400, 500, 600, 700, 800+ and italics     */
@@ -287,147 +308,147 @@ html {
   font-style: italic;
   font-weight: 200;
   font-display: swap;
-  src: url(/fonts/font-2.woff2) format('truetype');
+  src: url(/fonts/font-2.woff2) format('woff2');
 }
 @font-face {
   font-family: 'Atkinson Hyperlegible Next';
   font-style: italic;
   font-weight: 300;
   font-display: swap;
-  src: url(/fonts/font-3.woff2) format('truetype');
+  src: url(/fonts/font-3.woff2) format('woff2');
 }
 @font-face {
   font-family: 'Atkinson Hyperlegible Next';
   font-style: italic;
   font-weight: 400;
   font-display: swap;
-  src: url(/fonts/font-4.woff2) format('truetype');
+  src: url(/fonts/font-4.woff2) format('woff2');
 }
 @font-face {
   font-family: 'Atkinson Hyperlegible Next';
   font-style: italic;
   font-weight: 500;
   font-display: swap;
-  src: url(/fonts/font-5.woff2) format('truetype');
+  src: url(/fonts/font-5.woff2) format('woff2');
 }
 @font-face {
   font-family: 'Atkinson Hyperlegible Next';
   font-style: italic;
   font-weight: 600;
   font-display: swap;
-  src: url(/fonts/font-6.woff2) format('truetype');
+  src: url(/fonts/font-6.woff2) format('woff2');
 }
 @font-face {
   font-family: 'Atkinson Hyperlegible Next';
   font-style: italic;
   font-weight: 700;
   font-display: swap;
-  src: url(/fonts/font-7.woff2) format('truetype');
+  src: url(/fonts/font-7.woff2) format('woff2');
 }
 @font-face {
   font-family: 'Atkinson Hyperlegible Next';
   font-style: italic;
   font-weight: 800;
   font-display: swap;
-  src: url(/fonts/font-8.woff2) format('truetype');
+  src: url(/fonts/font-8.woff2) format('woff2');
 }
 @font-face {
   font-family: 'Atkinson Hyperlegible Next';
   font-style: normal;
   font-weight: 200;
   font-display: swap;
-  src: url(/fonts/font-9.woff2) format('truetype');
+  src: url(/fonts/font-9.woff2) format('woff2');
 }
 @font-face {
   font-family: 'Atkinson Hyperlegible Next';
   font-style: normal;
   font-weight: 300;
   font-display: swap;
-  src: url(/fonts/font-10.woff2) format('truetype');
+  src: url(/fonts/font-10.woff2) format('woff2');
 }
 @font-face {
   font-family: 'Atkinson Hyperlegible Next';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url(/fonts/font-11.woff2) format('truetype');
+  src: url(/fonts/font-11.woff2) format('woff2');
 }
 @font-face {
   font-family: 'Atkinson Hyperlegible Next';
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url(/fonts/font-12.woff2) format('truetype');
+  src: url(/fonts/font-12.woff2) format('woff2');
 }
 @font-face {
   font-family: 'Atkinson Hyperlegible Next';
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url(/fonts/font-13.woff2) format('truetype');
+  src: url(/fonts/font-13.woff2) format('woff2');
 }
 @font-face {
   font-family: 'Atkinson Hyperlegible Next';
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url(/fonts/font-14.woff2) format('truetype');
+  src: url(/fonts/font-14.woff2) format('woff2');
 }
 @font-face {
   font-family: 'Atkinson Hyperlegible Next';
   font-style: normal;
   font-weight: 800;
   font-display: swap;
-  src: url(/fonts/font-15.woff2) format('truetype');
+  src: url(/fonts/font-15.woff2) format('woff2');
 }
 @font-face {
   font-family: 'JetBrains Mono';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url(/fonts/font-16.woff2) format('truetype');
+  src: url(/fonts/font-16.woff2) format('woff2');
 }
 @font-face {
   font-family: 'JetBrains Mono';
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url(/fonts/font-17.woff2) format('truetype');
+  src: url(/fonts/font-17.woff2) format('woff2');
 }
 @font-face {
   font-family: 'Lora';
   font-style: italic;
   font-weight: 400;
   font-display: swap;
-  src: url(/fonts/font-18.woff2) format('truetype');
+  src: url(/fonts/font-18.woff2) format('woff2');
 }
 @font-face {
   font-family: 'Lora';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url(/fonts/font-19.woff2) format('truetype');
+  src: url(/fonts/font-19.woff2) format('woff2');
 }
 @font-face {
   font-family: 'Lora';
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url(/fonts/font-20.woff2) format('truetype');
+  src: url(/fonts/font-20.woff2) format('woff2');
 }
 @font-face {
   font-family: 'Lora';
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url(/fonts/font-21.woff2) format('truetype');
+  src: url(/fonts/font-21.woff2) format('woff2');
 }
 @font-face {
   font-family: 'Lora';
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url(/fonts/font-22.woff2) format('truetype');
+  src: url(/fonts/font-22.woff2) format('woff2');
 }
 
 @font-face {
@@ -435,98 +456,98 @@ html {
   font-style: italic;
   font-weight: 200;
   font-display: swap;
-  src: url(/fonts/font-23.woff2) format('truetype');
+  src: url(/fonts/font-23.woff2) format('woff2');
 }
 @font-face {
   font-family: 'Inter';
   font-style: italic;
   font-weight: 300;
   font-display: swap;
-  src: url(/fonts/font-24.woff2) format('truetype');
+  src: url(/fonts/font-24.woff2) format('woff2');
 }
 @font-face {
   font-family: 'Inter';
   font-style: italic;
   font-weight: 400;
   font-display: swap;
-  src: url(/fonts/font-25.woff2) format('truetype');
+  src: url(/fonts/font-25.woff2) format('woff2');
 }
 @font-face {
   font-family: 'Inter';
   font-style: italic;
   font-weight: 500;
   font-display: swap;
-  src: url(/fonts/font-26.woff2) format('truetype');
+  src: url(/fonts/font-26.woff2) format('woff2');
 }
 @font-face {
   font-family: 'Inter';
   font-style: italic;
   font-weight: 600;
   font-display: swap;
-  src: url(/fonts/font-27.woff2) format('truetype');
+  src: url(/fonts/font-27.woff2) format('woff2');
 }
 @font-face {
   font-family: 'Inter';
   font-style: italic;
   font-weight: 700;
   font-display: swap;
-  src: url(/fonts/font-28.woff2) format('truetype');
+  src: url(/fonts/font-28.woff2) format('woff2');
 }
 @font-face {
   font-family: 'Inter';
   font-style: italic;
   font-weight: 800;
   font-display: swap;
-  src: url(/fonts/font-29.woff2) format('truetype');
+  src: url(/fonts/font-29.woff2) format('woff2');
 }
 @font-face {
   font-family: 'Inter';
   font-style: normal;
   font-weight: 200;
   font-display: swap;
-  src: url(/fonts/font-30.woff2) format('truetype');
+  src: url(/fonts/font-30.woff2) format('woff2');
 }
 @font-face {
   font-family: 'Inter';
   font-style: normal;
   font-weight: 300;
   font-display: swap;
-  src: url(/fonts/font-31.woff2) format('truetype');
+  src: url(/fonts/font-31.woff2) format('woff2');
 }
 @font-face {
   font-family: 'Inter';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url(/fonts/font-32.woff2) format('truetype');
+  src: url(/fonts/font-32.woff2) format('woff2');
 }
 @font-face {
   font-family: 'Inter';
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url(/fonts/font-33.woff2) format('truetype');
+  src: url(/fonts/font-33.woff2) format('woff2');
 }
 @font-face {
   font-family: 'Inter';
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url(/fonts/font-34.woff2) format('truetype');
+  src: url(/fonts/font-34.woff2) format('woff2');
 }
 @font-face {
   font-family: 'Inter';
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url(/fonts/font-35.woff2) format('truetype');
+  src: url(/fonts/font-35.woff2) format('woff2');
 }
 @font-face {
   font-family: 'Inter';
   font-style: normal;
   font-weight: 800;
   font-display: swap;
-  src: url(/fonts/font-36.woff2) format('truetype');
+  src: url(/fonts/font-36.woff2) format('woff2');
 }
 
 /* Leave room for sticky navigation when the browser scrolls focused controls. */

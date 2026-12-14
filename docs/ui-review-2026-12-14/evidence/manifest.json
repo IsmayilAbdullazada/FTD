@@ -1,0 +1,52 @@
+[
+  {
+    "file": "calendar-after.png",
+    "bytes": 102080,
+    "sha256": "cbd0a0cee47236c0e476d9489daf247401c7dff09c81c5f9529c5b7020e3001f"
+  },
+  {
+    "file": "calendar-before.png",
+    "bytes": 102659,
+    "sha256": "d51eb951e1b1d82734a370d067dc91c2d673a51bc3cdc4b22e10777222a94d72"
+  },
+  {
+    "file": "font-integrity.json",
+    "bytes": 3343,
+    "sha256": "ab43e1a5eae29c55c1f570a458dfefb5559cfe14dcad25ec816f00a8f962f008"
+  },
+  {
+    "file": "performance.json",
+    "bytes": 1082,
+    "sha256": "10ffca04ba0e9573a556ab8a49aeaa2a03bd2d1b562a7990e25273ec694b9bda"
+  },
+  {
+    "file": "query-after.png",
+    "bytes": 105235,
+    "sha256": "d6ceeed24eb5dbcb583060fe43ab2da43d20f9845f3a969d6c7b59c8bc79e8ab"
+  },
+  {
+    "file": "query-before.png",
+    "bytes": 128780,
+    "sha256": "5c3eee78f54ed5706261a2123900272cea1a55871d52ae0f01744179e668de7d"
+  },
+  {
+    "file": "rows-after.png",
+    "bytes": 122835,
+    "sha256": "778e3be1355f4385fa95e67af9668a9fbb60d8222a142fd051acade5b475c66b"
+  },
+  {
+    "file": "rows-before.png",
+    "bytes": 126496,
+    "sha256": "d0af44c75c4d3f617d935c6b81300964656479abcf9479561df66e3d8fa773a0"
+  },
+  {
+    "file": "short-after.png",
+    "bytes": 25349,
+    "sha256": "409ccad127ea3085a4646246efeba4fd837f10f7f8885193c9e81d02c5491859"
+  },
+  {
+    "file": "short-before.png",
+    "bytes": 34612,
+    "sha256": "374e7c8d90e382f44757817642d409ec120f03ba0c8b4ed11b1d941777ede82e"
+  }
+]

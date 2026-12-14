@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import React, { useEffect, useRef, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
+import { createPortal } from 'react-dom';
 
 interface FloatingChatbotAssistantProps {
   currentUser?: CurrentUser | null;
@@ -166,6 +167,10 @@ export const FloatingChatbotAssistant: React.FC<
       false,
   );
 
+  const [compactLauncher, setCompactLauncher] = useState(
+    () => window.matchMedia?.('(max-height: 500px)').matches ?? false,
+  );
+
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const windowRef = useDialogFocus(isOpen && isFullscreen, onClose);
@@ -181,6 +186,14 @@ export const FloatingChatbotAssistant: React.FC<
     );
     if (!media) return;
     const update = () => setIsFullscreen(media.matches);
+    media.addEventListener('change', update);
+    return () => media.removeEventListener('change', update);
+  }, []);
+
+  useEffect(() => {
+    const media = window.matchMedia?.('(max-height: 500px)');
+    if (!media) return;
+    const update = () => setCompactLauncher(media.matches);
     media.addEventListener('change', update);
     return () => media.removeEventListener('change', update);
   }, []);
@@ -360,88 +373,97 @@ export const FloatingChatbotAssistant: React.FC<
     setMessages([createWelcomeMessage(currentUser)]);
   };
 
+  const launcher = (
+    <div
+      ref={launcherRef}
+      data-companion-launcher
+      style={
+        compactLauncher
+          ? undefined
+          : { transform: `translateY(-${footerOffset}px)` }
+      }
+      className="fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom,0px))] xl:bottom-6 right-3 sm:right-6 z-40 pointer-events-auto flex items-end justify-end"
+    >
+      {showHint && !compactLauncher && !isOpen && footerOffset === 0 && (
+        <aside
+          aria-label="Care Companion introduction"
+          className="absolute bottom-full mb-3 right-0 w-[min(320px,calc(100vw-1.5rem))] rounded-2xl border border-blue-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-4 shadow-xl text-slate-800 dark:text-slate-100"
+        >
+          <button
+            type="button"
+            onClick={() => {
+              handleDismissHint();
+              triggerRef.current?.focus();
+            }}
+            title="Dismiss introduction"
+            aria-label="Dismiss Care Companion introduction"
+            className="absolute top-1 right-1 min-w-11 min-h-11 inline-flex items-center justify-center rounded-full text-slate-400 hover:text-slate-700 dark:hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+          >
+            <X className="w-4 h-4" aria-hidden="true" />
+          </button>
+          <p className="pr-8 text-base font-semibold text-[#002D72] dark:text-sky-300">
+            Have a question about caring for your loved one?
+          </p>
+          <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            Ask Care Companion first. Find helpful guide pages and community
+            discussions before starting a new post.
+          </p>
+          <button
+            type="button"
+            onClick={handleOpenFromHint}
+            className="mt-3 min-h-11 inline-flex items-center gap-2 rounded-lg bg-[#002D72] dark:bg-blue-600 px-3 py-2 text-sm font-semibold text-white hover:bg-blue-900 dark:hover:bg-blue-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+          >
+            Ask Care Companion{' '}
+            <ChevronRight className="w-4 h-4" aria-hidden="true" />
+          </button>
+          <span
+            aria-hidden="true"
+            className="absolute -bottom-1.5 right-6 h-3 w-3 rotate-45 border-b border-r border-blue-200 dark:border-slate-700 bg-white dark:bg-slate-900"
+          />
+        </aside>
+      )}
+
+      <button
+        ref={triggerRef}
+        onClick={onToggle}
+        type="button"
+        aria-label={isOpen ? 'Close Care Companion' : 'Open Care Companion'}
+        aria-expanded={isOpen}
+        aria-controls="care-companion-dialog"
+        title={isOpen ? 'Close Care Companion' : 'Ask Care Companion'}
+        className={`relative min-h-14 inline-flex items-center justify-center gap-2.5 rounded-2xl shadow-lg transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-300 dark:focus-visible:ring-blue-800 ${
+          isOpen
+            ? 'w-14 bg-slate-800 dark:bg-slate-700 text-white hover:bg-slate-700'
+            : 'w-14 bg-[#002D72] dark:bg-blue-600 text-white hover:bg-[#001D4A] dark:hover:bg-blue-500'
+        }`}
+      >
+        {isOpen ? (
+          <X className="w-6 h-6" aria-hidden="true" />
+        ) : (
+          <>
+            {showHint && (
+              <span
+                aria-hidden="true"
+                className="companion-attention absolute inset-0 rounded-2xl pointer-events-none"
+              />
+            )}
+            <MessageCircleHeart
+              className="w-7 h-7 shrink-0"
+              strokeWidth={1.8}
+              aria-hidden="true"
+            />
+          </>
+        )}
+      </button>
+    </div>
+  );
+  const headerSlot = compactLauncher
+    ? document.getElementById('care-companion-header-slot')
+    : null;
+
   return (
     <>
-      {/* ------------------------------------------------------------- */}
-      {/* 1. FLOATING CHATBOT TRIGGER BUTTON & HINT CALLOUT */}
-      {/* ------------------------------------------------------------- */}
-      <div
-        ref={launcherRef}
-        style={{ transform: `translateY(-${footerOffset}px)` }}
-        className="fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom,0px))] xl:bottom-6 right-3 sm:right-6 z-40 pointer-events-auto flex items-end justify-end"
-      >
-        {showHint && !isOpen && footerOffset === 0 && (
-          <aside
-            aria-label="Care Companion introduction"
-            className="absolute bottom-full mb-3 right-0 w-[min(320px,calc(100vw-1.5rem))] rounded-2xl border border-blue-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-4 shadow-xl text-slate-800 dark:text-slate-100"
-          >
-            <button
-              type="button"
-              onClick={() => {
-                handleDismissHint();
-                triggerRef.current?.focus();
-              }}
-              title="Dismiss introduction"
-              aria-label="Dismiss Care Companion introduction"
-              className="absolute top-1 right-1 min-w-11 min-h-11 inline-flex items-center justify-center rounded-full text-slate-400 hover:text-slate-700 dark:hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
-            >
-              <X className="w-4 h-4" aria-hidden="true" />
-            </button>
-            <p className="pr-8 text-base font-semibold text-[#002D72] dark:text-sky-300">
-              Have a question about caring for your loved one?
-            </p>
-            <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-              Ask Care Companion first. Find helpful guide pages and community
-              discussions before starting a new post.
-            </p>
-            <button
-              type="button"
-              onClick={handleOpenFromHint}
-              className="mt-3 min-h-11 inline-flex items-center gap-2 rounded-lg bg-[#002D72] dark:bg-blue-600 px-3 py-2 text-sm font-semibold text-white hover:bg-blue-900 dark:hover:bg-blue-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
-            >
-              Ask Care Companion{' '}
-              <ChevronRight className="w-4 h-4" aria-hidden="true" />
-            </button>
-            <span
-              aria-hidden="true"
-              className="absolute -bottom-1.5 right-6 h-3 w-3 rotate-45 border-b border-r border-blue-200 dark:border-slate-700 bg-white dark:bg-slate-900"
-            />
-          </aside>
-        )}
-
-        <button
-          ref={triggerRef}
-          onClick={onToggle}
-          type="button"
-          aria-label={isOpen ? 'Close Care Companion' : 'Open Care Companion'}
-          aria-expanded={isOpen}
-          aria-controls="care-companion-dialog"
-          title={isOpen ? 'Close Care Companion' : 'Ask Care Companion'}
-          className={`relative min-h-14 inline-flex items-center justify-center gap-2.5 rounded-2xl shadow-lg transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-300 dark:focus-visible:ring-blue-800 ${
-            isOpen
-              ? 'w-14 bg-slate-800 dark:bg-slate-700 text-white hover:bg-slate-700'
-              : 'w-14 bg-[#002D72] dark:bg-blue-600 text-white hover:bg-[#001D4A] dark:hover:bg-blue-500'
-          }`}
-        >
-          {isOpen ? (
-            <X className="w-6 h-6" aria-hidden="true" />
-          ) : (
-            <>
-              {showHint && (
-                <span
-                  aria-hidden="true"
-                  className="companion-attention absolute inset-0 rounded-2xl pointer-events-none"
-                />
-              )}
-              <MessageCircleHeart
-                className="w-7 h-7 shrink-0"
-                strokeWidth={1.8}
-                aria-hidden="true"
-              />
-            </>
-          )}
-        </button>
-      </div>
+      {headerSlot ? createPortal(launcher, headerSlot) : launcher}
 
       {/* ------------------------------------------------------------- */}
       {/* 2. CHATBOT WINDOW (Full-screen mobile, balanced flyout desktop) */}

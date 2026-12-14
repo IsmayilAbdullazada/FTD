@@ -25,7 +25,9 @@ export function AdminDataPanel({ tables }: { tables: AdminTable[] }) {
     } | null>(null),
     [intent, setIntent] = useState<AdminIntent | null>(null),
     [reason, setReason] = useState('');
-  const [loadedName, setLoadedName] = useState('');
+  const [loadedQuery, setLoadedQuery] = useState('');
+  const [rowsLoading, setRowsLoading] = useState(true);
+  const [rowsError, setRowsError] = useState<string | null>(null);
   const table = tables.find((t) => t.name === name)!;
   const params = new URLSearchParams({
     page: String(page),
@@ -38,28 +40,36 @@ export function AdminDataPanel({ tables }: { tables: AdminTable[] }) {
       : {}),
   });
   const serialized = params.toString();
+  const queryKey = `${name}?${serialized}`;
+  const rowsReady = loadedQuery === queryKey && !rowsLoading && !rowsError;
   useEffect(() => {
     let active = true;
+    setRowsLoading(true);
+    setRowsError(null);
+    setSelected([]);
     void adminApi
       .rows(name, new URLSearchParams(serialized))
       .then((result) => {
         if (active) {
           setResult(result);
-          setLoadedName(name);
+          setLoadedQuery(queryKey);
           setSelected([]);
           setError(null);
+          setRowsLoading(false);
         }
       })
       .catch((error) => {
-        if (active)
-          setError(
+        if (active) {
+          setRowsError(
             error instanceof Error ? error.message : 'Could not load rows',
           );
+          setRowsLoading(false);
+        }
       });
     return () => {
       active = false;
     };
-  }, [name, serialized, revision]);
+  }, [name, serialized, queryKey, revision]);
   function remove(keys: Record<string, unknown>[]) {
     if (reason.trim().length < 10) {
       setError('Enter a reason of at least 10 characters before deleting.');
@@ -193,6 +203,7 @@ export function AdminDataPanel({ tables }: { tables: AdminTable[] }) {
           </select>
         </label>
         <Button
+          disabled={!rowsReady}
           onClick={() =>
             void adminApi
               .exportPage(name, new URLSearchParams(serialized))
@@ -214,7 +225,7 @@ export function AdminDataPanel({ tables }: { tables: AdminTable[] }) {
           Read-only table. Use a dedicated action for supported maintenance.
         </p>
       )}
-      {!table.readOnly && !!selected.length && (
+      {rowsReady && !table.readOnly && !!selected.length && (
         <div className="flex flex-wrap items-end gap-3">
           <p>{selected.length} selected (maximum 200)</p>
           <label>
@@ -245,17 +256,31 @@ export function AdminDataPanel({ tables }: { tables: AdminTable[] }) {
           </Button>
         </div>
       )}
+      {rowsError && (
+        <div
+          role="alert"
+          className="space-y-2 rounded-xl border border-rose-200 bg-rose-50 p-4 text-rose-900 dark:border-rose-900 dark:bg-rose-950 dark:text-rose-100"
+        >
+          <p>{rowsError}</p>
+          <Button onClick={() => setRevision((value) => value + 1)}>
+            Retry loading rows
+          </Button>
+        </div>
+      )}
       <div
         tabIndex={0}
         role="region"
         aria-label="Database rows"
+        aria-busy={rowsLoading}
         className="max-w-full overflow-x-auto rounded border dark:border-slate-700"
       >
         <table className="w-full text-left text-xs">
           <thead>
             <tr>
-              {!table.readOnly && <th className="p-3">Select</th>}
-              <th className="p-3">Row</th>
+              {!table.readOnly && (
+                <th className="whitespace-nowrap p-3">Select</th>
+              )}
+              <th className="whitespace-nowrap p-3">Row</th>
               {table.columns.map((c) => (
                 <th className="whitespace-nowrap p-3" key={c.name}>
                   {c.name}
@@ -264,7 +289,27 @@ export function AdminDataPanel({ tables }: { tables: AdminTable[] }) {
             </tr>
           </thead>
           <tbody>
-            {(loadedName === name ? result?.items : [])?.map((row, index) => (
+            {rowsLoading && (
+              <tr>
+                <td
+                  colSpan={table.columns.length + (table.readOnly ? 1 : 2)}
+                  className="p-5"
+                >
+                  <p role="status">Loading rows…</p>
+                </td>
+              </tr>
+            )}
+            {rowsReady && result?.items.length === 0 && (
+              <tr>
+                <td
+                  colSpan={table.columns.length + (table.readOnly ? 1 : 2)}
+                  className="p-5"
+                >
+                  <p role="status">No rows match these filters.</p>
+                </td>
+              </tr>
+            )}
+            {(rowsReady ? result?.items : [])?.map((row, index) => (
               <tr
                 className="border-t dark:border-slate-700"
                 key={JSON.stringify(row._key)}
@@ -297,6 +342,7 @@ export function AdminDataPanel({ tables }: { tables: AdminTable[] }) {
                 )}
                 <td className="p-3">
                   <Button
+                    className="whitespace-nowrap"
                     onClick={() =>
                       setEditor({ mode: 'update', row, keys: [row._key!] })
                     }
@@ -317,14 +363,21 @@ export function AdminDataPanel({ tables }: { tables: AdminTable[] }) {
         </table>
       </div>
       <div className="flex flex-wrap items-center gap-3">
-        <Button disabled={page <= 1} onClick={() => setPage(page - 1)}>
+        <Button
+          disabled={!rowsReady || page <= 1}
+          onClick={() => setPage(page - 1)}
+        >
           Previous
         </Button>
         <span>
-          Page {page}; {result?.total ?? 0} rows
+          {rowsReady
+            ? `Page ${page}; ${result?.total ?? 0} rows`
+            : rowsLoading
+              ? 'Loading results…'
+              : 'Results unavailable'}
         </span>
         <Button
-          disabled={!result || page * pageSize >= result.total}
+          disabled={!rowsReady || !result || page * pageSize >= result.total}
           onClick={() => setPage(page + 1)}
         >
           Next

@@ -44,6 +44,8 @@ await p.locator('header').waitFor();
 async function capture(name) {
   for (const [width, height] of sizes) {
     await p.setViewportSize({ width, height });
+    // Chromium settles dynamic viewport units asynchronously after a resize.
+    await p.waitForTimeout(250);
     await p.screenshot({ path: `${dir}/${name}-${width}x${height}.png` });
     const metrics = await p
       .getByRole('dialog')

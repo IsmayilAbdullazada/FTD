@@ -19,8 +19,12 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
 }) => {
   const [theme, setThemeState] = useState<Theme>(() => {
     if (typeof window !== 'undefined') {
-      const stored = localStorage.getItem('hpc_theme');
-      if (stored === 'dark' || stored === 'light') return stored;
+      try {
+        const stored = localStorage.getItem('hpc_theme');
+        if (stored === 'dark' || stored === 'light') return stored;
+      } catch {
+        // Use the system preference when saved preferences are unavailable.
+      }
       if (
         window.matchMedia &&
         window.matchMedia('(prefers-color-scheme: dark)').matches
@@ -38,7 +42,11 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
     } else {
       root.classList.remove('dark');
     }
-    localStorage.setItem('hpc_theme', theme);
+    try {
+      localStorage.setItem('hpc_theme', theme);
+    } catch {
+      // The selected theme still works for the current session.
+    }
   }, [theme]);
 
   const toggleTheme = () => {

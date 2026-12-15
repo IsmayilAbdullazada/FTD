@@ -8,12 +8,14 @@ function syncBackground() {
   for (const [node, inert] of originalInert) node.inert = inert;
   originalInert.clear();
   let branch = dialogs.at(-1);
+  const activeDialogId = branch?.id;
   while (branch?.parentElement) {
     for (const sibling of branch.parentElement.children) {
       if (
         sibling instanceof HTMLElement &&
         sibling !== branch &&
-        !['SCRIPT', 'STYLE'].includes(sibling.tagName)
+        !['SCRIPT', 'STYLE'].includes(sibling.tagName) &&
+        !(activeDialogId && sibling.dataset.dialogBackdrop === activeDialogId)
       ) {
         originalInert.set(sibling, sibling.inert);
         sibling.inert = true;

@@ -14,7 +14,7 @@ export function Footer(_props: FooterProps) {
     <>
       <footer
         data-site-footer
-        className="relative z-10 bg-[#001D4A] dark:bg-[#030611] border-t-2 border-[#002D72] dark:border-slate-800 text-slate-200 font-sans mb-[calc(4rem+1px+env(safe-area-inset-bottom,0px))] xl:mb-0"
+        className="relative z-10 bg-[#001D4A] dark:bg-[#030611] border-t-2 border-[#002D72] dark:border-slate-800 text-slate-200 font-sans mb-[var(--app-mobile-nav-height,calc(4rem+1px+env(safe-area-inset-bottom,0px)))] xl:mb-0"
       >
         <div className="page-shell py-6 sm:py-8">
           <div className="grid gap-5 md:grid-cols-2 lg:gap-10">

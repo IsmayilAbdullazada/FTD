@@ -382,7 +382,7 @@ export const FloatingChatbotAssistant: React.FC<
           ? undefined
           : { transform: `translateY(-${footerOffset}px)` }
       }
-      className="fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom,0px))] xl:bottom-6 right-3 sm:right-6 z-40 pointer-events-auto flex items-end justify-end"
+      className="fixed bottom-[calc(var(--app-mobile-nav-height,calc(4rem+env(safe-area-inset-bottom,0px)))+0.75rem)] xl:bottom-6 right-3 sm:right-6 z-40 pointer-events-auto flex items-end justify-end"
     >
       {showHint && !compactLauncher && !isOpen && footerOffset === 0 && (
         <aside
@@ -475,7 +475,7 @@ export const FloatingChatbotAssistant: React.FC<
           role="dialog"
           aria-modal={isFullscreen}
           aria-label="Care Companion (Johns Hopkins)"
-          className="fixed inset-0 sm:inset-auto sm:bottom-[calc(9rem+env(safe-area-inset-bottom,0px))] xl:bottom-24 sm:right-6 w-full sm:w-[420px] md:w-[440px] h-[100dvh] sm:h-[620px] sm:max-h-[calc(100dvh-10rem)] xl:max-h-[calc(100dvh-7.5rem)] bg-white dark:bg-slate-900 rounded-none sm:rounded-2xl shadow-2xl border-0 sm:border border-slate-200/90 dark:border-slate-800 z-50 flex flex-col overflow-hidden animate-in fade-in duration-200 transition-colors"
+          className="fixed inset-0 sm:inset-auto sm:bottom-[calc(var(--app-mobile-nav-height,calc(4rem+env(safe-area-inset-bottom,0px)))+5rem)] xl:bottom-24 sm:right-6 w-full sm:w-[420px] md:w-[440px] h-[100dvh] sm:h-[620px] sm:max-h-[calc(100dvh-var(--app-mobile-nav-height,4rem)-6rem)] xl:max-h-[calc(100dvh-7.5rem)] bg-white dark:bg-slate-900 rounded-none sm:rounded-2xl shadow-2xl border-0 sm:border border-slate-200/90 dark:border-slate-800 z-50 flex flex-col overflow-hidden animate-in fade-in duration-200 transition-colors"
         >
           {/* Header - Care Companion */}
           <div className="px-4 py-3 sm:px-4 sm:py-3.5 bg-[#002D72] dark:bg-slate-900 text-white border-b border-blue-900/50 dark:border-slate-800 flex items-center justify-between shrink-0 shadow-xs">

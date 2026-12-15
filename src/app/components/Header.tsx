@@ -1,5 +1,6 @@
+import { createPortal } from 'react-dom';
 import { CLINIC_NAME } from '@/shared/lib/siteContent';
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useId, useRef, useState } from 'react';
 import {
   Shield,
   MessageSquare,
@@ -24,6 +25,7 @@ import { useDialogFocus } from '@/shared/hooks/useDialogFocus';
 import { CurrentUser, DirectMessage, PersonaOption } from '@/types';
 import { FontSizeSelector } from '../../features/accessibility/components/FontSizeSelector';
 import type { FontSize } from '../../features/accessibility/hooks/useFontSize';
+import { useMobileNavigationHeight } from '../hooks/useMobileNavigationHeight';
 
 interface HeaderProps {
   currentUser: CurrentUser;
@@ -62,7 +64,9 @@ export const Header: React.FC<HeaderProps> = ({
 
   const [showPersonaMenu, setShowPersonaMenu] = useState(false);
   const [showCallMenu, setShowCallMenu] = useState(false);
+  const accountDialogId = useId();
   const accountMenuRef = useRef<HTMLButtonElement>(null);
+  const mobileNavigationRef = useMobileNavigationHeight();
   const [showChangePasswordModal, setShowChangePasswordModal] = useState(false);
   const callDialogRef = useDialogFocus(showCallMenu, () =>
     setShowCallMenu(false),
@@ -70,6 +74,19 @@ export const Header: React.FC<HeaderProps> = ({
   const accountDialogRef = useDialogFocus(showPersonaMenu, () =>
     setShowPersonaMenu(false),
   );
+  useEffect(() => {
+    if (!showPersonaMenu) return;
+    // Dialog background is inert; observe outside pointer input at the document.
+    const dismissOutside = (event: PointerEvent) => {
+      if (!accountDialogRef.current?.contains(event.target as Node)) {
+        event.preventDefault();
+        setShowPersonaMenu(false);
+      }
+    };
+    document.addEventListener('pointerdown', dismissOutside, true);
+    return () =>
+      document.removeEventListener('pointerdown', dismissOutside, true);
+  }, [showPersonaMenu, accountDialogRef]);
   const unreadCount = notifications.filter((n) => !n.read).length;
   const reviewAlertsCount = isClinician ? pendingTriageCount : 0;
   const totalNotificationBadge = unreadCount + reviewAlertsCount;
@@ -299,13 +316,21 @@ export const Header: React.FC<HeaderProps> = ({
               {/* Persona Switcher Dropdown */}
               {showPersonaMenu && (
                 <>
-                  {/* Click outside backdrop */}
+                  {createPortal(
+                    <div
+                      data-dialog-backdrop={accountDialogId}
+                      className="fixed inset-0 z-40"
+                      onPointerDown={() => setShowPersonaMenu(false)}
+                    />,
+                    document.body,
+                  )}
                   <div
+                    data-dialog-backdrop={accountDialogId}
                     className="fixed inset-0 z-40"
-                    onClick={() => setShowPersonaMenu(false)}
+                    onPointerDown={() => setShowPersonaMenu(false)}
                   />
-
                   <div
+                    id={accountDialogId}
                     ref={accountDialogRef}
                     role="dialog"
                     aria-modal="true"
@@ -422,6 +447,7 @@ export const Header: React.FC<HeaderProps> = ({
                               : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
                           }`}
                           title="Light Mode"
+                          aria-pressed={theme === 'light'}
                         >
                           <Sun className="w-3.5 h-3.5 text-amber-500" />
                           <span>Light</span>
@@ -437,6 +463,7 @@ export const Header: React.FC<HeaderProps> = ({
                               : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
                           }`}
                           title="Dark Mode"
+                          aria-pressed={theme === 'dark'}
                         >
                           <Moon className="w-3.5 h-3.5 text-blue-400" />
                           <span>Dark</span>
@@ -499,7 +526,7 @@ export const Header: React.FC<HeaderProps> = ({
                             setShowPersonaMenu(false);
                             onSignOut();
                           }}
-                          className="w-full px-3 py-2.5 text-left rounded-lg transition flex items-center gap-2.5 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 text-sm font-semibold cursor-pointer"
+                          className="w-full px-3 py-2.5 text-left rounded-lg transition flex items-center gap-2.5 text-rose-700 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 text-sm font-semibold cursor-pointer"
                         >
                           <LogOut className="w-4 h-4 shrink-0" />
                           <span>Sign Out</span>
@@ -516,10 +543,11 @@ export const Header: React.FC<HeaderProps> = ({
 
       {/* MOBILE & TABLET BOTTOM NAVIGATION BAR (Covers Mobile, Portrait Tablet & Landscape Tablet < 1280px) */}
       <nav
+        ref={mobileNavigationRef}
         aria-label="Primary navigation"
         className="xl:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/98 dark:bg-slate-900/98 backdrop-blur-md border-t border-slate-200/90 dark:border-slate-800 shadow-[0_-8px_24px_rgba(0,0,0,0.1)] dark:shadow-[0_-8px_24px_rgba(0,0,0,0.5)] safe-bottom transition-colors"
       >
-        <div className="relative mx-auto flex h-16 w-full max-w-md items-center justify-between px-1 sm:px-3 md:max-w-none md:px-6">
+        <div className="relative mx-auto flex min-h-16 w-full max-w-md items-center justify-between px-1 sm:px-3 md:max-w-none md:px-6">
           {/* Left Navigation Group (Discussions & Guides, plus Dashboard if Clinician) */}
           <div
             className={`${isClinician || isAdmin ? 'flex-[3]' : 'flex-1'} flex items-center justify-around min-w-0`}
@@ -656,7 +684,7 @@ export const Header: React.FC<HeaderProps> = ({
           <div
             ref={callDialogRef}
             tabIndex={-1}
-            className="relative w-full max-w-[360px] bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 p-4 z-10 animate-in zoom-in-95 duration-150 space-y-3 outline-none"
+            className="relative w-full max-w-[360px] max-h-[calc(100dvh-2rem)] overflow-y-auto bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 p-4 z-10 animate-in zoom-in-95 duration-150 space-y-3 outline-none"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header */}
@@ -677,7 +705,7 @@ export const Header: React.FC<HeaderProps> = ({
               <button
                 type="button"
                 onClick={() => setShowCallMenu(false)}
-                className="min-h-11 min-w-11 flex items-center justify-center p-1.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer"
+                className="min-h-11 min-w-11 flex items-center justify-center p-1.5 text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer"
                 aria-label="Close dialog"
               >
                 <X className="w-4 h-4" />
@@ -704,7 +732,7 @@ export const Header: React.FC<HeaderProps> = ({
                     </div>
                   </div>
                 </div>
-                <span className="shrink-0 px-3 py-1.5 bg-emerald-700 hover:bg-emerald-800 dark:bg-emerald-600 text-white text-sm font-semibold rounded-lg shadow-2xs">
+                <span className="shrink-0 px-3 py-1.5 bg-emerald-700 hover:bg-emerald-800 dark:bg-emerald-700 text-white text-sm font-semibold rounded-lg shadow-2xs">
                   Call
                 </span>
               </a>

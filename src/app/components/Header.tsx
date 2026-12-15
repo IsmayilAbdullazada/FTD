@@ -65,6 +65,7 @@ export const Header: React.FC<HeaderProps> = ({
   const [showPersonaMenu, setShowPersonaMenu] = useState(false);
   const [showCallMenu, setShowCallMenu] = useState(false);
   const accountDialogId = useId();
+  const mobileReviewCountId = useId();
   const accountMenuRef = useRef<HTMLButtonElement>(null);
   const mobileNavigationRef = useMobileNavigationHeight();
   const [showChangePasswordModal, setShowChangePasswordModal] = useState(false);
@@ -556,7 +557,9 @@ export const Header: React.FC<HeaderProps> = ({
               <button
                 type="button"
                 onClick={() => setActiveTab('moderation')}
-                aria-label="Dashboard"
+                aria-describedby={
+                  pendingTriageCount > 0 ? mobileReviewCountId : undefined
+                }
                 aria-current={activeTab === 'moderation' ? 'page' : undefined}
                 className={`flex flex-col items-center justify-center py-1.5 transition relative cursor-pointer min-w-0 flex-1 min-h-12 ${
                   activeTab === 'moderation'
@@ -572,6 +575,11 @@ export const Header: React.FC<HeaderProps> = ({
                     </span>
                   )}
                 </div>
+                {pendingTriageCount > 0 && (
+                  <span id={mobileReviewCountId} hidden>
+                    {pendingTriageCount} pending reviews
+                  </span>
+                )}
                 <span className="text-[11px] font-medium mt-0.5 whitespace-nowrap">
                   <span className="sm:hidden">Review</span>
                   <span className="hidden sm:inline">Dashboard</span>
@@ -582,7 +590,6 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               type="button"
               onClick={() => setActiveTab('feed')}
-              aria-label="Discussions"
               aria-current={activeTab === 'feed' ? 'page' : undefined}
               className={`flex flex-col items-center justify-center py-1.5 transition cursor-pointer min-w-0 flex-1 min-h-12 ${
                 activeTab === 'feed'

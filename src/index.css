@@ -550,12 +550,21 @@ html {
   src: url(/fonts/font-36.woff2) format('woff2');
 }
 
-/* Leave room for sticky navigation when the browser scrolls focused controls. */
+/* Reserve page space for navigation and keep local focus margins compact. */
 html {
   scroll-padding-block: 8rem 6rem;
 }
 :where(button, a, input, select, textarea, [tabindex]) {
-  scroll-margin-block: 8rem 6rem;
+  scroll-margin-block: 0.5rem;
+}
+:where([role='dialog'], [data-text-size-popover]),
+:where([role='dialog']) :where(.overflow-y-auto, .overflow-y-scroll) {
+  scroll-padding-block: 1rem;
+}
+@media (max-height: 500px) {
+  html {
+    scroll-padding-top: 0.5rem;
+  }
 }
 
 /* Shared interaction and reflow foundations. */
@@ -574,7 +583,7 @@ html {
     overflow-wrap: anywhere;
   }
   [id] {
-    scroll-margin-top: 8rem;
+    scroll-margin-top: 0.5rem;
   }
 }
 .skip-link {

@@ -724,17 +724,17 @@ export const Header: React.FC<HeaderProps> = ({
               {/* Care Partner Support Line */}
               <a
                 href="tel:4105024163"
-                className="p-3 rounded-xl border border-slate-200 dark:border-slate-700/80 hover:border-emerald-600 dark:hover:border-emerald-400 bg-slate-50 dark:bg-slate-800/60 hover:bg-emerald-50/50 dark:hover:bg-emerald-950/40 transition flex items-center justify-between group"
+                className="p-3 rounded-xl border border-slate-200 dark:border-slate-700/80 hover:border-emerald-600 dark:hover:border-emerald-400 bg-slate-50 dark:bg-slate-800/60 hover:bg-emerald-50/50 dark:hover:bg-emerald-950/40 transition flex flex-wrap items-center justify-between gap-3 group"
               >
-                <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-9 h-9 rounded-lg bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                <div className="flex flex-1 basis-40 flex-wrap items-center gap-3 min-w-0">
+                  <div className="hidden w-9 h-9 rounded-lg bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-400 items-center justify-center shrink-0 sm:flex">
                     <Phone className="w-4 h-4" />
                   </div>
                   <div className="min-w-0">
                     <div className="text-xs font-medium text-slate-500 dark:text-slate-400 truncate">
                       Care Partner Support Line
                     </div>
-                    <div className="text-base font-bold text-slate-900 dark:text-white group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition">
+                    <div className="whitespace-nowrap text-base font-bold text-slate-900 dark:text-white group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition">
                       (410) 502-4163
                     </div>
                   </div>

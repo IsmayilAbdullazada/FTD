@@ -1,0 +1,194 @@
+[
+  {
+    "role": "care",
+    "mode": "light",
+    "font": 130,
+    "words": [
+      {
+        "text": "Appearance",
+        "lines": [443, 469]
+      },
+      {
+        "text": "Light",
+        "lines": [446, 468]
+      },
+      {
+        "text": "Dark",
+        "lines": [446, 468]
+      }
+    ],
+    "panel": {
+      "top": 155.984375,
+      "left": 15.59375,
+      "right": 304.40625,
+      "bottom": 547.171875,
+      "width": 288.8125,
+      "height": 391.1875,
+      "viewportWidth": 320,
+      "viewportHeight": 568,
+      "scrollHeight": 424,
+      "clientHeight": 389
+    },
+    "pass": false
+  },
+  {
+    "role": "care",
+    "mode": "dark",
+    "font": 130,
+    "words": [
+      {
+        "text": "Appearance",
+        "lines": [443, 469]
+      },
+      {
+        "text": "Light",
+        "lines": [446, 468]
+      },
+      {
+        "text": "Dark",
+        "lines": [446, 468]
+      }
+    ],
+    "panel": {
+      "top": 155.984375,
+      "left": 15.59375,
+      "right": 304.40625,
+      "bottom": 547.171875,
+      "width": 288.8125,
+      "height": 391.1875,
+      "viewportWidth": 320,
+      "viewportHeight": 568,
+      "scrollHeight": 424,
+      "clientHeight": 389
+    },
+    "pass": false
+  },
+  {
+    "role": "clinician",
+    "mode": "light",
+    "font": 130,
+    "words": [
+      {
+        "text": "Appearance",
+        "lines": [443, 469]
+      },
+      {
+        "text": "Light",
+        "lines": [446, 468]
+      },
+      {
+        "text": "Dark",
+        "lines": [446, 468]
+      }
+    ],
+    "panel": {
+      "top": 155.984375,
+      "left": 15.59375,
+      "right": 304.40625,
+      "bottom": 547.171875,
+      "width": 288.8125,
+      "height": 391.1875,
+      "viewportWidth": 320,
+      "viewportHeight": 568,
+      "scrollHeight": 424,
+      "clientHeight": 389
+    },
+    "pass": false
+  },
+  {
+    "role": "clinician",
+    "mode": "dark",
+    "font": 130,
+    "words": [
+      {
+        "text": "Appearance",
+        "lines": [443, 469]
+      },
+      {
+        "text": "Light",
+        "lines": [446, 468]
+      },
+      {
+        "text": "Dark",
+        "lines": [446, 468]
+      }
+    ],
+    "panel": {
+      "top": 155.984375,
+      "left": 15.59375,
+      "right": 304.40625,
+      "bottom": 547.171875,
+      "width": 288.8125,
+      "height": 391.1875,
+      "viewportWidth": 320,
+      "viewportHeight": 568,
+      "scrollHeight": 424,
+      "clientHeight": 389
+    },
+    "pass": false
+  },
+  {
+    "role": "admin",
+    "mode": "light",
+    "font": 130,
+    "words": [
+      {
+        "text": "Appearance",
+        "lines": [475, 501]
+      },
+      {
+        "text": "Light",
+        "lines": [477, 500]
+      },
+      {
+        "text": "Dark",
+        "lines": [477, 500]
+      }
+    ],
+    "panel": {
+      "top": 155.984375,
+      "left": 15.59375,
+      "right": 304.40625,
+      "bottom": 547.171875,
+      "width": 288.8125,
+      "height": 391.1875,
+      "viewportWidth": 320,
+      "viewportHeight": 568,
+      "scrollHeight": 482,
+      "clientHeight": 389
+    },
+    "pass": false
+  },
+  {
+    "role": "admin",
+    "mode": "dark",
+    "font": 130,
+    "words": [
+      {
+        "text": "Appearance",
+        "lines": [475, 501]
+      },
+      {
+        "text": "Light",
+        "lines": [477, 500]
+      },
+      {
+        "text": "Dark",
+        "lines": [477, 500]
+      }
+    ],
+    "panel": {
+      "top": 155.984375,
+      "left": 15.59375,
+      "right": 304.40625,
+      "bottom": 547.171875,
+      "width": 288.8125,
+      "height": 391.1875,
+      "viewportWidth": 320,
+      "viewportHeight": 568,
+      "scrollHeight": 482,
+      "clientHeight": 389
+    },
+    "pass": false
+  }
+]

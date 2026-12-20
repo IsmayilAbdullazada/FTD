@@ -1,0 +1,4 @@
+{
+  "id": "care-light-1920x1080",
+  "message": "Accessibility font-max [{\"id\":\"label-content-name-mismatch\",\"nodes\":[{\"target\":[\".p-1\"],\"summary\":\"Fix any of the following:\\n  Text inside the element is not included in the accessible name\"}]}]"
+}

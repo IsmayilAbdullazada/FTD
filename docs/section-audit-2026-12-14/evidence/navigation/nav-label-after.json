@@ -1,0 +1,20 @@
+[
+  {
+    "role": "care",
+    "snapshot": "- navigation \"Primary navigation\":\n  - button \"Posts\"\n  - button \"Guides\"\n  - button \"New Post\"\n  - button \"Resources and Research\"\n  - button \"Events\"",
+    "reviewDescription": null,
+    "axe": []
+  },
+  {
+    "role": "clinician",
+    "snapshot": "- navigation \"Primary navigation\":\n  - button \"99+ Review\"\n  - button \"Posts\"\n  - button \"Guides\"\n  - button \"New Post\"\n  - button \"Resources and Research\"\n  - button \"Events\"",
+    "reviewDescription": [
+      {
+        "role": "button",
+        "name": "99+ Review",
+        "description": "105 pending reviews"
+      }
+    ],
+    "axe": []
+  }
+]

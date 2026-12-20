@@ -33,3 +33,7 @@ The user asked to prioritize real workflow frustration and stop exhaustive scree
 The final touch/zoom/API sets cover the implementation's practical interactions. Earlier focused checks are supporting regression evidence. The complete exhaustive matrix was not accepted: its strict account/avatar label rule remains deferred under the revised scope. Its raw finding is retained, rather than described as passing. Full accessibility certification, physical-device/assistive-technology checks and production delivery remain outside this local verification.
 
 See [evidence interpretation](evidence/navigation/SCANS.md), [gate results](evidence/navigation/gates.json) and [artifact hashes](evidence/navigation/manifest.json). Parts 5–19 still require their workflow audits.
+
+## Merge-gate maintenance
+
+The current dependency audit identified a critical advisory affecting the previously locked Vite release. Vite is now locked to patched 8.3.7 with a minimum dependency range of ^8.3.7. The moderate-or-higher audit gate passes; source verification and the release/build checks are rerun against the patched toolchain.

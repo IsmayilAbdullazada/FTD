@@ -1,0 +1,36 @@
+[
+  {
+    "role": "care",
+    "snapshot": "- navigation \"Primary navigation\":\n  - button \"Discussions\": Posts\n  - button \"Guides\"\n  - button \"New Post\"\n  - button \"Resources and Research\"\n  - button \"Events\"",
+    "axe": [
+      {
+        "id": "label-content-name-mismatch",
+        "nodes": [
+          {
+            "target": [".dark\\:text-blue-400"],
+            "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "role": "clinician",
+    "snapshot": "- navigation \"Primary navigation\":\n  - button \"Dashboard\": 99+ Review\n  - button \"Discussions\": Posts\n  - button \"Guides\"\n  - button \"New Post\"\n  - button \"Resources and Research\"\n  - button \"Events\"",
+    "axe": [
+      {
+        "id": "label-content-name-mismatch",
+        "nodes": [
+          {
+            "target": ["button[aria-label=\"Dashboard\"]"],
+            "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+          },
+          {
+            "target": [".dark\\:text-blue-400"],
+            "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+          }
+        ]
+      }
+    ]
+  }
+]

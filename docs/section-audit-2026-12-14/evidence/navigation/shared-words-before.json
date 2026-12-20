@@ -1,0 +1,104 @@
+[
+  {
+    "mode": "light",
+    "state": "Account and appearance",
+    "broken": [
+      {
+        "word": "Appearance",
+        "lines": [501, 527]
+      },
+      {
+        "word": "Light",
+        "lines": [503, 526]
+      },
+      {
+        "word": "Dark",
+        "lines": [503, 526]
+      }
+    ]
+  },
+  {
+    "mode": "light",
+    "state": "Care Partner Support",
+    "broken": [
+      {
+        "word": "Facing",
+        "lines": [409, 432]
+      },
+      {
+        "word": "medical",
+        "lines": [456, 479]
+      },
+      {
+        "word": "emergency",
+        "lines": [502, 525, 548]
+      }
+    ]
+  },
+  {
+    "mode": "light",
+    "state": "Text size",
+    "broken": []
+  },
+  {
+    "mode": "light",
+    "state": "Footer",
+    "broken": []
+  },
+  {
+    "mode": "light",
+    "state": "Guidelines",
+    "broken": []
+  },
+  {
+    "mode": "dark",
+    "state": "Account and appearance",
+    "broken": [
+      {
+        "word": "Appearance",
+        "lines": [501, 527]
+      },
+      {
+        "word": "Light",
+        "lines": [503, 526]
+      },
+      {
+        "word": "Dark",
+        "lines": [503, 526]
+      }
+    ]
+  },
+  {
+    "mode": "dark",
+    "state": "Care Partner Support",
+    "broken": [
+      {
+        "word": "Facing",
+        "lines": [409, 432]
+      },
+      {
+        "word": "medical",
+        "lines": [456, 479]
+      },
+      {
+        "word": "emergency",
+        "lines": [502, 525, 548]
+      }
+    ]
+  },
+  {
+    "mode": "dark",
+    "state": "Text size",
+    "broken": []
+  },
+  {
+    "mode": "dark",
+    "state": "Footer",
+    "broken": []
+  },
+  {
+    "mode": "dark",
+    "state": "Guidelines",
+    "broken": []
+  }
+]

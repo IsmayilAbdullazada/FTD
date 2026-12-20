@@ -1,5 +1,6 @@
+import { createPortal } from 'react-dom';
 import { CLINIC_NAME } from '@/shared/lib/siteContent';
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useId, useRef, useState } from 'react';
 import {
   Shield,
   MessageSquare,
@@ -24,6 +25,7 @@ import { useDialogFocus } from '@/shared/hooks/useDialogFocus';
 import { CurrentUser, DirectMessage, PersonaOption } from '@/types';
 import { FontSizeSelector } from '../../features/accessibility/components/FontSizeSelector';
 import type { FontSize } from '../../features/accessibility/hooks/useFontSize';
+import { useMobileNavigationHeight } from '../hooks/useMobileNavigationHeight';
 
 interface HeaderProps {
   currentUser: CurrentUser;
@@ -62,7 +64,10 @@ export const Header: React.FC<HeaderProps> = ({
 
   const [showPersonaMenu, setShowPersonaMenu] = useState(false);
   const [showCallMenu, setShowCallMenu] = useState(false);
+  const accountDialogId = useId();
+  const mobileReviewCountId = useId();
   const accountMenuRef = useRef<HTMLButtonElement>(null);
+  const mobileNavigationRef = useMobileNavigationHeight();
   const [showChangePasswordModal, setShowChangePasswordModal] = useState(false);
   const callDialogRef = useDialogFocus(showCallMenu, () =>
     setShowCallMenu(false),
@@ -70,6 +75,19 @@ export const Header: React.FC<HeaderProps> = ({
   const accountDialogRef = useDialogFocus(showPersonaMenu, () =>
     setShowPersonaMenu(false),
   );
+  useEffect(() => {
+    if (!showPersonaMenu) return;
+    // Dialog background is inert; observe outside pointer input at the document.
+    const dismissOutside = (event: PointerEvent) => {
+      if (!accountDialogRef.current?.contains(event.target as Node)) {
+        event.preventDefault();
+        setShowPersonaMenu(false);
+      }
+    };
+    document.addEventListener('pointerdown', dismissOutside, true);
+    return () =>
+      document.removeEventListener('pointerdown', dismissOutside, true);
+  }, [showPersonaMenu, accountDialogRef]);
   const unreadCount = notifications.filter((n) => !n.read).length;
   const reviewAlertsCount = isClinician ? pendingTriageCount : 0;
   const totalNotificationBadge = unreadCount + reviewAlertsCount;
@@ -299,13 +317,21 @@ export const Header: React.FC<HeaderProps> = ({
               {/* Persona Switcher Dropdown */}
               {showPersonaMenu && (
                 <>
-                  {/* Click outside backdrop */}
+                  {createPortal(
+                    <div
+                      data-dialog-backdrop={accountDialogId}
+                      className="fixed inset-0 z-40"
+                      onPointerDown={() => setShowPersonaMenu(false)}
+                    />,
+                    document.body,
+                  )}
                   <div
+                    data-dialog-backdrop={accountDialogId}
                     className="fixed inset-0 z-40"
-                    onClick={() => setShowPersonaMenu(false)}
+                    onPointerDown={() => setShowPersonaMenu(false)}
                   />
-
                   <div
+                    id={accountDialogId}
                     ref={accountDialogRef}
                     role="dialog"
                     aria-modal="true"
@@ -400,8 +426,8 @@ export const Header: React.FC<HeaderProps> = ({
                     )}
 
                     {/* Dedicated Appearance / Theme Switcher in the Dropdown */}
-                    <div className="px-4 py-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
-                      <div className="flex items-center gap-2.5 text-sm font-medium text-slate-700 dark:text-slate-300">
+                    <div className="px-4 py-2.5 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex shrink-0 items-center gap-2.5 whitespace-nowrap text-sm font-medium text-slate-700 dark:text-slate-300">
                         {theme === 'dark' ? (
                           <Moon className="w-4 h-4 text-blue-400 shrink-0" />
                         ) : (
@@ -410,18 +436,19 @@ export const Header: React.FC<HeaderProps> = ({
                         <span>Appearance</span>
                       </div>
 
-                      <div className="flex items-center bg-slate-100 dark:bg-slate-800 p-0.5 rounded-lg border border-slate-200 dark:border-slate-700">
+                      <div className="flex shrink-0 items-center bg-slate-100 dark:bg-slate-800 p-0.5 rounded-lg border border-slate-200 dark:border-slate-700">
                         <button
                           type="button"
                           onClick={() => {
                             if (theme !== 'light') toggleTheme();
                           }}
-                          className={`px-2.5 py-1 rounded-md text-xs font-medium flex items-center gap-1 transition cursor-pointer ${
+                          className={`px-2.5 py-1 rounded-md text-xs font-medium flex shrink-0 items-center gap-1 whitespace-nowrap transition cursor-pointer ${
                             theme === 'light'
                               ? 'bg-white text-slate-900 shadow-2xs font-semibold'
                               : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
                           }`}
                           title="Light Mode"
+                          aria-pressed={theme === 'light'}
                         >
                           <Sun className="w-3.5 h-3.5 text-amber-500" />
                           <span>Light</span>
@@ -431,12 +458,13 @@ export const Header: React.FC<HeaderProps> = ({
                           onClick={() => {
                             if (theme !== 'dark') toggleTheme();
                           }}
-                          className={`px-2.5 py-1 rounded-md text-xs font-medium flex items-center gap-1 transition cursor-pointer ${
+                          className={`px-2.5 py-1 rounded-md text-xs font-medium flex shrink-0 items-center gap-1 whitespace-nowrap transition cursor-pointer ${
                             theme === 'dark'
                               ? 'bg-slate-700 text-white shadow-2xs font-semibold'
                               : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
                           }`}
                           title="Dark Mode"
+                          aria-pressed={theme === 'dark'}
                         >
                           <Moon className="w-3.5 h-3.5 text-blue-400" />
                           <span>Dark</span>
@@ -499,7 +527,7 @@ export const Header: React.FC<HeaderProps> = ({
                             setShowPersonaMenu(false);
                             onSignOut();
                           }}
-                          className="w-full px-3 py-2.5 text-left rounded-lg transition flex items-center gap-2.5 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 text-sm font-semibold cursor-pointer"
+                          className="w-full px-3 py-2.5 text-left rounded-lg transition flex items-center gap-2.5 text-rose-700 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 text-sm font-semibold cursor-pointer"
                         >
                           <LogOut className="w-4 h-4 shrink-0" />
                           <span>Sign Out</span>
@@ -516,10 +544,11 @@ export const Header: React.FC<HeaderProps> = ({
 
       {/* MOBILE & TABLET BOTTOM NAVIGATION BAR (Covers Mobile, Portrait Tablet & Landscape Tablet < 1280px) */}
       <nav
+        ref={mobileNavigationRef}
         aria-label="Primary navigation"
         className="xl:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/98 dark:bg-slate-900/98 backdrop-blur-md border-t border-slate-200/90 dark:border-slate-800 shadow-[0_-8px_24px_rgba(0,0,0,0.1)] dark:shadow-[0_-8px_24px_rgba(0,0,0,0.5)] safe-bottom transition-colors"
       >
-        <div className="relative mx-auto flex h-16 w-full max-w-md items-center justify-between px-1 sm:px-3 md:max-w-none md:px-6">
+        <div className="relative mx-auto flex min-h-16 w-full max-w-md items-center justify-between px-1 sm:px-3 md:max-w-none md:px-6">
           {/* Left Navigation Group (Discussions & Guides, plus Dashboard if Clinician) */}
           <div
             className={`${isClinician || isAdmin ? 'flex-[3]' : 'flex-1'} flex items-center justify-around min-w-0`}
@@ -528,7 +557,9 @@ export const Header: React.FC<HeaderProps> = ({
               <button
                 type="button"
                 onClick={() => setActiveTab('moderation')}
-                aria-label="Dashboard"
+                aria-describedby={
+                  pendingTriageCount > 0 ? mobileReviewCountId : undefined
+                }
                 aria-current={activeTab === 'moderation' ? 'page' : undefined}
                 className={`flex flex-col items-center justify-center py-1.5 transition relative cursor-pointer min-w-0 flex-1 min-h-12 ${
                   activeTab === 'moderation'
@@ -544,6 +575,11 @@ export const Header: React.FC<HeaderProps> = ({
                     </span>
                   )}
                 </div>
+                {pendingTriageCount > 0 && (
+                  <span id={mobileReviewCountId} hidden>
+                    {pendingTriageCount} pending reviews
+                  </span>
+                )}
                 <span className="text-[11px] font-medium mt-0.5 whitespace-nowrap">
                   <span className="sm:hidden">Review</span>
                   <span className="hidden sm:inline">Dashboard</span>
@@ -554,7 +590,6 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               type="button"
               onClick={() => setActiveTab('feed')}
-              aria-label="Discussions"
               aria-current={activeTab === 'feed' ? 'page' : undefined}
               className={`flex flex-col items-center justify-center py-1.5 transition cursor-pointer min-w-0 flex-1 min-h-12 ${
                 activeTab === 'feed'
@@ -656,7 +691,7 @@ export const Header: React.FC<HeaderProps> = ({
           <div
             ref={callDialogRef}
             tabIndex={-1}
-            className="relative w-full max-w-[360px] bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 p-4 z-10 animate-in zoom-in-95 duration-150 space-y-3 outline-none"
+            className="relative w-full max-w-[360px] max-h-[calc(100dvh-2rem)] overflow-y-auto bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 p-4 z-10 animate-in zoom-in-95 duration-150 space-y-3 outline-none"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header */}
@@ -677,7 +712,7 @@ export const Header: React.FC<HeaderProps> = ({
               <button
                 type="button"
                 onClick={() => setShowCallMenu(false)}
-                className="min-h-11 min-w-11 flex items-center justify-center p-1.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer"
+                className="min-h-11 min-w-11 flex items-center justify-center p-1.5 text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer"
                 aria-label="Close dialog"
               >
                 <X className="w-4 h-4" />
@@ -689,29 +724,29 @@ export const Header: React.FC<HeaderProps> = ({
               {/* Care Partner Support Line */}
               <a
                 href="tel:4105024163"
-                className="p-3 rounded-xl border border-slate-200 dark:border-slate-700/80 hover:border-emerald-600 dark:hover:border-emerald-400 bg-slate-50 dark:bg-slate-800/60 hover:bg-emerald-50/50 dark:hover:bg-emerald-950/40 transition flex items-center justify-between group"
+                className="p-3 rounded-xl border border-slate-200 dark:border-slate-700/80 hover:border-emerald-600 dark:hover:border-emerald-400 bg-slate-50 dark:bg-slate-800/60 hover:bg-emerald-50/50 dark:hover:bg-emerald-950/40 transition flex flex-wrap items-center justify-between gap-3 group"
               >
-                <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-9 h-9 rounded-lg bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                <div className="flex flex-1 basis-40 flex-wrap items-center gap-3 min-w-0">
+                  <div className="hidden w-9 h-9 rounded-lg bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-400 items-center justify-center shrink-0 sm:flex">
                     <Phone className="w-4 h-4" />
                   </div>
                   <div className="min-w-0">
                     <div className="text-xs font-medium text-slate-500 dark:text-slate-400 truncate">
                       Care Partner Support Line
                     </div>
-                    <div className="text-base font-bold text-slate-900 dark:text-white group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition">
+                    <div className="whitespace-nowrap text-base font-bold text-slate-900 dark:text-white group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition">
                       (410) 502-4163
                     </div>
                   </div>
                 </div>
-                <span className="shrink-0 px-3 py-1.5 bg-emerald-700 hover:bg-emerald-800 dark:bg-emerald-600 text-white text-sm font-semibold rounded-lg shadow-2xs">
+                <span className="shrink-0 px-3 py-1.5 bg-emerald-700 hover:bg-emerald-800 dark:bg-emerald-700 text-white text-sm font-semibold rounded-lg shadow-2xs">
                   Call
                 </span>
               </a>
             </div>
 
             {/* Emergency Info Notice */}
-            <div className="text-xs sm:text-sm text-rose-700 dark:text-rose-400 flex items-center justify-between leading-snug bg-rose-50/70 dark:bg-rose-950/30 p-2.5 rounded-xl border border-rose-100 dark:border-rose-900/50">
+            <div className="text-xs sm:text-sm text-rose-700 dark:text-rose-400 flex flex-wrap items-center justify-between gap-2 leading-snug bg-rose-50/70 dark:bg-rose-950/30 p-2.5 rounded-xl border border-rose-100 dark:border-rose-900/50">
               <span className="text-slate-700 dark:text-slate-300">
                 Facing medical emergency?
               </span>

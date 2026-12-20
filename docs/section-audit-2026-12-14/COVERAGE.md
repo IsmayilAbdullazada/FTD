@@ -1,30 +1,30 @@
 # Sequential coverage audit
 
-Baseline: main `866c8cf`. This cycle uses one page or workflow as the unit of completion. Earlier results are supporting regression evidence, not automatic passes. Work on the current part finishes its applicable roles, controls, validations, pending/empty/error/success states, keyboard behavior, accessibility and required viewport matrix before the next part begins. No whole-site completion claim is made from a completed part.
+Baseline: main `866c8cf`. Parts 1–3 used exhaustive matrices. The user subsequently revised the scope to prioritize practical workflow problems: lost work, broken actions, confusing errors, poor feedback and dead ends. Use representative phone, tablet and laptop views, retain basic readability/keyboard checks, and expand coverage when a reproduced bug warrants it. Do not repeat an exhaustive viewport/accessibility grid as a prerequisite for moving through the remaining workflows.
 
-| Order | Part                                                                        | Status           |
-| ----- | --------------------------------------------------------------------------- | ---------------- |
-| 1     | Sign in, role entry, Remember me, policy/navigation entry points            | Verified locally |
-| 2     | Forgot/reset password, valid/invalid/expired links and required intake      | Verified locally |
-| 3     | Invitation lookup, registration/intake/agreement, invalid/reused invitation | Verified locally |
-| 4     | Shared signed-in navigation/account/accessibility controls                  | Pending          |
-| 5     | Session lifecycle, expiry, stay signed in, password change                  | Pending          |
-| 6     | Feed, search, filters, My Posts, pagination and empty/error states          | Pending          |
-| 7     | Composer, submission, draft/error/retry/success                             | Pending          |
-| 8     | Discussion details, replies, editing/withdrawal, helpful/close/reopen       | Pending          |
-| 9     | Guides, search/filter/pagination/reader and downloads                       | Pending          |
-| 10    | Staff guide creation/editing/text/PDF/extraction/publication/deletion       | Pending          |
-| 11    | Care Companion search, citations, fallback/drafts/support/focus             | Pending          |
-| 12    | Resources/research, sections/search/reader/downloads and staff mutations    | Pending          |
-| 13    | Calendar navigation/selection and staff event mutations                     | Pending          |
-| 14    | Moderation queue, publication/private/rejection                             | Pending          |
-| 15    | Staff Groups/Members, invitation and assignment controls                    | Pending          |
-| 16    | Notifications/preferences and activity ledger                               | Pending          |
-| 17    | Admin Overview/Data/current-query and guarded row mutations                 | Pending          |
-| 18    | Admin Actions/Preview/Diagnostics/Audit log and protected operations        | Pending          |
-| 19    | Cross-part integration and final regression review                          | Pending          |
+| Order | Part                                                                        | Status               |
+| ----- | --------------------------------------------------------------------------- | -------------------- |
+| 1     | Sign in, role entry, Remember me, policy/navigation entry points            | Verified locally     |
+| 2     | Forgot/reset password, valid/invalid/expired links and required intake      | Verified locally     |
+| 3     | Invitation lookup, registration/intake/agreement, invalid/reused invitation | Verified locally     |
+| 4     | Shared signed-in navigation/account/accessibility controls                  | Verified practically |
+| 5     | Session lifecycle, expiry, stay signed in, password change                  | In progress          |
+| 6     | Feed, search, filters, My Posts, pagination and empty/error states          | Pending              |
+| 7     | Composer, submission, draft/error/retry/success                             | Pending              |
+| 8     | Discussion details, replies, editing/withdrawal, helpful/close/reopen       | Pending              |
+| 9     | Guides, search/filter/pagination/reader and downloads                       | Pending              |
+| 10    | Staff guide creation/editing/text/PDF/extraction/publication/deletion       | Pending              |
+| 11    | Care Companion search, citations, fallback/drafts/support/focus             | Pending              |
+| 12    | Resources/research, sections/search/reader/downloads and staff mutations    | Pending              |
+| 13    | Calendar navigation/selection and staff event mutations                     | Pending              |
+| 14    | Moderation queue, publication/private/rejection                             | Pending              |
+| 15    | Staff Groups/Members, invitation and assignment controls                    | Pending              |
+| 16    | Notifications/preferences and activity ledger                               | Pending              |
+| 17    | Admin Overview/Data/current-query and guarded row mutations                 | Pending              |
+| 18    | Admin Actions/Preview/Diagnostics/Audit log and protected operations        | Pending              |
+| 19    | Cross-part integration and final regression review                          | Pending              |
 
-For each part, test the ten required sizes (1920×1080, 1440×900, 1366×768, 1280×720, 1024×768, 768×1024, 430×932, 390×844, 360×800, 320×568), supplemental landscape, light/dark, applicable text scaling, keyboard/zoom and three available desktop browser engines. Mark unsupported hardware/AT/external-service checks explicitly unverified. A part can close its local implementation work with documented external limitations; that does not mark those external checks as passing.
+Current acceptance follows the revised practical scope. Historical exhaustive results remain evidence for the earlier parts; they are not requirements to rerun. Keep deferred findings and unsupported checks explicit. No completed part establishes whole-site completion.
 
 ## Part 1 — locally verified
 
@@ -41,3 +41,7 @@ Forgot-password requests, link checks/retries, password reset, required intake, 
 ## Part 3 — locally verified
 
 Invitation lookup, care-partner registration/intake/agreement and account bootstrap are verified. Eight findings are fixed: Enter lookup, dark hover contrast, narrow word wrapping, invitation identity/replacement, stale lookup operations, pending creation/lifecycle/deadline handling, inline validation/policy reachability and successful-authentication landing position. Complete workflow and final landing matrices each cover 72 browser cases; 12 registration touch cases, six native zoom cases, five real API cases and 28 sign-in regression checks pass. Recovery’s two additional findings also pass a fresh 72-case follow-up plus touch/zoom and real resets. Source gates and production builds pass. See PART_03_REGISTRATION.md and the follow-up in PART_02_RECOVERY.md. Next: part 4; parts 4–19 are not yet accepted.
+
+## Part 4 — practical verification complete
+
+Eleven shared-navigation fixes are implemented, with final touch/zoom/real API verification and source gates passing. One strict account/avatar name-matching warning is deferred under the revised scope; the exhaustive matrix is not claimed as complete. See PART_04_NAVIGATION.md. Next: sessions/password changes and practical discussion/draft workflows.

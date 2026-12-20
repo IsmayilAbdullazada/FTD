@@ -1,0 +1,18 @@
+{
+  "uiCommit": "3a387ffa3b1a9409b8985bc115b5aa350b3c5612",
+  "verify": {
+    "exitCode": 0,
+    "unitTests": 150,
+    "unitFiles": 39,
+    "releaseTests": 4
+  },
+  "loading": {
+    "exitCode": 0,
+    "tests": 8
+  },
+  "build": {
+    "exitCode": 0,
+    "frontend": true,
+    "backend": true
+  }
+}

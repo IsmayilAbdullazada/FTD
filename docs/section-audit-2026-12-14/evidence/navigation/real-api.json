@@ -1,0 +1,38 @@
+[
+  {
+    "role": "care",
+    "routes": ["knowledge", "updates", "calendar", "feed"],
+    "realLogin": true,
+    "httpOnlyCookie": true,
+    "appearance": true,
+    "signOut": true,
+    "cookieRemoved": true,
+    "meUnauthorized": true,
+    "reloadSignedOut": true,
+    "errors": []
+  },
+  {
+    "role": "clinician",
+    "routes": ["knowledge", "updates", "calendar", "feed"],
+    "realLogin": true,
+    "httpOnlyCookie": true,
+    "appearance": true,
+    "signOut": true,
+    "cookieRemoved": true,
+    "meUnauthorized": true,
+    "reloadSignedOut": true,
+    "errors": []
+  },
+  {
+    "role": "admin",
+    "routes": ["knowledge", "updates", "calendar", "feed"],
+    "realLogin": true,
+    "httpOnlyCookie": true,
+    "appearance": true,
+    "signOut": true,
+    "cookieRemoved": true,
+    "meUnauthorized": true,
+    "reloadSignedOut": true,
+    "errors": []
+  }
+]

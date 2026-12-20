@@ -1,0 +1,44 @@
+[
+  {
+    "id": "light-theme-read",
+    "appRendered": true,
+    "liveThemeAndFont": true,
+    "reloadRendered": true,
+    "errors": []
+  },
+  {
+    "id": "light-theme-write",
+    "appRendered": true,
+    "liveThemeAndFont": true,
+    "reloadRendered": true,
+    "errors": []
+  },
+  {
+    "id": "light-font-read-write",
+    "appRendered": true,
+    "liveThemeAndFont": true,
+    "reloadRendered": true,
+    "errors": []
+  },
+  {
+    "id": "dark-theme-read",
+    "appRendered": true,
+    "liveThemeAndFont": true,
+    "reloadRendered": true,
+    "errors": []
+  },
+  {
+    "id": "dark-theme-write",
+    "appRendered": true,
+    "liveThemeAndFont": true,
+    "reloadRendered": true,
+    "errors": []
+  },
+  {
+    "id": "dark-font-read-write",
+    "appRendered": true,
+    "liveThemeAndFont": true,
+    "reloadRendered": true,
+    "errors": []
+  }
+]

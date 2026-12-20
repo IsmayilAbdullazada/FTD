@@ -1,0 +1,52 @@
+[
+  {
+    "mode": "light",
+    "state": "Account and appearance",
+    "broken": []
+  },
+  {
+    "mode": "light",
+    "state": "Care Partner Support",
+    "broken": []
+  },
+  {
+    "mode": "light",
+    "state": "Text size",
+    "broken": []
+  },
+  {
+    "mode": "light",
+    "state": "Footer",
+    "broken": []
+  },
+  {
+    "mode": "light",
+    "state": "Guidelines",
+    "broken": []
+  },
+  {
+    "mode": "dark",
+    "state": "Account and appearance",
+    "broken": []
+  },
+  {
+    "mode": "dark",
+    "state": "Care Partner Support",
+    "broken": []
+  },
+  {
+    "mode": "dark",
+    "state": "Text size",
+    "broken": []
+  },
+  {
+    "mode": "dark",
+    "state": "Footer",
+    "broken": []
+  },
+  {
+    "mode": "dark",
+    "state": "Guidelines",
+    "broken": []
+  }
+]
